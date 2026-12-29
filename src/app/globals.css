@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg-obsidian: #101a30;
+  --bg-navy: #1b2942;
+  --bg-card: #15233d;
+  --bg-card-hover: #1e3052;
+  --aa-accent: #7357e8;
+  --aa-accent2: #00c8d7;
+  --aa-glow: rgba(115, 87, 232, 0.24);
+  --border-subtle: rgba(159, 176, 200, 0.22);
+  --border-gold: rgba(255, 194, 71, 0.48);
+  --gold: #ffc247;
+  --gold-bright: #ffd166;
+  --cyan: #00c8d7;
+  --emerald: #10b981;
+  --crimson: #f43f5e;
+  --text-primary: #f8fafc;
+  --text-secondary: #d4deed;
+  --text-muted: #9fb0c8;
+  --target-size: 36px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (pointer: coarse) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --target-size: 46px;
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-wrap: break-word;
+  scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, var(--aa-glow), transparent 60%),
+    radial-gradient(ellipse 55% 35% at 88% 12%, color-mix(in oklab, var(--aa-accent2) 18%, transparent), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 12% 88%, color-mix(in oklab, var(--gold) 12%, transparent), transparent 60%);
+  background-attachment: fixed;
+  min-block-size: 100dvh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elevated translucent stadium glass card driven by active theme tokens */
+.stadium-panel {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-card) 92%, white 4%) 0%, color-mix(in oklab, var(--bg-obsidian) 92%, transparent) 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 30px -14px rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.stadium-panel-gold {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-secondary) 94%, white 5%) 0%, color-mix(in oklab, var(--bg-card) 96%, transparent) 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 0 38px -12px var(--aa-glow), 0 16px 40px -16px rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(10px);
+}
+
+.broadcast-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Respect balanced headings & pretty body copy */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
+}
+
+/* Accessible focus outlines */
+:where(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> modal scroll containment (MWG best practice) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Reduced motion opt-in animations */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pulse-ring {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+    50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+  }
+  .urgent-pulse {
+    animation: pulse-ring 1s ease-in-out infinite;
+  }
+
+  @keyframes shimmer-gold {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .gold-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(245, 185, 66, 0.16), transparent);
+    background-size: 200% 100%;
+    animation: shimmer-gold 2.4s linear infinite;
+  }
+}
+
+/* Forced Colors Mode accessibility */
+@media (forced-colors: active) {
+  .stadium-panel,
+  .stadium-panel-gold {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Subtle custom dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 185, 66, 0.55);
+}
+
+/* Crisp Print / PDF Report Export Styles */
+@media print {
+  header, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .stadium-panel, .stadium-panel-gold {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+  .print-text-dark {
+    color: #0f172a !important;
+  }
 }
