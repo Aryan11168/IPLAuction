@@ -97,10 +97,14 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
       flash("Enter your name first.", "err");
       return;
     }
+    if (!selectedJoinTeam) {
+      flash("Select an available franchise to join.", "err");
+      return;
+    }
     setSubmitting(true);
     const joinRes = await sendAction<{ token?: string; participantId?: string }>("join", {
       name: nameInput.trim(),
-      spectator: !selectedJoinTeam,
+      spectator: false,
     });
     if (!joinRes.ok) {
       setSubmitting(false);
@@ -111,8 +115,9 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
       saveToken(upper, joinRes.data.token, joinRes.data.participantId);
       setSession(joinRes.data.participantId, joinRes.data.token);
     }
-    if (selectedJoinTeam) {
-      await sendAction("team", { action: "assign", teamId: selectedJoinTeam });
+    const assignRes = await sendAction("team", { action: "assign", teamId: selectedJoinTeam });
+    if (!assignRes.ok) {
+      flash(assignRes.error || "Could not claim selected team.", "err");
     }
     setSubmitting(false);
   };
@@ -254,14 +259,14 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
 
           <button
             type="submit"
-            disabled={submitting}
-            className="w-full rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black py-4 text-base shadow-lg cursor-pointer"
+            disabled={submitting || !selectedJoinTeam}
+            className="w-full rounded-2xl bg-[#C6F432] hover:bg-[#d6ff52] disabled:opacity-40 disabled:cursor-not-allowed text-[#080C17] font-black py-4 text-base shadow-lg cursor-pointer"
           >
             {submitting
               ? "Joining…"
               : selectedJoinTeam
               ? "Enter Auction Floor"
-              : "Watch as Spectator"}
+              : "Select a Team to Join"}
           </button>
         </form>
       </div>
@@ -319,7 +324,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
             )}
             <div className="min-w-0 leading-tight">
               <div className="font-bold text-white text-sm truncate">
-                {myTeam ? myTeam.name : "Spectator Mode"}
+                {myTeam ? myTeam.name : "Pick a Team"}
               </div>
               {myTeam ? (
                 <div className="text-[11px] text-amber-300 font-bold tabular-nums">

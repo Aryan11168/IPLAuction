@@ -66,7 +66,7 @@ export default function HomePage() {
       return;
     }
     setJoinError(null);
-    router.push(`/room/${cleaned}`);
+    router.push(`/room/${cleaned}/play`);
   };
 
   const handleCloseRoom = async (roomCode: string) => {
