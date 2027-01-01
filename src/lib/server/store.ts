@@ -1117,7 +1117,7 @@ function scheduleDeadlineTimer(code: string) {
   store.deadlineTimers.set(key, timer);
 }
 
-function scheduleAdvanceTimer(code: string) {
+function scheduleAdvanceTimer(code: string, delayMs = 3000) {
   const store = getGlobal();
   const key = code.toUpperCase();
   const existing = store.advanceTimers.get(key);
@@ -1130,7 +1130,7 @@ function scheduleAdvanceTimer(code: string) {
       if (!r || r.status !== "running") return;
       advanceToNextLotLocked(r);
     }).catch(() => {});
-  }, 3200);
+  }, delayMs);
 
   store.advanceTimers.set(key, timer);
 }
@@ -1457,7 +1457,7 @@ function finalizeCurrentLotLocked(room: AuctionRoomState) {
       teamName: winner.name,
       price,
       welfareSurplus,
-      until: Date.now() + 3200,
+      until: Date.now() + 5000,
     };
 
     const result: LotResult = {
@@ -1551,7 +1551,7 @@ function finalizeCurrentLotLocked(room: AuctionRoomState) {
   }
 
   emitRoom(room);
-  scheduleAdvanceTimer(room.code);
+  scheduleAdvanceTimer(room.code, lot.phase === "sold" ? 5000 : 2800);
 }
 
 function advanceToNextLotLocked(room: AuctionRoomState) {
@@ -2684,7 +2684,7 @@ export async function executeAuctioneerOverride(params: {
           teamName: team.name,
           price: finalPrice,
           welfareSurplus,
-          until: Date.now() + 3000,
+          until: Date.now() + 5000,
         };
 
         room.results.unshift({
@@ -2718,7 +2718,7 @@ export async function executeAuctioneerOverride(params: {
         room.commentaryText = `FORCED SALE: ${player.fullName} awarded to ${team.name} for ${formatINR(finalPrice)} by Auctioneer.`;
         addEvent(room, "player_sold", "Auctioneer", room.commentaryText);
         emitRoom(room);
-        scheduleAdvanceTimer(room.code);
+        scheduleAdvanceTimer(room.code, 5000);
         return room;
       }
 
@@ -2765,7 +2765,7 @@ export async function executeAuctioneerOverride(params: {
         room.commentaryText = `MARKED UNSOLD: ${player.fullName} cancelled by Auctioneer (no purse deducted).`;
         addEvent(room, "player_unsold", "Auctioneer", room.commentaryText);
         emitRoom(room);
-        scheduleAdvanceTimer(room.code);
+        scheduleAdvanceTimer(room.code, 5000);
         return room;
       }
 
