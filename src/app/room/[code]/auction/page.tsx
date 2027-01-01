@@ -43,7 +43,6 @@ import {
 } from "@/lib/audio/commentary";
 import { crowdAudio } from "@/lib/audio/crowd-audio";
 import { soundEngine, type VoiceStyle } from "@/lib/audio/sound-engine";
-import { SpeechDeliveryEngine } from "@/lib/audio/speech-delivery-engine";
 import { voiceEngine, type VoiceStatus } from "@/lib/audio/voice-engine";
 import { computePlayerRarity, DEFAULT_RARITY_CONFIG } from "@/lib/rarity";
 import {
@@ -116,19 +115,31 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
   const prevPhaseRef = useRef<string>("");
   const prevRoomStatusRef = useRef<string>("");
   const initializedRef = useRef<boolean>(false);
+  const introSpokenForRef = useRef<string>("");
 
-  // Sync Voice Engine status, ducking & user preferences
+  // Sync Voice Engine status, ducking & user preferences + unlock audio on mount / first gesture
   useEffect(() => {
     const unsubStatus = voiceEngine.onStatusChange(setVoiceStatus);
     const unsubDuck = voiceEngine.onDuckChange((ducked) => {
       crowdAudio.setDucked(ducked);
       soundEngine.setAmbienceDucked(ducked);
     });
+    if (voiceOn) {
+      voiceEngine.unlock().catch(() => {});
+    }
+    const unlockOnGesture = () => {
+      if (voiceOn) voiceEngine.unlock().catch(() => {});
+    };
+    window.addEventListener("pointerdown", unlockOnGesture, { once: true });
+    window.addEventListener("keydown", unlockOnGesture, { once: true });
     return () => {
       unsubStatus();
       unsubDuck();
+      window.removeEventListener("pointerdown", unlockOnGesture);
+      window.removeEventListener("keydown", unlockOnGesture);
       voiceEngine.stopAll();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -257,6 +268,25 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
     if (!room) return;
     const sfxAllowed = !muted && room.rules.soundEnabled;
     const effSfxVol = masterVolume * sfxVolume;
+
+    // Always speak the Opening Ceremony welcome when landing on /auction in "intro" status!
+    if (room.status === "intro" && introSpokenForRef.current !== room.code) {
+      introSpokenForRef.current = room.code;
+      const line = `Welcome to ${room.name}! ${room.teams.length} teams, ${room.queuePlayerIds.length} players. Opening ceremony begins — first player coming up!`;
+      setLiveLine(line);
+      if (voiceOn && !muted) {
+        voiceEngine.unlock().then(() => {
+          voiceEngine.speak({
+            text: line,
+            priority: "high",
+            deliveryEvent: "player_intro",
+            speedOverride: 1.04,
+            eventId: `intro:${room.code}`,
+            style: "energetic",
+          });
+        }).catch(() => {});
+      }
+    }
 
     // Room status transitions (start / pause / resume / complete)
     if (prevRoomStatusRef.current && room.status !== prevRoomStatusRef.current) {
@@ -429,29 +459,24 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
       const evId = `phase:${room.code}:${lot.lotIndex}:${lot.phase}`;
       if (lot.phase === "final_call" && commentaryDirector.canPlayEvent(evId, 0, true)) {
         if (sfxAllowed) soundEngine.playFinalCall(effSfxVol);
-        const line = commentaryDirector.generateLine("going_once", {
-          team: leadingTeam?.shortName || leadingTeam?.code,
-          price: formatSpokenINR(lot.currentBid),
-        });
-        setLiveLine(line);
+        const fastLine = leadingTeam
+          ? "3, 2, 1!"
+          : "3, 2, 1! Last chance!";
+        setLiveLine(fastLine);
         if (voiceOn && !muted) {
-          const seq = SpeechDeliveryEngine.buildCountdownSequence({
-            teamLabel: leadingTeam?.shortName || leadingTeam?.code,
-            spokenPrice: formatSpokenINR(lot.currentBid),
-            includeThrice: (room.rules.finalCallSeconds ?? 3) >= 4,
+          // Immediately cut off any slower bid chatter so the 3-2-1 countdown keeps up!
+          voiceEngine.supersedeBid(lot.lotIndex, lot.bidVersion, true);
+          voiceEngine.speak({
+            text: fastLine,
+            priority: "high",
+            deliveryEvent: "going_thrice",
+            speedOverride: 1.38,
+            lotIndex: lot.lotIndex,
+            bidVersion: lot.bidVersion,
+            eventId: `${evId}:321`,
+            isFinalCall: true,
+            style: "energetic",
           });
-          for (const step of seq) {
-            voiceEngine.speak({
-              text: step.text,
-              priority: "high",
-              deliveryEvent: step.event,
-              lotIndex: lot.lotIndex,
-              bidVersion: lot.bidVersion,
-              eventId: `${evId}:${step.event}`,
-              isFinalCall: true,
-              style: "dramatic",
-            });
-          }
         }
       } else if (lot.phase === "sold" && commentaryDirector.canPlayEvent(evId, 0, true)) {
         if (sfxAllowed) soundEngine.playSold(effSfxVol);
@@ -466,17 +491,20 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
             colors: ["#f5b942", "#38bdf8", "#10b981", "#ffffff"],
           });
         }
-        const line = commentaryDirector.generateLine("sold", {
-          teamName: leadingTeam?.name || lot.resultBanner?.teamName || "Franchise",
-          player: currentPlayer?.fullName,
-          price: formatSpokenINR(lot.currentBid),
-        });
-        setLiveLine(line);
+        const winnerName =
+          leadingTeam?.shortName ||
+          leadingTeam?.name ||
+          lot.resultBanner?.teamName ||
+          lot.resultBanner?.teamCode ||
+          "the winning team";
+        const fastSold = `SOLD! To ${winnerName} for ${formatSpokenINR(lot.currentBid)}!`;
+        setLiveLine(fastSold);
         if (voiceOn && !muted) {
           voiceEngine.speak({
-            text: line,
+            text: fastSold,
             priority: "critical",
             deliveryEvent: "sold",
+            speedOverride: 1.18,
             lotIndex: lot.lotIndex,
             eventId: evId,
             style: "dramatic",

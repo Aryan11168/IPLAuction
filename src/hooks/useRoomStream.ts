@@ -108,8 +108,35 @@ export function useRoomStream(code: string) {
         .catch(() => setConnected(false));
     }, 3000);
 
+    // Immediately notify server when player closes tab / leaves app so game pauses right away!
+    const sendLeaveBeacon = () => {
+      const token = useAuctionStore.getState().token || getSavedToken(upper);
+      if (!token) return;
+      try {
+        const url = `/api/rooms/${upper}/leave`;
+        const payload = JSON.stringify({ token });
+        if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+          navigator.sendBeacon(url, new Blob([payload], { type: "application/json" }));
+        } else {
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            keepalive: true,
+          }).catch(() => {});
+        }
+      } catch {
+        // ignore unload errors
+      }
+    };
+
+    window.addEventListener("pagehide", sendLeaveBeacon);
+    window.addEventListener("beforeunload", sendLeaveBeacon);
+
     return () => {
       clearInterval(hb);
+      window.removeEventListener("pagehide", sendLeaveBeacon);
+      window.removeEventListener("beforeunload", sendLeaveBeacon);
       if (sourceRef.current) {
         sourceRef.current.close();
         sourceRef.current = null;

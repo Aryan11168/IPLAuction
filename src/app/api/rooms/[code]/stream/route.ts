@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import {
   getRoom,
+  markParticipantDisconnected,
   resolveToken,
   sanitizeRoomForParticipant,
   subscribeToRoom,
@@ -75,6 +76,22 @@ export async function GET(
         clearInterval(heartbeat);
         unsub();
         unsubVoice();
+        // If a human team participant's stream drops and doesn't reconnect within 1.5s, pause immediately!
+        if (participantId) {
+          const closedAt = Date.now();
+          const t = setTimeout(() => {
+            const current = getRoom(upper);
+            if (!current || current.soloMode || current.status !== "running") return;
+            const p = current.participants.find((x) => x.id === participantId);
+            if (!p || p.isBot || p.role === "spectator" || !p.teamId) return;
+            if (p.lastSeenAt <= closedAt && p.connectionStatus !== "disconnected") {
+              markParticipantDisconnected({ code: upper, actorId: participantId }).catch(() => {});
+            }
+          }, 1500);
+          if (typeof (t as unknown as { unref?: () => void }).unref === "function") {
+            (t as unknown as { unref: () => void }).unref();
+          }
+        }
       };
     },
     cancel() {
