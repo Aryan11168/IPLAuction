@@ -1493,12 +1493,6 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
                     >
                       Preview Auctioneer Voice
                     </button>
-                    <Link
-                      href="/settings"
-                      className="rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 font-bold px-2.5 py-1 text-[10px]"
-                    >
-                      Voice Studio →
-                    </Link>
                   </div>
                 </div>
               )}

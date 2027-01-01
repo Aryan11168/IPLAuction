@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { SlidersHorizontal, Database, Palette, Home, Radio, CircleDot } from "lucide-react";
+import { SlidersHorizontal, Database, Home, Radio, CircleDot } from "lucide-react";
 import { cn } from "@/lib/format";
 
 interface TopNavProps {
@@ -19,7 +19,6 @@ export function TopNav({ active = "home", backendMode = "local" }: TopNavProps) 
     { key: "home", href: "/", label: "Home", icon: Home },
     { key: "configure", href: "/configure", label: "Auction", icon: SlidersHorizontal },
     { key: "data", href: "/data", label: "Players", icon: Database },
-    { key: "settings", href: "/settings", label: "Themes", icon: Palette },
   ];
 
   return (
