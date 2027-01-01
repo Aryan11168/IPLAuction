@@ -68,7 +68,10 @@ export async function GET(
         }
       }, 15000);
 
+      let cleaned = false;
       cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
         clearInterval(heartbeat);
         unsub();
         unsubVoice();
@@ -79,7 +82,7 @@ export async function GET(
     },
   });
 
-  req.signal.addEventListener("abort", () => cleanup());
+  req.signal.addEventListener("abort", () => cleanup(), { once: true });
 
   return new Response(stream, {
     headers: {

@@ -86,8 +86,7 @@ export function AuctionInfoPanels({
         (p) =>
           !upcomingSearch.trim() ||
           p.fullName.toLowerCase().includes(upcomingSearch.trim().toLowerCase())
-      )
-      .slice(0, 35);
+      );
   }, [room.queuePlayerIds, room.currentLotCursor, playersById, upcomingRole, upcomingSearch]);
 
   const unsoldPlayers = useMemo(() => {

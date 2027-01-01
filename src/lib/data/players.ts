@@ -1,5 +1,8 @@
 import legendsData from "@/data/legends.json";
 import ipl2027Data from "@/data/ipl-2027.json";
+import legends170Data from "@/data/pool-legends-170.json";
+import current170Data from "@/data/pool-current-170.json";
+import normal170Data from "@/data/pool-normal-170.json";
 import {
   CANONICAL_HISTORICAL_PLAYERS,
   HISTORICAL_SEASONS,
@@ -18,6 +21,9 @@ import { getActivePlayerPool } from "@/lib/auction/rules";
 
 export const LEGENDS_PLAYERS: Player[] = legendsData as Player[];
 export const IPL_2027_PLAYERS: Player[] = ipl2027Data as Player[];
+export const LEGENDS_170_PLAYERS: Player[] = legends170Data as unknown as Player[];
+export const CURRENT_170_PLAYERS: Player[] = current170Data as unknown as Player[];
+export const NORMAL_170_PLAYERS: Player[] = normal170Data as unknown as Player[];
 
 // Build name -> existing verified catalog entry lookup across Legends & IPL 2027
 const CATALOG_BY_NAME = new Map<string, Player>();
@@ -220,7 +226,9 @@ export function getBaseDataset(
   mode: GameMode,
   playStyle: "recreate" | "draft" = "draft"
 ): Player[] {
-  if (mode === "legends") return LEGENDS_PLAYERS;
+  if (mode === "legends") return LEGENDS_170_PLAYERS;
+  if (mode === "current") return CURRENT_170_PLAYERS;
+  if (mode === "normal") return NORMAL_170_PLAYERS;
   if (isHistoricalMode(mode)) {
     return buildHistoricalSeasonPlayers(mode, playStyle);
   }

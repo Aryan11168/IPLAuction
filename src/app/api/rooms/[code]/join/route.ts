@@ -44,9 +44,13 @@ export async function POST(
       participantId,
       token,
     });
+    const isHttps =
+      req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() === "https" ||
+      req.nextUrl.protocol === "https:";
     res.cookies.set(`aa_token_${code.toUpperCase()}`, token, {
       httpOnly: true,
       sameSite: "lax",
+      secure: isHttps,
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
     });

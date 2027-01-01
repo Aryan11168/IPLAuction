@@ -15,7 +15,16 @@ export async function POST(
     if (!actorId) {
       return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
     }
-    const room = await startAuction(code, actorId);
+    let skipIntro = false;
+    try {
+      const body = await req.json();
+      if (body && typeof body.skipIntro === "boolean") {
+        skipIntro = body.skipIntro;
+      }
+    } catch {
+      // No JSON body provided — default to 30s Opening Ceremony intro
+    }
+    const room = await startAuction(code, actorId, { skipIntro });
     return NextResponse.json({
       ok: true,
       room: sanitizeRoomForParticipant(room, actorId),

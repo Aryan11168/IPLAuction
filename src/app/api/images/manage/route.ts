@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { checkRateLimit } from "@/lib/server/rate-limit";
 
 const ROOT = process.cwd();
 const LEGENDS_PATH = path.join(ROOT, "src/data/legends.json");
@@ -98,8 +99,52 @@ const ReplaceSchema = z.object({
   licence: z.string().optional(),
 });
 
+function detectImageExtension(buf: Buffer): ".jpg" | ".png" | ".webp" | null {
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return ".jpg";
+  }
+  if (
+    buf.length >= 8 &&
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47 &&
+    buf[4] === 0x0d &&
+    buf[5] === 0x0a &&
+    buf[6] === 0x1a &&
+    buf[7] === 0x0a
+  ) {
+    return ".png";
+  }
+  if (
+    buf.length >= 12 &&
+    buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buf.subarray(8, 12).toString("ascii") === "WEBP"
+  ) {
+    return ".webp";
+  }
+  return null;
+}
+
 export async function POST(req: NextRequest) {
   try {
+    const ip = req.headers.get("x-forwarded-for") || "local";
+    if (!checkRateLimit(`img-manage:${ip}`, 15, 60000)) {
+      return NextResponse.json({ ok: false, error: "Too many image management requests." }, { status: 429 });
+    }
+    const adminKey = process.env.ADMIN_IMAGE_KEY;
+    const providedKey = req.headers.get("x-admin-key");
+    if (adminKey) {
+      if (providedKey !== adminKey) {
+        return NextResponse.json({ ok: false, error: "Forbidden: valid x-admin-key required." }, { status: 403 });
+      }
+    } else if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { ok: false, error: "Image mutations are disabled in production unless ADMIN_IMAGE_KEY is configured." },
+        { status: 403 }
+      );
+    }
+
     const contentType = req.headers.get("content-type") || "";
 
     // Real file upload saved permanently under public/player-images/custom-players/
@@ -117,12 +162,19 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "Image must be under 5 MB." }, { status: 400 });
       }
 
+      const rawBuf = Buffer.from(await file.arrayBuffer());
+      const ext = detectImageExtension(rawBuf);
+      if (!ext) {
+        return NextResponse.json(
+          { ok: false, error: "Invalid image file contents. Only real JPG, PNG, or WebP files are allowed." },
+          { status: 400 }
+        );
+      }
       fs.mkdirSync(CUSTOM_DIR, { recursive: true });
-      const ext = file.type.includes("png") ? ".png" : file.type.includes("webp") ? ".webp" : ".jpg";
       const safeId = playerId.replace(/[^a-zA-Z0-9_-]/g, "");
       const fileName = `${safeId}-${Date.now()}${ext}`;
       const outPath = path.join(CUSTOM_DIR, fileName);
-      fs.writeFileSync(outPath, Buffer.from(await file.arrayBuffer()));
+      fs.writeFileSync(outPath, rawBuf);
       const publicUrl = `/player-images/custom-players/${fileName}`;
 
       let updated = false;

@@ -10,6 +10,7 @@ interface PlayerAvatarProps {
   size?: "sm" | "md" | "lg" | "hero";
   rarityConfig?: RarityConfig;
   className?: string;
+  hideRating?: boolean;
 }
 
 const COUNTRY_COLORS: Record<string, [string, string]> = {
@@ -45,6 +46,7 @@ export function PlayerAvatar({
   size = "md",
   rarityConfig = DEFAULT_RARITY_CONFIG,
   className,
+  hideRating = false,
 }: PlayerAvatarProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const [c1, c2] = COUNTRY_COLORS[player.country] || ["#334155", "#0f172a"];
@@ -111,7 +113,9 @@ export function PlayerAvatar({
             <div className="relative z-10 w-full px-3 py-2 bg-slate-950/75 backdrop-blur-sm border-t border-white/10 flex items-center justify-between text-[11px] font-semibold tracking-wider text-slate-200">
               <span>{getCountryCode(player.country)}</span>
               <span style={{ color: roleMeta.accentHex }}>{roleMeta.short}</span>
-              <span className="text-amber-300 tabular-nums">OVR {player.overallRating}</span>
+              {!hideRating && (
+                <span className="text-amber-300 tabular-nums">OVR {player.overallRating}</span>
+              )}
             </div>
           )}
         </div>

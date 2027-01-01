@@ -4,7 +4,6 @@ import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Bookmark,
-  CheckCircle2,
   Gavel,
   Radio,
   RefreshCw,
@@ -16,6 +15,7 @@ import {
 import { ChatVoicePanel } from "@/components/ChatVoicePanel";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { RarityBadge } from "@/components/RarityBadge";
+import { SmoothProgressBar } from "@/components/SmoothProgressBar";
 import { TeamCrest } from "@/components/TeamCrest";
 import { useRoomStream } from "@/hooks/useRoomStream";
 import { soundEngine } from "@/lib/audio/sound-engine";
@@ -53,7 +53,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
   const [nowMs, setNowMs] = useState(Date.now());
 
   useEffect(() => {
-    const id = setInterval(() => setNowMs(Date.now()), 150);
+    const id = setInterval(() => setNowMs(Date.now()), 500);
     return () => clearInterval(id);
   }, []);
 
@@ -179,8 +179,14 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
             </div>
             <h1 className="text-2xl font-black text-white">{room.name}</h1>
             <p className="text-xs text-slate-400">
-              {room.rules.mode === "legends" ? "Legends Auction" : "IPL 2027 Auction"} •{" "}
-              {formatINR(room.rules.startingPurse)} purse
+              {room.rules.mode === "legends"
+                ? "Legends (170)"
+                : room.rules.mode === "current"
+                ? "Current (170)"
+                : room.rules.mode === "normal"
+                ? "Normal (170)"
+                : "Auction"}{" "}
+              • {formatINR(room.rules.startingPurse)} purse
             </p>
           </div>
 
@@ -204,7 +210,10 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
             </span>
             <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1">
               {room.teams.map((t) => {
-                const taken = t.managerIds.length > 0 && !room.rules.allowSharedTeamControl;
+                const taken =
+                  (t.managerIds.length > 0 && !room.rules.allowSharedTeamControl) ||
+                  (t.isBot && t.controlMode === "ai") ||
+                  Boolean(t.reservedForParticipantId && room.participants.find((p) => p.id === t.reservedForParticipantId)?.connectionStatus === "disconnected");
                 const picked = selectedJoinTeam === t.id;
                 return (
                   <button
@@ -215,7 +224,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                     className={cn(
                       "rounded-xl border p-2.5 flex items-center gap-2 text-left transition-all cursor-pointer",
                       picked
-                        ? "bg-amber-400/20 border-amber-400"
+                        ? "bg-[#C6F432]/15 border-[#C6F432]"
                         : taken
                         ? "opacity-40 border-slate-800 bg-slate-950"
                         : "bg-slate-900/70 border-slate-700"
@@ -230,7 +239,11 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                     <div className="min-w-0 leading-tight">
                       <div className="font-bold text-white text-xs">{t.code}</div>
                       <div className="text-[10px] text-slate-400 truncate">
-                        {taken ? "Taken" : formatINR(t.remainingPurse)}
+                        {taken
+                          ? t.isBot
+                            ? "AI"
+                            : "Taken"
+                          : `${t.rosterPlayerIds.length} pl • ${formatINR(t.remainingPurse)}`}
                       </div>
                     </div>
                   </button>
@@ -279,14 +292,12 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
         )
       : { eligible: false, reason: "Select a team to bid." };
 
-  const watchlistFiltered = Array.from(playersById.values())
-    .filter(
-      (p) =>
-        !watchSearch.trim() ||
-        p.fullName.toLowerCase().includes(watchSearch.trim().toLowerCase()) ||
-        p.primaryRole.toLowerCase().includes(watchSearch.trim().toLowerCase())
-    )
-    .slice(0, 60);
+  const watchlistFiltered = Array.from(playersById.values()).filter(
+    (p) =>
+      !watchSearch.trim() ||
+      p.fullName.toLowerCase().includes(watchSearch.trim().toLowerCase()) ||
+      p.primaryRole.toLowerCase().includes(watchSearch.trim().toLowerCase())
+  );
 
   return (
     <div className="min-h-dvh flex flex-col pb-24 broadcast-grid">
@@ -407,7 +418,15 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                 <div className="text-xs font-bold text-white">Pick a franchise to bid:</div>
                 <div className="grid grid-cols-2 gap-2">
                   {room.teams
-                    .filter((t) => t.managerIds.length === 0 || room.rules.allowSharedTeamControl)
+                    .filter(
+                      (t) =>
+                        !t.isBot &&
+                        (t.managerIds.length === 0 || room.rules.allowSharedTeamControl) &&
+                        !(
+                          t.reservedForParticipantId &&
+                          room.participants.find((p) => p.id === t.reservedForParticipantId)?.connectionStatus === "disconnected"
+                        )
+                    )
                     .map((t) => (
                       <button
                         key={t.id}
@@ -416,7 +435,12 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                         className="rounded-xl bg-slate-900 border border-slate-700 p-2.5 flex items-center gap-2 text-xs font-bold text-white cursor-pointer"
                       >
                         <TeamCrest code={t.code} primaryColor={t.primaryColor} accentColor={t.accentColor} size="sm" />
-                        <span>{t.code}</span>
+                        <div className="text-left leading-tight">
+                          <div>{t.code}</div>
+                          <div className="text-[10px] text-slate-400 font-normal">
+                            {t.rosterPlayerIds.length} pl • {formatINR(t.remainingPurse)}
+                          </div>
+                        </div>
                       </button>
                     ))}
                 </div>
@@ -476,7 +500,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                   </div>
 
                   <div className="flex items-center gap-3.5">
-                    <PlayerAvatar player={currentPlayer} size="lg" rarityConfig={room.rules.rarityConfig} />
+                    <PlayerAvatar player={currentPlayer} size="lg" rarityConfig={room.rules.rarityConfig} hideRating />
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="text-xs text-slate-300 flex items-center gap-1.5 flex-wrap">
                         <span>{getCountryFlag(currentPlayer.country)} {currentPlayer.country}</span>
@@ -494,12 +518,23 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                         >
                           {currentPlayer.primaryRole}
                         </span>
-                        <span className="text-[11px] font-bold text-amber-300 tabular-nums">
-                          OVR {currentPlayer.overallRating}
-                        </span>
                       </div>
                     </div>
                   </div>
+
+                  {/* Smooth 60fps Countdown Bar */}
+                  <SmoothProgressBar
+                    deadlineAt={lot.phase === "final_call" ? lot.finalCallDeadlineAt ?? lot.deadlineAt : lot.deadlineAt}
+                    totalSeconds={
+                      lot.phase === "final_call"
+                        ? Math.max(1, room.rules.finalCallSeconds ?? 3)
+                        : Math.max(1, room.rules.resetSecondsOnBid || room.rules.countdownSeconds)
+                    }
+                    remainingMsOnPause={lot.remainingMsOnPause}
+                    paused={room.status === "paused"}
+                    danger={lot.phase === "final_call"}
+                    className="rounded-full"
+                  />
 
                   {/* Current Price Strip */}
                   <div className="rounded-2xl bg-slate-950/90 border border-slate-800 p-3.5 flex items-center justify-between gap-2">
@@ -548,16 +583,6 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                           ? `SOLD TO ${lot.resultBanner?.teamCode} • ${formatINR(lot.resultBanner?.price || 0)}`
                           : "UNSOLD"}
                       </div>
-                    ) : isLeading ? (
-                      <div className="rounded-2xl bg-emerald-500/15 border-2 border-emerald-400/60 p-5 text-center space-y-1">
-                        <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
-                        <div className="text-lg font-black text-emerald-200">
-                          You Are Highest Bidder!
-                        </div>
-                        <div className="text-xs text-emerald-300/80 tabular-nums">
-                          Holding at {formatINR(lot.currentBid)}
-                        </div>
-                      </div>
                     ) : hasPassed ? (
                       <div className="rounded-2xl bg-slate-900 border border-slate-700 p-5 text-center text-sm font-semibold text-slate-400">
                         You passed on {currentPlayer.fullName}. Waiting for next player…
@@ -569,7 +594,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                           type="button"
                           disabled={!openEligibility.eligible || submitting || room.status !== "running"}
                           onClick={() => handleBid(lot.basePrice)}
-                          className="w-full min-h-[68px] rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 active:scale-[0.98] disabled:opacity-40 text-slate-950 font-black text-xl shadow-xl shadow-emerald-500/20 cursor-pointer"
+                          className="w-full min-h-[68px] rounded-2xl bg-[#C6F432] active:scale-[0.98] disabled:opacity-35 disabled:cursor-not-allowed text-[#080C17] font-black text-xl shadow-xl shadow-[#C6F432]/15 cursor-pointer"
                         >
                           OPEN BIDDING • {formatINR(lot.basePrice)}
                         </button>
@@ -580,13 +605,13 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                           type="button"
                           disabled={submitting || room.status !== "running"}
                           onClick={handlePass}
-                          className="w-full min-h-[54px] rounded-2xl bg-rose-500/20 active:scale-[0.98] border border-rose-500/50 text-rose-200 font-black text-base cursor-pointer"
+                          className="w-full min-h-[54px] rounded-2xl bg-rose-500/20 active:scale-[0.98] border border-rose-500/50 text-rose-200 font-black text-base cursor-pointer disabled:opacity-35"
                         >
                           PASS
                         </button>
                       </div>
                     ) : (
-                      /* STAGE 2: RAISING */
+                      /* STAGE 2: RAISING (kept in place & disabled when already leading!) */
                       <div className="space-y-2.5">
                         <div className="grid grid-cols-2 gap-2.5">
                           {incSteps.map((step) => {
@@ -604,10 +629,10 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                               <button
                                 key={step}
                                 type="button"
-                                disabled={!check.eligible || submitting || room.status !== "running"}
+                                disabled={isLeading || !check.eligible || submitting || room.status !== "running"}
                                 onClick={() => handleBid(nextBid)}
                                 className={cn(
-                                  "min-h-[72px] rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 active:scale-[0.97] disabled:opacity-35 text-slate-950 font-black p-3 shadow-lg cursor-pointer",
+                                  "min-h-[72px] rounded-2xl bg-[#C6F432] active:scale-[0.97] disabled:opacity-35 disabled:cursor-not-allowed text-[#080C17] font-black p-3 shadow-lg cursor-pointer",
                                   incSteps.length === 1 && "col-span-2"
                                 )}
                               >
@@ -621,9 +646,9 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                         </div>
                         <button
                           type="button"
-                          disabled={submitting || room.status !== "running"}
+                          disabled={isLeading || submitting || room.status !== "running"}
                           onClick={handlePass}
-                          className="w-full min-h-[52px] rounded-2xl bg-rose-500/20 active:scale-[0.98] border border-rose-500/50 text-rose-200 font-black text-base cursor-pointer"
+                          className="w-full min-h-[52px] rounded-2xl bg-rose-500/20 active:scale-[0.98] disabled:opacity-35 disabled:cursor-not-allowed border border-rose-500/50 text-rose-200 font-black text-base cursor-pointer"
                         >
                           PASS
                         </button>
@@ -708,7 +733,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                           <div className="min-w-0">
                             <div className="font-bold text-white truncate">{p.fullName}</div>
                             <div className="text-[10px] text-slate-400">
-                              {p.primaryRole} • {p.isIndian ? "IND" : p.country} • OVR {p.overallRating}
+                              {p.primaryRole} • {p.isIndian ? "IND" : p.country}
                             </div>
                           </div>
                         </div>
@@ -745,7 +770,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                     <div className="min-w-0">
                       <div className="font-bold text-white truncate">{p.fullName}</div>
                       <div className="text-[10px] text-slate-400">
-                        {p.primaryRole} • {p.country} • OVR {p.overallRating} • Base {formatINR(p.basePrice)}
+                        {p.primaryRole} • {p.country} • Base {formatINR(p.basePrice)}
                       </div>
                     </div>
                     <button
@@ -774,7 +799,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
           <div className="stadium-panel rounded-2xl p-4 space-y-2.5 text-xs">
             <h2 className="font-bold text-white text-sm mb-2">{room.rules.presetName}</h2>
             {[
-              ["Mode", room.rules.mode === "legends" ? "Legends (200)" : "IPL 2027 (193)"],
+              ["Mode", room.rules.mode === "legends" ? "Legends (170)" : room.rules.mode === "current" ? "Current (170)" : room.rules.mode === "normal" ? "Normal (170)" : "Auction"],
               ["Starting Purse", formatINR(room.rules.startingPurse)],
               ["Squad Size", `${room.rules.minSquadSize}–${room.rules.maxSquadSize}`],
               ["Overseas Limit", room.rules.overseasLimitEnabled ? `${room.rules.maxOverseasInSquad} squad / ${room.rules.maxOverseasInXI} XI` : "Disabled"],

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CRORE, LAKH } from "@/lib/format";
 import { getPresetById } from "@/lib/auction/rules";
-import { LEGENDS_PLAYERS, getPlayerMapForRules } from "@/lib/data/players";
+import { LEGENDS_PLAYERS } from "@/lib/data/players";
 import {
   PREDEFINED_PROFILES,
   buildHeadToHead,
@@ -66,7 +66,7 @@ describe("Section 21: Advanced Statistical Analytics Engine", () => {
 
   it("produces different rankings across Test Era vs Best IPL Team profiles and builds Head-to-Head verdicts", () => {
     const rules = getPresetById("legends-classic").rules;
-    const map = getPlayerMapForRules(rules);
+    const map = new Map(LEGENDS_PLAYERS.map((p) => [p.id, p]));
 
     const classicGreats = LEGENDS_PLAYERS.filter((p) =>
       ["Don Bradman", "Garfield Sobers", "Malcolm Marshall", "Viv Richards", "Richard Hadlee"].includes(p.fullName)
@@ -136,7 +136,7 @@ describe("Auctioneer Role Separation, Section 22 Reconnection, Chat/Voice Modera
     const { participantId: p1 } = await joinRoom({ code: room.code, name: "Alice" });
     await assignTeam({ code: room.code, actorId: p1, teamId: "csk" });
 
-    const started = await startAuction(room.code, auctioneerId);
+    const started = await startAuction(room.code, auctioneerId, { skipIntro: true });
     await expect(
       placeBid({
         code: room.code,
@@ -196,7 +196,7 @@ describe("Auctioneer Role Separation, Section 22 Reconnection, Chat/Voice Modera
     const { participantId: aliceId, token: aliceToken } = await joinRoom({ code: room.code, name: "Alice" });
     const { participantId: bobId } = await joinRoom({ code: room.code, name: "Bob" });
     await assignTeam({ code: room.code, actorId: aliceId, teamId: "mi" });
-    await startAuction(room.code, auctioneerId);
+    await startAuction(room.code, auctioneerId, { skipIntro: true });
 
     // Simulate Alice disconnecting during active bidding -> auto-pauses & reserves MI
     const afterDisc = await markParticipantDisconnected({ code: room.code, actorId: aliceId });

@@ -7,8 +7,15 @@ const TtsSchema = z.object({
   style: z
     .enum(["professional", "excited", "dramatic", "premium", "aggressive", "conversational", "energetic"])
     .default("excited"),
-  lang: z.string().max(16).default("en-IN"),
-  voiceId: z.string().max(100).optional(),
+  lang: z
+    .string()
+    .regex(/^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/)
+    .max(16)
+    .default("en-IN"),
+  voiceId: z
+    .string()
+    .regex(/^[a-zA-Z0-9_.-]{1,100}$/)
+    .optional(),
   speed: z.number().min(0.6).max(1.5).optional(),
   pitch: z.number().min(0.6).max(1.4).optional(),
   stability: z.number().min(0).max(1).optional(),

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Bot,
-  Eye,
   Gavel,
   Play,
   Radio,
@@ -36,7 +35,6 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
   const setSession = useAuctionStore((s) => s.setSession);
 
   const [joinName, setJoinName] = useState("");
-  const [joinSpectator, setJoinSpectator] = useState(false);
   const [joining, setJoining] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [origin, setOrigin] = useState("http://localhost:3000");
@@ -71,7 +69,7 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
     setActionError(null);
     const res = await sendAction<{ token?: string; participantId?: string }>("join", {
       name: joinName.trim(),
-      spectator: joinSpectator,
+      spectator: false,
     });
     setJoining(false);
     if (!res.ok) {
@@ -149,9 +147,17 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
             <div className="min-w-0">
               <h1 className="font-bold text-white text-sm sm:text-base truncate">{room.name}</h1>
               <div className="text-[11px] text-slate-400 flex items-center gap-2">
-                <span className="font-mono text-amber-300 font-bold">{room.code}</span>
+                <span className="font-mono text-[#C6F432] font-bold">{room.code}</span>
                 <span>•</span>
-                <span>{room.rules.mode === "legends" ? "Legends (200)" : "IPL 2027 (193)"}</span>
+                <span>
+                  {room.rules.mode === "legends"
+                    ? "Legends (170)"
+                    : room.rules.mode === "current"
+                    ? "Current (170)"
+                    : room.rules.mode === "normal"
+                    ? "Normal (170)"
+                    : "Auction"}
+                </span>
               </div>
             </div>
           </div>
@@ -230,15 +236,6 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
                   placeholder="Your name"
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white"
                 />
-                <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={joinSpectator}
-                    onChange={(e) => setJoinSpectator(e.target.checked)}
-                    className="accent-amber-400"
-                  />
-                  <span>Join as Spectator (watch only)</span>
-                </label>
                 <button
                   type="submit"
                   disabled={joining}
@@ -255,9 +252,9 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
                 <button
                   type="button"
                   onClick={handleStart}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black py-3.5 text-sm shadow-lg shadow-emerald-500/20 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6F432] hover:bg-[#d6ff52] text-[#080C17] font-black py-3.5 text-sm shadow-lg shadow-[#C6F432]/15 cursor-pointer"
                 >
-                  <Play className="w-4 h-4 fill-slate-950" />
+                  <Play className="w-4 h-4 fill-[#080C17]" />
                   <span>Start Live Auction</span>
                 </button>
               )}
@@ -277,16 +274,6 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
                   Phone Pad
                 </Link>
               </div>
-              {me && (
-                <button
-                  type="button"
-                  onClick={() => handlePickTeam(null)}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 py-2 text-xs cursor-pointer"
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Switch to Spectator Mode</span>
-                </button>
-              )}
             </div>
 
             {/* Participants Roster */}

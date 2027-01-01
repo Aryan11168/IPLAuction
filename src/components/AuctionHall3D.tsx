@@ -29,6 +29,7 @@ interface AuctionHall3DProps {
   leadingTeam: TeamState | null;
   myTeamId: string | null;
   secondsLeft: number;
+  isFullscreen?: boolean;
 }
 
 class WebGLErrorBoundary extends Component<
@@ -74,8 +75,24 @@ function useLedScreenTexture(params: {
   secondsLeft: number;
   rarityLabel: string;
   rarityHex: string;
+  introActive?: boolean;
+  roomName?: string;
+  teamCount?: number;
+  playerCount?: number;
 }) {
-  const { player, leadingTeam, phase, currentBid, secondsLeft, rarityLabel, rarityHex } = params;
+  const {
+    player,
+    leadingTeam,
+    phase,
+    currentBid,
+    secondsLeft,
+    rarityLabel,
+    rarityHex,
+    introActive,
+    roomName,
+    teamCount,
+    playerCount,
+  } = params;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const textureRef = useRef<THREE.CanvasTexture | null>(null);
   const imgCacheRef = useRef<{ url: string; img: HTMLImageElement } | null>(null);
@@ -142,7 +159,31 @@ function useLedScreenTexture(params: {
       ctx.fillText(timerTxt, 870, 54);
       ctx.textAlign = "left";
 
-      if (player) {
+      if (introActive) {
+        ctx.fillStyle = "rgba(198,244,50,0.14)";
+        ctx.fillRect(46, 102, 932, 318);
+        ctx.strokeStyle = "#C6F432";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(46, 102, 932, 318);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#C6F432";
+        ctx.font = "900 28px system-ui, sans-serif";
+        ctx.fillText("OPENING CEREMONY", 512, 168);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 64px system-ui, sans-serif";
+        ctx.fillText(`${teamCount ?? 0} teams · ${playerCount ?? 0} players`, 512, 260);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 32px system-ui, sans-serif";
+        ctx.fillText(roomName || "Auction Arena", 512, 332);
+
+        ctx.fillStyle = "#C6F432";
+        ctx.font = "800 22px system-ui, sans-serif";
+        ctx.fillText(`First player on the block in ${secondsLeft}s`, 512, 386);
+        ctx.textAlign = "left";
+      } else if (player) {
         // Portrait frame
         ctx.fillStyle = "#0b1326";
         ctx.fillRect(46, 108, 210, 260);
@@ -182,7 +223,7 @@ function useLedScreenTexture(params: {
 
         ctx.fillStyle = "#cbd5e1";
         ctx.font = "700 24px system-ui, sans-serif";
-        ctx.fillText(`${player.country}  •  ${player.primaryRole}  •  OVR ${player.overallRating}`, 288, 240);
+        ctx.fillText(`${player.country}  •  ${player.primaryRole}`, 288, 240);
 
         ctx.fillStyle = "#94a3b8";
         ctx.font = "600 18px system-ui, sans-serif";
@@ -236,7 +277,7 @@ function useLedScreenTexture(params: {
     } else {
       paint(null);
     }
-  }, [player, leadingTeam, phase, currentBid, secondsLeft, rarityLabel, rarityHex]);
+  }, [player, leadingTeam, phase, currentBid, secondsLeft, rarityLabel, rarityHex, introActive, roomName, teamCount, playerCount]);
 
   return textureRef.current;
 }
@@ -709,6 +750,10 @@ function AuctioneerStage({
   rarityLabel,
   rarityHex,
   highDetail,
+  introActive,
+  roomName,
+  teamCount,
+  playerCount,
 }: {
   phase: string;
   player: Player | null;
@@ -718,6 +763,10 @@ function AuctioneerStage({
   rarityLabel: string;
   rarityHex: string;
   highDetail: boolean;
+  introActive?: boolean;
+  roomName?: string;
+  teamCount?: number;
+  playerCount?: number;
 }) {
   const screenTex = useLedScreenTexture({
     player,
@@ -727,6 +776,10 @@ function AuctioneerStage({
     secondsLeft,
     rarityLabel,
     rarityHex,
+    introActive,
+    roomName,
+    teamCount,
+    playerCount,
   });
 
   const stageAccent =
@@ -899,12 +952,13 @@ function PerfTracker({ onSample }: { onSample: (fps: number) => void }) {
   return null;
 }
 
-export function AuctionHall3D({
+export const AuctionHall3D = React.memo(function AuctionHall3D({
   room,
   currentPlayer,
   leadingTeam,
   myTeamId,
   secondsLeft,
+  isFullscreen = false,
 }: AuctionHall3DProps) {
   const [cameraMode, setCameraMode] = useState<CameraMode>("auto");
   const [fps, setFps] = useState<number>(60);
@@ -914,7 +968,8 @@ export function AuctionHall3D({
   const setGraphicsPreset = useSettingsStore((s) => s.setGraphicsPreset);
   const quality = graphics.preset;
 
-  const phase = room.activeLot?.phase || "idle";
+  const introActive = room.status === "intro";
+  const phase = introActive ? "intro" : room.activeLot?.phase || "idle";
   const currentBid = room.activeLot?.currentBid || 0;
   const bidCount = room.activeLot?.bids.filter((b) => !b.undone).length || 0;
   const isBattle = phase === "bidding" && bidCount >= 4;
@@ -969,7 +1024,12 @@ export function AuctionHall3D({
 
   return (
     <div
-      className="relative w-full rounded-3xl overflow-hidden border border-amber-400/50 bg-[#0f1b33] shadow-2xl"
+      className={cn(
+        "relative w-full overflow-hidden bg-[#0f1b33] shadow-2xl",
+        isFullscreen
+          ? "h-full rounded-none border-0"
+          : "rounded-3xl border border-white/15"
+      )}
       style={{ contain: "layout paint" }}
     >
       {/* Top Camera & Graphics Toolbar */}
@@ -1056,20 +1116,22 @@ export function AuctionHall3D({
 
       {/* Bottom Broadcast HUD Pill (Always razor-sharp from every camera angle) */}
       <div className="absolute bottom-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <div className="pointer-events-auto rounded-xl bg-slate-950/85 backdrop-blur-md border border-slate-700/80 px-3 py-1.5 text-xs flex items-center gap-2">
-          {currentPlayer ? (
+        <div className="pointer-events-auto rounded-xl bg-[#080C17]/90 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs flex items-center gap-2">
+          {introActive ? (
             <>
-              <span className="font-black text-white">{currentPlayer.fullName}</span>
+              <span className="font-black text-[#C6F432] uppercase tracking-wider">Opening Ceremony</span>
               <span className="text-slate-400">•</span>
-              <span className="text-amber-300 font-black tabular-nums">{formatINR(currentBid)}</span>
+              <span className="font-bold text-white">{room.teams.length} teams · {room.queuePlayerIds.length} players</span>
+            </>
+          ) : currentPlayer ? (
+            <>
               {leadingTeam && (
-                <span
-                  className="rounded px-1.5 py-0.5 text-[10px] font-black text-white"
-                  style={{ backgroundColor: leadingTeam.primaryColor }}
-                >
-                  {leadingTeam.code}
+                <span className="font-black text-[#C6F432] uppercase tracking-wider">
+                  {leadingTeam.code} / {phase === "sold" ? "SOLD" : "LEADS"}
                 </span>
               )}
+              <span className="font-black text-white">{currentPlayer.fullName}</span>
+              <span className="text-[#C6F432] font-black tabular-nums">{formatINR(currentBid)}</span>
             </>
           ) : (
             <span className="text-slate-300">Auction Hall Ready</span>
@@ -1078,16 +1140,20 @@ export function AuctionHall3D({
         <div
           className={cn(
             "pointer-events-auto rounded-xl px-3 py-1.5 font-mono font-black text-sm tabular-nums border",
-            phase === "final_call"
+            introActive
+              ? "bg-[#080C17]/90 text-[#C6F432] border-[#C6F432]/50"
+              : phase === "final_call"
               ? "bg-rose-600 text-white border-rose-300 animate-pulse"
               : phase === "sold"
               ? "bg-emerald-600 text-white border-emerald-300"
               : phase === "unsold"
               ? "bg-rose-900 text-rose-100 border-rose-400"
-              : "bg-slate-950/85 text-amber-300 border-slate-700/80"
+              : "bg-[#080C17]/90 text-[#C6F432] border-white/15"
           )}
         >
-          {phase === "final_call"
+          {introActive
+            ? `${secondsLeft}s`
+            : phase === "final_call"
             ? `FINAL CALL ${secondsLeft}s`
             : phase === "sold"
             ? "SOLD!"
@@ -1099,12 +1165,12 @@ export function AuctionHall3D({
 
       <WebGLErrorBoundary
         fallback={
-          <div className="h-[460px] flex items-center justify-center p-8 text-center text-sm text-slate-200">
+          <div className={cn("flex items-center justify-center p-8 text-center text-sm text-slate-200", isFullscreen ? "h-full" : "h-[460px]")}>
             WebGL 3D rendering is unavailable. Switch back to 2D Stage above — all live bidding controls remain active.
           </div>
         }
       >
-        <div className="h-[480px] sm:h-[540px] w-full">
+        <div className={cn("w-full", isFullscreen ? "h-full" : "h-[480px] sm:h-[540px]")}>
           <Canvas
             dpr={dpr}
             shadows={graphics.shadows}
@@ -1176,6 +1242,10 @@ export function AuctionHall3D({
               rarityLabel={rarityInfo?.label || "NORMAL"}
               rarityHex={rarityInfo?.hex || "#f5b942"}
               highDetail={highDetail}
+              introActive={introActive}
+              roomName={room.name}
+              teamCount={room.teams.length}
+              playerCount={room.queuePlayerIds.length}
             />
 
             {/* Participating Franchise Bidding Stations + Upgraded Articulated PBR Representatives */}
@@ -1211,4 +1281,4 @@ export function AuctionHall3D({
       </WebGLErrorBoundary>
     </div>
   );
-}
+});

@@ -7,6 +7,8 @@ export type PlayerRole =
 
 export type GameMode =
   | "legends"
+  | "current"
+  | "normal"
   | "ipl-2027"
   | "ipl-2022"
   | "ipl-2023"
@@ -136,7 +138,7 @@ export interface AISquadSnapshot {
   lastAction: "BID" | "WAIT" | "PASS" | "STOP" | null;
 }
 
-export type RoomStatus = "lobby" | "running" | "paused" | "completed";
+export type RoomStatus = "lobby" | "intro" | "running" | "paused" | "completed";
 
 export type LotPhase = "idle" | "opening" | "bidding" | "final_call" | "sold" | "unsold";
 
@@ -544,6 +546,7 @@ export interface AuctionRoomState {
   createdAt: number;
   updatedAt: number;
   status: RoomStatus;
+  introEndsAt?: number | null;
   rulesLocked: boolean;
   round: number;
   rules: AuctionRules;

@@ -71,6 +71,21 @@ function getGlobal(): GlobalStore {
   if (!store.loaded) {
     store.loaded = true;
     loadFromDisk(store);
+    // Lightweight background disconnect / 20s device-release sweep
+    const sweepTimer = setInterval(() => {
+      const now = Date.now();
+      for (const room of store.rooms.values()) {
+        if (room.soloMode || (room.status !== "running" && room.status !== "paused")) continue;
+        try {
+          sweepDisconnectedParticipantsLocked(room, now);
+        } catch {
+          // ignore transient sweep error
+        }
+      }
+    }, 3000);
+    if (typeof (sweepTimer as unknown as { unref?: () => void }).unref === "function") {
+      (sweepTimer as unknown as { unref: () => void }).unref();
+    }
   }
   return store;
 }
@@ -541,7 +556,7 @@ export async function joinRoom(params: {
         }
         if (wasDisconnected) {
           const team = room.teams.find((t) => t.id === existing.teamId);
-          if (team && team.controlMode !== "temp_ai") {
+          if (team && team.controlMode !== "temp_ai" && team.controlMode !== "host") {
             team.isBot = false;
             team.controlMode = "human";
           }
@@ -553,6 +568,7 @@ export async function joinRoom(params: {
               ? `${existing.name} reconnected and reclaimed ${team.name} (${team.code}).`
               : `${existing.name} reconnected.`
           );
+          maybeAutoResumeOnReconnectLocked(room);
         }
         emitRoom(room);
         return { room, participantId: existing.id, token: params.existingToken! };
@@ -646,7 +662,14 @@ export async function assignTeam(params: {
         );
       }
       if (room.status !== "lobby" && !isHost) {
-        throw new Error("Team assignments are locked once the auction has started.");
+        const isReclaimableSlot =
+          !requested.isBot &&
+          requested.managerIds.length === 0 &&
+          !requested.reservedForParticipantId &&
+          (requested.controlMode === "open" || requested.controlMode === "human");
+        if (!isReclaimableSlot) {
+          throw new Error("Team assignments are locked once the auction has started.");
+        }
       }
       if (
         !isHost &&
@@ -725,6 +748,8 @@ export async function assignTeam(params: {
     target.ready = true;
 
     addEvent(room, "team_assigned", actor.name, `${target.name} took control of ${team.name} (${team.code}).`);
+    // If reclaiming an abandoned/released team during a disconnect pause, auto-resume!
+    maybeAutoResumeOnReconnectLocked(room);
     emitRoom(room);
     return room;
   });
@@ -946,13 +971,75 @@ function startAuctionInternal(room: AuctionRoomState) {
   presentLot(room, room.queuePlayerIds[0]);
 }
 
-export async function startAuction(code: string, actorId: string): Promise<AuctionRoomState> {
+export function deleteRoom(code: string): boolean {
+  const store = getGlobal();
+  const key = code.toUpperCase();
+  if (!store.rooms.has(key)) return false;
+  clearRoomTimers(key);
+  store.rooms.delete(key);
+  for (const [tok, meta] of store.tokens) {
+    if (meta.roomCode === key) store.tokens.delete(tok);
+  }
+  scheduleSave(store);
+  return true;
+}
+
+export async function startAuction(
+  code: string,
+  actorId: string,
+  options?: { skipIntro?: boolean }
+): Promise<AuctionRoomState> {
   return withRoomLock(code.toUpperCase(), () => {
     const room = getRoom(code);
     if (!room) throw new Error("Room not found.");
     if (actorId !== room.hostParticipantId) throw new Error("Only the host can start the auction.");
     if (room.status !== "lobby") throw new Error("Auction already started.");
-    startAuctionInternal(room);
+
+    if (options?.skipIntro) {
+      room.introEndsAt = null;
+      startAuctionInternal(room);
+      return room;
+    }
+
+    // 30-second Opening Ceremony intro before Lot #1
+    const pool = getPoolForRules(room.rules);
+    const issues = validateAuctionRules(room.rules, pool.length, room.teams.length);
+    const errors = issues.filter((i) => i.severity === "error");
+    if (errors.length > 0) {
+      throw new Error(errors.map((e) => e.message).join(" "));
+    }
+    room.status = "intro";
+    room.rulesLocked = true;
+    room.round = 1;
+    room.queuePlayerIds = buildAuctionQueue(pool, room.rules.presentationOrder);
+    room.currentLotCursor = 0;
+    room.unsoldPlayerIds = [];
+    room.results = [];
+    room.allBids = [];
+    room.introEndsAt = Date.now() + 30_000;
+    addEvent(
+      room,
+      "auction_started",
+      "Host",
+      `Opening ceremony started (${room.teams.length} teams, ${room.queuePlayerIds.length} players). First player in 30 seconds.`
+    );
+    emitRoom(room);
+
+    const store = getGlobal();
+    const key = room.code.toUpperCase();
+    const existing = store.advanceTimers.get(key);
+    if (existing) clearTimeout(existing);
+    const timer = setTimeout(() => {
+      store.advanceTimers.delete(key);
+      withRoomLock(key, () => {
+        const r = store.rooms.get(key);
+        if (!r || r.status !== "intro") return;
+        r.introEndsAt = null;
+        r.status = "running";
+        presentLot(r, r.queuePlayerIds[0]);
+      }).catch(() => {});
+    }, 30_000);
+    store.advanceTimers.set(key, timer);
     return room;
   });
 }
@@ -1290,7 +1377,11 @@ function executeBidLocked(
 
 function executePassLocked(room: AuctionRoomState, team: TeamState, silent = false) {
   const lot = room.activeLot;
-  if (!lot || (lot.phase !== "opening" && lot.phase !== "bidding")) return;
+  if (
+    !lot ||
+    (lot.phase !== "opening" && lot.phase !== "bidding" && lot.phase !== "final_call")
+  )
+    return;
   if (lot.leadingTeamId === team.id) {
     if (!silent) throw new Error("Leading bidder cannot pass.");
     return;
@@ -1524,8 +1615,7 @@ export async function placeBid(params: {
     }
     const deadlineToCheck =
       lot.phase === "final_call" ? lot.finalCallDeadlineAt : lot.deadlineAt;
-    if (deadlineToCheck && Date.now() > deadlineToCheck) {
-      finalizeCurrentLotLocked(room);
+    if (deadlineToCheck && Date.now() > deadlineToCheck + 350) {
       throw new Error("Auction deadline already passed for this player.");
     }
     if (
@@ -1628,7 +1718,16 @@ export async function passCurrentLot(params: {
 export async function hostControl(params: {
   code: string;
   actorId: string;
-  action: "pause" | "resume" | "skip" | "next" | "undo" | "unsold_round" | "complete";
+  action:
+    | "pause"
+    | "resume"
+    | "skip"
+    | "next"
+    | "undo"
+    | "restart_lot"
+    | "skip_intro"
+    | "unsold_round"
+    | "complete";
 }): Promise<AuctionRoomState> {
   return withRoomLock(params.code.toUpperCase(), () => {
     const room = getRoom(params.code);
@@ -1638,6 +1737,42 @@ export async function hostControl(params: {
     }
 
     switch (params.action) {
+      case "skip_intro": {
+        if (room.status !== "intro") return room;
+        clearRoomTimers(room.code);
+        room.introEndsAt = null;
+        room.status = "running";
+        addEvent(room, "auction_started", "Host", "Opening ceremony skipped — bidding begins now!");
+        presentLot(room, room.queuePlayerIds[0]);
+        return room;
+      }
+      case "restart_lot": {
+        const lot = room.activeLot;
+        if (!lot) throw new Error("No active player lot to restart.");
+        clearRoomTimers(room.code);
+        for (const b of lot.bids) {
+          b.undone = true;
+          const m = room.allBids.find((x) => x.id === b.id);
+          if (m) m.undone = true;
+        }
+        lot.bids = [];
+        lot.currentBid = lot.basePrice;
+        lot.leadingTeamId = null;
+        lot.passedTeamIds = [];
+        lot.phase = "opening";
+        lot.finalCallStartedAt = null;
+        lot.finalCallDeadlineAt = null;
+        lot.remainingMsOnPause = null;
+        lot.bidVersion += 1;
+        lot.timerVersion = (lot.timerVersion ?? 0) + 1;
+        lot.deadlineAt = Date.now() + room.rules.countdownSeconds * 1000;
+        room.status = "running";
+        addEvent(room, "bid_undone", "Host", "Restarted bidding for current player from base price.");
+        emitRoom(room);
+        scheduleDeadlineTimer(room.code);
+        scheduleBotTurn(room.code);
+        return room;
+      }
       case "pause": {
         if (!room.rules.allowHostPause) throw new Error("Host pause is disabled in rules.");
         if (room.status !== "running") return room;
@@ -1686,7 +1821,12 @@ export async function hostControl(params: {
       }
       case "next": {
         clearRoomTimers(room.code);
-        if (room.activeLot && (room.activeLot.phase === "opening" || room.activeLot.phase === "bidding")) {
+        if (
+          room.activeLot &&
+          (room.activeLot.phase === "opening" ||
+            room.activeLot.phase === "bidding" ||
+            room.activeLot.phase === "final_call")
+        ) {
           finalizeCurrentLotLocked(room);
         } else {
           advanceToNextLotLocked(room);
@@ -1696,8 +1836,14 @@ export async function hostControl(params: {
       case "undo": {
         if (!room.rules.allowHostUndo) throw new Error("Undo is disabled in rules.");
         const lot = room.activeLot;
-        if (lot && (lot.phase === "opening" || lot.phase === "bidding") && lot.bids.length > 0) {
-          const undoneBid = lot.bids.shift()!;
+        if (
+          lot &&
+          (lot.phase === "opening" || lot.phase === "bidding" || lot.phase === "final_call") &&
+          lot.bids.some((b) => !b.undone)
+        ) {
+          clearRoomTimers(room.code);
+          const idx = lot.bids.findIndex((b) => !b.undone);
+          const undoneBid = lot.bids[idx];
           undoneBid.undone = true;
           const match = room.allBids.find((b) => b.id === undoneBid.id);
           if (match) match.undone = true;
@@ -1710,13 +1856,43 @@ export async function hostControl(params: {
           } else {
             lot.currentBid = lot.basePrice;
             lot.leadingTeamId = null;
+            lot.passedTeamIds = [];
             lot.phase = "opening";
           }
+          lot.finalCallStartedAt = null;
+          lot.finalCallDeadlineAt = null;
+          lot.remainingMsOnPause = null;
           lot.bidVersion += 1;
+          lot.timerVersion = (lot.timerVersion ?? 0) + 1;
           lot.deadlineAt = Date.now() + room.rules.countdownSeconds * 1000;
-          addEvent(room, "bid_undone", "Host", `Undid bid of ${formatINR(undoneBid.amount)} by ${undoneBid.teamCode}.`);
+          addEvent(
+            room,
+            "bid_undone",
+            "Host",
+            `Undid bid of ${formatINR(undoneBid.amount)} by ${undoneBid.teamCode}. Timer reset.`
+          );
           emitRoom(room);
           scheduleDeadlineTimer(room.code);
+          scheduleBotTurn(room.code);
+          return room;
+        }
+        // If current lot has zero active bids, restart its timer so bidding starts cleanly again
+        if (lot && (lot.phase === "opening" || lot.phase === "bidding" || lot.phase === "final_call")) {
+          clearRoomTimers(room.code);
+          lot.currentBid = lot.basePrice;
+          lot.leadingTeamId = null;
+          lot.passedTeamIds = [];
+          lot.phase = "opening";
+          lot.finalCallStartedAt = null;
+          lot.finalCallDeadlineAt = null;
+          lot.remainingMsOnPause = null;
+          lot.bidVersion += 1;
+          lot.timerVersion = (lot.timerVersion ?? 0) + 1;
+          lot.deadlineAt = Date.now() + room.rules.countdownSeconds * 1000;
+          addEvent(room, "bid_undone", "Host", "Reset current player bidding to base price.");
+          emitRoom(room);
+          scheduleDeadlineTimer(room.code);
+          scheduleBotTurn(room.code);
           return room;
         }
         // Otherwise undo the most recent sold result!
@@ -1837,6 +2013,7 @@ export async function recordHeartbeat(params: {
             ? `${actor.name} reconnected to ${team.name} (${team.code}).`
             : `${actor.name} reconnected.`
         );
+        maybeAutoResumeOnReconnectLocked(room);
         emitRoom(room);
       }
     }
@@ -1861,12 +2038,50 @@ export async function markParticipantDisconnected(params: {
   });
 }
 
+function maybeAutoResumeOnReconnectLocked(room: AuctionRoomState) {
+  if (
+    room.status !== "paused" ||
+    !room.autoPausedReason ||
+    !room.autoPausedReason.startsWith("Waiting for ")
+  ) {
+    return;
+  }
+  const stillWaiting = room.participants.some(
+    (p) =>
+      !p.isBot &&
+      p.role !== "spectator" &&
+      p.teamId !== null &&
+      (p.connectionStatus === "disconnected" || !p.connected)
+  );
+  if (stillWaiting) return;
+
+  room.status = "running";
+  room.autoPausedReason = null;
+  if (
+    room.activeLot &&
+    (room.activeLot.phase === "opening" ||
+      room.activeLot.phase === "bidding" ||
+      room.activeLot.phase === "final_call")
+  ) {
+    const remaining = room.activeLot.remainingMsOnPause ?? room.rules.countdownSeconds * 1000;
+    room.activeLot.deadlineAt = Date.now() + remaining;
+    if (room.activeLot.phase === "final_call") {
+      room.activeLot.finalCallDeadlineAt = room.activeLot.deadlineAt;
+    }
+    room.activeLot.remainingMsOnPause = null;
+    scheduleDeadlineTimer(room.code);
+    scheduleBotTurn(room.code);
+  }
+  addEvent(room, "auction_resumed", "System", "Player reconnected — auction automatically resumed!");
+}
+
 function applyDisconnectToParticipantLocked(
   room: AuctionRoomState,
   p: AuctionRoomState["participants"][number],
   now: number
 ) {
-  const windowMs = (room.rules.reconnectWindowSeconds ?? 120) * 1000;
+  const windowSec = room.rules.reconnectWindowSeconds ?? 20;
+  const windowMs = windowSec * 1000;
   p.connected = false;
   p.connectionStatus = "disconnected";
   p.disconnectedAt = now;
@@ -1883,15 +2098,16 @@ function applyDisconnectToParticipantLocked(
     "participant_disconnected",
     p.name,
     team
-      ? `${p.name} (${team.name}) disconnected. Team RESERVED for ${room.rules.reconnectWindowSeconds ?? 120}s awaiting reconnection.`
+      ? `${p.name} (${team.name}) disconnected. Team paused & held for ${windowSec}s before releasing device.`
       : `${p.name} disconnected.`
   );
 
-  // Scenario 1: Disconnect during an active lot -> auto-pause if configured & team is involved
   const isActiveLot =
     room.status === "running" &&
     room.activeLot &&
-    (room.activeLot.phase === "opening" || room.activeLot.phase === "bidding");
+    (room.activeLot.phase === "opening" ||
+      room.activeLot.phase === "bidding" ||
+      room.activeLot.phase === "final_call");
   if (
     isActiveLot &&
     team &&
@@ -1904,6 +2120,9 @@ function applyDisconnectToParticipantLocked(
     if (room.activeLot!.deadlineAt) {
       room.activeLot!.remainingMsOnPause = Math.max(2000, room.activeLot!.deadlineAt - now);
       room.activeLot!.deadlineAt = null;
+      if (room.activeLot!.phase === "final_call") {
+        room.activeLot!.finalCallDeadlineAt = null;
+      }
     }
     addEvent(
       room,
@@ -1915,7 +2134,7 @@ function applyDisconnectToParticipantLocked(
 }
 
 function sweepDisconnectedParticipantsLocked(room: AuctionRoomState, now: number) {
-  const graceMs = (room.rules.disconnectGraceSeconds ?? 10) * 1000;
+  const graceMs = (room.rules.disconnectGraceSeconds ?? 8) * 1000;
   let changed = false;
 
   for (const p of room.participants) {
@@ -1928,20 +2147,40 @@ function sweepDisconnectedParticipantsLocked(room: AuctionRoomState, now: number
       p.connectionStatus === "disconnected" &&
       p.reconnectDeadline &&
       now > p.reconnectDeadline &&
-      room.rules.autoAiAfterTimeout &&
       p.teamId
     ) {
       const team = room.teams.find((t) => t.id === p.teamId);
-      if (team && team.controlMode === "human") {
-        team.isBot = true;
-        team.controlMode = "temp_ai";
-        team.tempAiDifficulty = room.rules.aiDifficulty;
-        addEvent(
-          room,
-          "temp_ai_assigned",
-          "System",
-          `Reconnect timeout expired — temporary AI (${room.rules.aiDifficulty}) assigned to ${team.code} (team still reserved for ${p.name}).`
-        );
+      if (team && (team.controlMode === "human" || team.reservedForParticipantId === p.id)) {
+        if (room.rules.autoAiAfterTimeout) {
+          team.isBot = true;
+          team.controlMode = "temp_ai";
+          team.tempAiDifficulty = room.rules.aiDifficulty;
+          addEvent(
+            room,
+            "temp_ai_assigned",
+            "System",
+            `Reconnect timeout expired — temporary AI (${room.rules.aiDifficulty}) assigned to ${team.code}.`
+          );
+        } else {
+          // Release old device session lock after timeout while KEEPING ALL sold players & purse intact!
+          team.managerIds = team.managerIds.filter((id) => id !== p.id);
+          if (team.reservedForParticipantId === p.id) {
+            team.reservedForParticipantId = null;
+          }
+          p.teamId = null;
+          p.reservedTeamId = null;
+          p.reconnectDeadline = null;
+          if (team.managerIds.length === 0) {
+            team.isBot = false;
+            team.controlMode = "open";
+          }
+          addEvent(
+            room,
+            "participant_disconnected",
+            "System",
+            `Old device for ${p.name} removed from ${team.code} after timeout. Sold players & purse preserved — scan QR to rejoin on any device!`
+          );
+        }
         changed = true;
       }
     }

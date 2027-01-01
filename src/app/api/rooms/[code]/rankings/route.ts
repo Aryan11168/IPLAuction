@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { rankAllTeams } from "@/lib/auction/evaluation";
 import { getPlayerMapForRules } from "@/lib/data/players";
+import { checkRateLimit } from "@/lib/server/rate-limit";
 import { getRoom } from "@/lib/server/store";
 import {
   PREDEFINED_PROFILES,
@@ -54,6 +55,13 @@ export async function POST(
   context: { params: Promise<{ code: string }> }
 ) {
   const { code } = await context.params;
+  const ip = req.headers.get("x-forwarded-for") || "local";
+  if (!checkRateLimit(`rankings:${code.toUpperCase()}:${ip}`, 30, 10000)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many ranking recalculations. Please slow down." },
+      { status: 429 }
+    );
+  }
   const room = getRoom(code);
   if (!room) {
     return NextResponse.json({ ok: false, error: "Room not found." }, { status: 404 });

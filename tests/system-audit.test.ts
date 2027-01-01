@@ -54,7 +54,7 @@ describe("System Audit Regression Tests", () => {
     await assignTeam({ code: room.code, actorId: p1, teamId: "csk" });
     await assignTeam({ code: room.code, actorId: p2, teamId: "mi" });
 
-    const started = await startAuction(room.code, hostId);
+    const started = await startAuction(room.code, hostId, { skipIntro: true });
     const lot = started.activeLot!;
     await placeBid({ code: room.code, actorId: p1, teamId: "csk", amount: lot.basePrice });
 
@@ -89,7 +89,7 @@ describe("System Audit Regression Tests", () => {
     const { room, participantId: hostId } = await createRoom({ name: "Pass Guard", hostName: "Auctioneer", rules: base });
     const { participantId: p1 } = await joinRoom({ code: room.code, name: "C1" });
     await assignTeam({ code: room.code, actorId: p1, teamId: "csk" });
-    await startAuction(room.code, hostId);
+    await startAuction(room.code, hostId, { skipIntro: true });
 
     await expect(
       passCurrentLot({ code: room.code, actorId: hostId, teamId: "csk" })
@@ -110,7 +110,7 @@ describe("System Audit Regression Tests", () => {
       teamAssignments: mkAssign(["csk", "mi"], () => "human"),
     };
     const { room, participantId: hostId } = await createRoom({ name: "FC Pause", hostName: "Host", rules: base });
-    await startAuction(room.code, hostId);
+    await startAuction(room.code, hostId, { skipIntro: true });
 
     const live = getRoom(room.code)!;
     live.activeLot!.phase = "final_call";
@@ -149,7 +149,7 @@ describe("System Audit Regression Tests", () => {
       players.push(j.participantId);
     }
 
-    const started = await startAuction(room.code, hostId);
+    const started = await startAuction(room.code, hostId, { skipIntro: true });
     expect(started.teams).toHaveLength(4);
     expect(started.teams.every((t) => !t.isBot)).toBe(true);
 

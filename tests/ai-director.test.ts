@@ -5,7 +5,7 @@ import {
   StrategyManager,
 } from "@/lib/ai";
 import { createBaseRules } from "@/lib/auction/rules";
-import { LEGENDS_PLAYERS, getPlayerMapForRules } from "@/lib/data/players";
+import { LEGENDS_PLAYERS } from "@/lib/data/players";
 import { CRORE, LAKH } from "@/lib/format";
 import { createRoom, getRoom, sanitizeRoomForParticipant, joinRoom, assignTeam } from "@/lib/server/store";
 import type { ActiveLotState, AuctionRules, Player, TeamState } from "@/lib/types";
@@ -55,8 +55,8 @@ function makeLot(player: Player, currentBid = player.basePrice, leadingTeamId: s
 }
 
 describe("Intelligent AI Auction Director (12 Scenarios)", () => {
-  const rules: AuctionRules = createBaseRules("legends");
-  const map = getPlayerMapForRules(rules);
+  const rules: AuctionRules = { ...createBaseRules("legends"), overseasLimitEnabled: true };
+  const map = new Map<string, Player>(LEGENDS_PLAYERS.map((p) => [p.id, p]));
 
   const batters = LEGENDS_PLAYERS.filter((p) => p.primaryRole === "Batter");
   const bowlers = LEGENDS_PLAYERS.filter((p) => p.primaryRole === "Fast Bowler");

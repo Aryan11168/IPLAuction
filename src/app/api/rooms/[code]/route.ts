@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getRoom, resolveToken, sanitizeRoomForParticipant } from "@/lib/server/store";
+import { deleteRoom, getRoom, resolveToken, sanitizeRoomForParticipant } from "@/lib/server/store";
 
 export async function GET(
   req: NextRequest,
@@ -20,4 +20,16 @@ export async function GET(
     room: sanitizeRoomForParticipant(room, participantId),
     participantId,
   });
+}
+
+export async function DELETE(
+  _req: NextRequest,
+  context: { params: Promise<{ code: string }> }
+) {
+  const { code } = await context.params;
+  const ok = deleteRoom(code);
+  if (!ok) {
+    return NextResponse.json({ ok: false, error: "Room not found." }, { status: 404 });
+  }
+  return NextResponse.json({ ok: true, closedCode: code.toUpperCase() });
 }

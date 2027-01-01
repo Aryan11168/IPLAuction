@@ -285,39 +285,72 @@ export function ChatVoicePanel({
       );
       return;
     }
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      setVoiceStatus("denied");
+      setVoiceError("Microphone requires HTTPS (open the https:// link on your phone/laptop).");
+      return;
+    }
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
       setVoiceStatus("denied");
-      setVoiceError("Microphone access is not available in this browser/context.");
+      setVoiceError("Microphone access is not supported by this browser.");
       return;
     }
 
     setVoiceStatus("connecting");
     setVoiceError(null);
+    let stream: MediaStream;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      // Request permission IMMEDIATELY inside the user click gesture
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false,
+      });
+    } catch (err) {
+      setVoiceStatus("denied");
+      const name = err instanceof Error ? err.name : "";
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+        setVoiceError("Microphone permission denied. Click the lock/site icon in your address bar and set Microphone to Allow.");
+      } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+        setVoiceError("No microphone device found on this computer/phone.");
+      } else if (name === "NotReadableError" || name === "TrackStartError") {
+        setVoiceError("Microphone is busy in another app. Close other calls/tabs and retry.");
+      } else {
+        setVoiceError(err instanceof Error ? `Mic error: ${err.message}` : "Could not access microphone.");
+      }
+      return;
+    }
+
+    try {
       localStreamRef.current = stream;
 
-      // Local voice activity detector via Web Audio AnalyserNode
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (AudioCtx) {
-        const ctx = new AudioCtx();
-        const src = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        src.connect(analyser);
-        const buf = new Uint8Array(analyser.frequencyBinCount);
-        analyserIntervalRef.current = setInterval(() => {
-          analyser.getByteFrequencyData(buf);
-          const avg = buf.reduce((a, b) => a + b, 0) / buf.length;
-          const talking = avg > 24;
-          setSpeakingIds((prev) => {
-            if (!participantId) return prev;
-            const has = prev.includes(participantId);
-            if (talking && !has) return [...prev, participantId];
-            if (!talking && has) return prev.filter((id) => id !== participantId);
-            return prev;
-          });
-        }, 180);
+      // Isolate Web Audio level detector so it can never break mic activation
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          if (ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          const src = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          const buf = new Uint8Array(analyser.frequencyBinCount);
+          analyserIntervalRef.current = setInterval(() => {
+            analyser.getByteFrequencyData(buf);
+            const avg = buf.reduce((a, b) => a + b, 0) / buf.length;
+            const talking = avg > 24;
+            setSpeakingIds((prev) => {
+              if (!participantId) return prev;
+              const has = prev.includes(participantId);
+              if (talking && !has) return [...prev, participantId];
+              if (!talking && has) return prev.filter((id) => id !== participantId);
+              return prev;
+            });
+          }, 180);
+        }
+      } catch {
+        // Non-fatal: voice audio still streams without level meter
       }
 
       const res = await fetch(`/api/rooms/${room.code}/voice`, {
@@ -337,9 +370,11 @@ export function ChatVoicePanel({
       setMicOn(true);
       setVoiceStatus("connected");
       postVoiceSignal("*", "join_voice");
-    } catch {
-      setVoiceStatus("denied");
-      setVoiceError("Microphone permission denied. Allow microphone access in browser settings.");
+    } catch (err) {
+      stream.getTracks().forEach((t) => t.stop());
+      localStreamRef.current = null;
+      setVoiceStatus("disconnected");
+      setVoiceError(err instanceof Error ? err.message : "Failed to initialize voice chat.");
     }
   };
 
@@ -391,31 +426,40 @@ export function ChatVoicePanel({
 
   return (
     <div className="stadium-panel rounded-2xl overflow-hidden">
-      {/* Header */}
-      <button
-        type="button"
-        onClick={() => {
-          setOpen((v) => !v);
-          if (!open) setUnread(0);
-        }}
-        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 bg-slate-900/80 hover:bg-slate-800/80 transition-colors cursor-pointer"
-      >
-        <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-200">
-          <MessageSquare className="w-3.5 h-3.5 text-amber-400" />
-          <span>Chat &amp; Voice</span>
+      {/* Header with visible one-click Mic button */}
+      <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#101827]">
+        <button
+          type="button"
+          onClick={() => {
+            setOpen((v) => !v);
+            if (!open) setUnread(0);
+          }}
+          className="flex-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#C6F432] cursor-pointer text-left"
+        >
+          <MessageSquare className="w-3.5 h-3.5" />
+          <span>Room chat</span>
           {unread > 0 && (
-            <span className="rounded-full bg-rose-500 text-white text-[10px] font-black px-1.5 py-0.2">
+            <span className="rounded-full bg-rose-500 text-white text-[10px] font-black px-1.5">
               {unread}
             </span>
           )}
-          {voiceState.micEnabledParticipantIds.length > 0 && (
-            <span className="rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold px-1.5 py-0.2">
-              {voiceState.micEnabledParticipantIds.length} MIC
-            </span>
+          {open ? <ChevronUp className="w-3.5 h-3.5 text-slate-400 ml-auto" /> : <ChevronDown className="w-3.5 h-3.5 text-slate-400 ml-auto" />}
+        </button>
+        <button
+          type="button"
+          onClick={toggleMic}
+          title={micOn ? "Mute microphone" : "Enable microphone"}
+          className={cn(
+            "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold border cursor-pointer shrink-0",
+            micOn
+              ? "bg-[#C6F432] border-[#C6F432] text-[#080C17]"
+              : "bg-white/[0.06] border-white/15 text-slate-200 hover:border-[#C6F432]/50"
           )}
-        </span>
-        {open ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-      </button>
+        >
+          {micOn ? <Mic className="w-3 h-3" /> : <MicOff className="w-3 h-3" />}
+          <span>{micOn ? "On" : "Mic"}</span>
+        </button>
+      </div>
 
       {open && (
         <div className="p-3 space-y-2.5 border-t border-slate-800">

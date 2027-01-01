@@ -38,6 +38,7 @@ export async function GET(
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": `attachment; filename="auction-arena-${room.code}-results.csv"`,
+        "X-Content-Type-Options": "nosniff",
       },
     });
   }
@@ -62,6 +63,7 @@ export async function GET(
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": `attachment; filename="auction-arena-${room.code}-history.csv"`,
+        "X-Content-Type-Options": "nosniff",
       },
     });
   }
@@ -72,6 +74,7 @@ export async function GET(
       headers: {
         "Content-Type": "application/json",
         "Content-Disposition": `attachment; filename="auction-arena-${room.code}-rankings.json"`,
+        "X-Content-Type-Options": "nosniff",
       },
     });
   }
@@ -103,6 +106,7 @@ export async function GET(
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="auction-arena-${room.code}-squads.csv"`,
+      "X-Content-Type-Options": "nosniff",
     },
   });
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Gavel, Database, SlidersHorizontal, Radio, Trophy, Palette, History } from "lucide-react";
+import { SlidersHorizontal, Database, Palette, Home, Radio, CircleDot } from "lucide-react";
 import { cn } from "@/lib/format";
 
 interface TopNavProps {
@@ -10,101 +10,65 @@ interface TopNavProps {
 }
 
 export function TopNav({ active = "home", backendMode = "local" }: TopNavProps) {
+  const navItems: Array<{
+    key: NonNullable<TopNavProps["active"]>;
+    href: string;
+    label: string;
+    icon: React.ElementType;
+  }> = [
+    { key: "home", href: "/", label: "Home", icon: Home },
+    { key: "configure", href: "/configure", label: "Auction", icon: SlidersHorizontal },
+    { key: "data", href: "/data", label: "Players", icon: Database },
+    { key: "settings", href: "/settings", label: "Themes", icon: Palette },
+  ];
+
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060b18]/85 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#080C17]/95 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:min-h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-4">
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
-            <Gavel className="w-5 h-5 text-slate-950" />
+          <div className="w-8 h-8 rounded-full bg-[#C6F432] flex items-center justify-center shadow-[0_0_18px_rgba(198,244,50,0.35)]">
+            <CircleDot className="w-5 h-5 text-[#080C17]" strokeWidth={2.4} />
           </div>
-          <div className="leading-tight">
-            <div className="font-bold tracking-tight text-white text-base">
-              AUCTION <span className="text-amber-400">ARENA</span>
-            </div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400">
-              Live Cricket Simulator
-            </div>
-          </div>
+          <span className="font-extrabold tracking-tight text-white text-base">
+            Auction Arena
+          </span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2 flex-wrap" aria-label="Main navigation">
-          <Link
-            href="/"
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-              active === "home"
-                ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
-                : "text-slate-300 hover:text-white hover:bg-slate-800/70"
-            )}
-          >
-            <Trophy className="w-4 h-4" />
-            <span className="hidden sm:inline">Arena</span>
-          </Link>
-          <Link
-            href="/configure"
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-              active === "configure"
-                ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
-                : "text-slate-300 hover:text-white hover:bg-slate-800/70"
-            )}
-          >
-            <SlidersHorizontal className="w-4 h-4" />
-            <span>Rules</span>
-          </Link>
-          <Link
-            href="/historical"
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-              active === "historical"
-                ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
-                : "text-slate-300 hover:text-white hover:bg-slate-800/70"
-            )}
-          >
-            <History className="w-4 h-4" />
-            <span className="hidden sm:inline">History</span>
-          </Link>
-          <Link
-            href="/data"
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-              active === "data"
-                ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
-                : "text-slate-300 hover:text-white hover:bg-slate-800/70"
-            )}
-          >
-            <Database className="w-4 h-4" />
-            <span>Players</span>
-          </Link>
-          <Link
-            href="/settings"
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-              active === "settings"
-                ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
-                : "text-slate-300 hover:text-white hover:bg-slate-800/70"
-            )}
-          >
-            <Palette className="w-4 h-4" />
-            <span>Themes</span>
-          </Link>
+        <nav
+          className="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between sm:justify-start gap-1 sm:gap-2 flex-nowrap whitespace-nowrap"
+          aria-label="Main navigation"
+        >
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = active === item.key;
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={cn(
+                  "inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors shrink-0",
+                  isActive
+                    ? "bg-[#C6F432]/15 text-[#C6F432] border border-[#C6F432]/40"
+                    : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
+                )}
+              >
+                <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
         <div
           className={cn(
-            "hidden md:inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium border",
+            "order-2 lg:order-3 hidden md:inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold border shrink-0",
             backendMode === "supabase"
               ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
-              : "bg-sky-500/10 text-sky-300 border-sky-500/30"
+              : "bg-white/[0.05] text-slate-200 border-white/15"
           )}
-          title={
-            backendMode === "supabase"
-              ? "Connected to Supabase PostgreSQL + Realtime"
-              : "Running Local Realtime Engine (persisted JSON + SSE) — add Supabase keys in .env.local for cloud mode"
-          }
         >
-          <Radio className="w-3 h-3" />
-          <span>{backendMode === "supabase" ? "Supabase Realtime" : "Local Realtime Engine"}</span>
+          <Radio className="w-3 h-3 text-[#C6F432]" />
+          <span>{backendMode === "supabase" ? "Cloud Live" : "FX on"}</span>
         </div>
       </div>
     </header>

@@ -106,7 +106,7 @@ export function useRoomStream(code: string) {
           }
         })
         .catch(() => setConnected(false));
-    }, 4500);
+    }, 3000);
 
     return () => {
       clearInterval(hb);

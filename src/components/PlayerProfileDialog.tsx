@@ -15,6 +15,7 @@ interface PlayerProfileDialogProps {
   onClose: () => void;
   rarityConfig?: RarityConfig;
   statusLabel?: string;
+  hideRatings?: boolean;
   onManualRarityChange?: (playerId: string, tier: RarityTier | null) => void;
   onImageUrlChange?: (playerId: string, url: string) => void;
 }
@@ -24,6 +25,7 @@ export function PlayerProfileDialog({
   onClose,
   rarityConfig = DEFAULT_RARITY_CONFIG,
   statusLabel,
+  hideRatings = false,
   onManualRarityChange,
   onImageUrlChange,
 }: PlayerProfileDialogProps) {
@@ -91,22 +93,29 @@ export function PlayerProfileDialog({
             </button>
           </div>
 
-          {/* Ratings + Pricing */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-            {[
-              ["BAT", player.battingRating, "text-sky-300"],
-              ["BOWL", player.bowlingRating, "text-rose-300"],
-              ["FLD", player.fieldingRating, "text-emerald-300"],
-              ["WK", player.wicketkeepingRating, "text-violet-300"],
-              ["OVR", player.overallRating, "text-amber-300"],
-              ["BASE", formatINR(player.basePrice), "text-white"],
-            ].map(([lbl, val, cls]) => (
-              <div key={String(lbl)} className="rounded-xl bg-slate-950/80 border border-slate-800 p-2">
-                <div className="text-[9px] font-bold text-slate-400">{lbl}</div>
-                <div className={`text-sm font-black tabular-nums ${cls}`}>{val}</div>
-              </div>
-            ))}
-          </div>
+          {/* Ratings + Pricing (hidden from bidders during live auction!) */}
+          {!hideRatings ? (
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+              {[
+                ["BAT", player.battingRating, "text-sky-300"],
+                ["BOWL", player.bowlingRating, "text-rose-300"],
+                ["FLD", player.fieldingRating, "text-emerald-300"],
+                ["WK", player.wicketkeepingRating, "text-violet-300"],
+                ["OVR", player.overallRating, "text-amber-300"],
+                ["BASE", formatINR(player.basePrice), "text-white"],
+              ].map(([lbl, val, cls]) => (
+                <div key={String(lbl)} className="rounded-xl bg-slate-950/80 border border-slate-800 p-2">
+                  <div className="text-[9px] font-bold text-slate-400">{lbl}</div>
+                  <div className={`text-sm font-black tabular-nums ${cls}`}>{val}</div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3 flex items-center justify-between text-xs">
+              <span className="text-slate-400">Base Price</span>
+              <span className="font-black text-[#C6F432] tabular-nums">{formatINR(player.basePrice)}</span>
+            </div>
+          )}
 
           {/* Format-by-format statistical breakdown */}
           <div className="space-y-2">

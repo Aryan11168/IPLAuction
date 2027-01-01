@@ -3,7 +3,17 @@ import { z } from "zod";
 import { hostControl, resolveToken, sanitizeRoomForParticipant } from "@/lib/server/store";
 
 const ControlSchema = z.object({
-  action: z.enum(["pause", "resume", "skip", "next", "undo", "unsold_round", "complete"]),
+  action: z.enum([
+    "pause",
+    "resume",
+    "skip",
+    "next",
+    "undo",
+    "restart_lot",
+    "skip_intro",
+    "unsold_round",
+    "complete",
+  ]),
 });
 
 export async function POST(

@@ -86,7 +86,7 @@ export class AuctioneerVoiceEngine {
   private watchdog: ReturnType<typeof setTimeout> | null = null;
   private rapidTimer: ReturnType<typeof setTimeout> | null = null;
   private pendingRapidBid: (SpeechRequest & { lotIndex: number; bidVersion: number }) | null = null;
-  private bidCooldownMs = 450;
+  private bidCooldownMs = 120;
 
   // Monotonic server-authoritative sequence tracking
   private currentLotIndex: number | null = null;
@@ -630,6 +630,13 @@ export class AuctioneerVoiceEngine {
     ) {
       const controller = new AbortController();
       this.activeAbort = controller;
+      const fetchTimeout = setTimeout(() => {
+        try {
+          controller.abort();
+        } catch {
+          // ignore
+        }
+      }, 1800);
       try {
         const cacheKey = `${this.serverProvider}|${next.lang}|${delivery?.cacheKeySuffix || next.style}|${formattedText}`;
         let blob = this.clientBlobCache.get(cacheKey);
@@ -648,6 +655,7 @@ export class AuctioneerVoiceEngine {
               expressiveness: delivery?.expressiveness,
             }),
           });
+          clearTimeout(fetchTimeout);
 
           // CRITICAL: Discard stale async TTS response if superseded while generating!
           if (this.activeGeneration !== myGen || controller.signal.aborted) {
@@ -688,10 +696,11 @@ export class AuctioneerVoiceEngine {
         await audio.play();
         return;
       } catch {
-        if (this.activeGeneration !== myGen || controller.signal.aborted) {
+        clearTimeout(fetchTimeout);
+        if (this.activeGeneration !== myGen) {
           return;
         }
-        // Gracefully fall back to browser SpeechSynthesis
+        // Gracefully fall back to ultra-low-latency browser SpeechSynthesis
       }
     }
 

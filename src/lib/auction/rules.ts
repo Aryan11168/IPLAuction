@@ -121,7 +121,7 @@ export function createBaseRules(mode: GameMode = "legends"): AuctionRules {
     maxSquadSize: mode === "ipl-2027" ? 25 : mode === "legends" ? 15 : 10,
     targetSquadSize: mode === "legends" ? 15 : mode === "ipl-2027" ? 18 : 6,
 
-    overseasLimitEnabled: true,
+    overseasLimitEnabled: false,
     maxOverseasInSquad: mode === "ipl-2027" ? 8 : 6,
     maxOverseasInXI: 4,
     overseasFeeCapEnabled: mode === "ipl-2027",
@@ -150,7 +150,7 @@ export function createBaseRules(mode: GameMode = "legends"): AuctionRules {
     presentationOrder: "marquee_first",
     soundEnabled: true,
     crowdAmbienceEnabled: true,
-    voiceEnabled: false,
+    voiceEnabled: true,
     commentaryEnabled: true,
     allowHostPause: true,
     allowHostUndo: true,
@@ -168,8 +168,8 @@ export function createBaseRules(mode: GameMode = "legends"): AuctionRules {
     customPlayers: [],
 
     autoPauseOnDisconnect: true,
-    disconnectGraceSeconds: 10,
-    reconnectWindowSeconds: 120,
+    disconnectGraceSeconds: 8,
+    reconnectWindowSeconds: 20,
     continueWhileDisconnected: false,
     allowTempAiTakeover: true,
     autoAiAfterTimeout: false,

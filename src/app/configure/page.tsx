@@ -6,74 +6,86 @@ import {
   AlertTriangle,
   CheckCircle2,
   Gavel,
-  Globe,
   Plus,
-  Save,
   Search,
   Settings2,
   ShieldAlert,
   SlidersHorizontal,
-  Trash2,
   Users,
   Wallet,
-  Coins,
 } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { TeamAssignmentStep } from "@/components/TeamAssignmentStep";
+import { SmoothNumberInput } from "@/components/SmoothNumberInput";
 import { CRORE, FRANCHISES, LAKH, formatINR } from "@/lib/format";
 import {
-  BUILTIN_PRESETS,
   createBaseRules,
   getActivePlayerPool,
   getSelectedTeamIds,
   validateAuctionRules,
-  type RulePreset,
 } from "@/lib/auction/rules";
-import { getBaseDataset, isHistoricalMode } from "@/lib/data/players";
-import { HISTORICAL_SEASONS, getRecordsForSeason } from "@/data/historical-ipl";
-import Link from "next/link";
+import { getBaseDataset } from "@/lib/data/players";
 import { saveToken } from "@/store/useAuctionStore";
 import type {
   AIDifficulty,
   AuctionRules,
   GameMode,
-  HistoricalPlayStyle,
   Player,
   PlayerRole,
   PresentationOrder,
 } from "@/lib/types";
 
-type SectionKey =
-  | "teams"
-  | "budget"
-  | "squad"
-  | "overseas"
-  | "pricing"
-  | "bidding"
-  | "players"
-  | "advanced";
+type SectionKey = "teams" | "budget" | "squad" | "bidding" | "players" | "advanced";
 
 const SECTIONS: Array<{ key: SectionKey; label: string; icon: React.ElementType }> = [
   { key: "teams", label: "Team Assignment", icon: Users },
   { key: "budget", label: "Budget", icon: Wallet },
   { key: "squad", label: "Squad Size", icon: Users },
-  { key: "overseas", label: "Overseas", icon: Globe },
-  { key: "pricing", label: "Base Prices", icon: Coins },
   { key: "bidding", label: "Bidding", icon: Gavel },
   { key: "players", label: "Player Pool", icon: Search },
   { key: "advanced", label: "Advanced", icon: Settings2 },
 ];
 
-const CUSTOM_PRESETS_KEY = "aa_custom_presets_v1";
+const THREE_POOLS: Array<{
+  mode: GameMode;
+  title: string;
+  countLabel: string;
+  description: string;
+}> = [
+  {
+    mode: "legends",
+    title: "Legends",
+    countLabel: "170 players",
+    description: "170 greatest IPL players since 2008 — balanced batters, keepers, all-rounders, pacers & spinners.",
+  },
+  {
+    mode: "current",
+    title: "Current",
+    countLabel: "170 players",
+    description: "17 players from every current IPL franchise (10 × 17 = 170), balanced across all roles.",
+  },
+  {
+    mode: "normal",
+    title: "Normal",
+    countLabel: "170 players",
+    description: "170 balanced IPL players from 2016 till now — ideal for classic modern-era drafts.",
+  },
+];
 
 export default function ConfigurePage() {
   const router = useRouter();
-  const [section, setSection] = useState<SectionKey>("teams");
-  const [roomName, setRoomName] = useState("Legends Championship Auction");
+  const [section, setSection] = useState<SectionKey>("players");
+  const [roomName, setRoomName] = useState("IPL Auction Arena");
   const [hostName, setHostName] = useState("Host Manager");
-  const [rules, setRules] = useState<AuctionRules>(() => ({ ...BUILTIN_PRESETS[0].rules }));
-  const [customPresets, setCustomPresets] = useState<RulePreset[]>([]);
-  const [newPresetName, setNewPresetName] = useState("");
+  const [rules, setRules] = useState<AuctionRules>(() => ({
+    ...createBaseRules("legends"),
+    overseasLimitEnabled: false,
+    voiceEnabled: true,
+    startingPurse: 100 * CRORE,
+    minSquadSize: 11,
+    targetSquadSize: 15,
+    maxSquadSize: 15,
+  }));
   const [playerQuery, setPlayerQuery] = useState("");
   const [poolTeamFilter, setPoolTeamFilter] = useState("ALL");
   const [poolRoleFilter, setPoolRoleFilter] = useState("ALL");
@@ -90,25 +102,12 @@ export default function ConfigurePage() {
   const [customRating, setCustomRating] = useState(84);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(CUSTOM_PRESETS_KEY);
-      if (saved) setCustomPresets(JSON.parse(saved));
-    } catch {
-      // ignore
-    }
-    // Support deep-links like /configure?mode=ipl-2025&style=recreate
+    // Allow optional direct mode link (?mode=legends|current|normal)
     if (typeof window !== "undefined") {
       const sp = new URLSearchParams(window.location.search);
-      const m = sp.get("mode") as GameMode | null;
-      const st = sp.get("style") as HistoricalPlayStyle | null;
-      if (m && isHistoricalMode(m)) {
-        const preset = BUILTIN_PRESETS.find((p) => p.rules.mode === m);
-        if (preset) {
-          const next = JSON.parse(JSON.stringify(preset.rules)) as AuctionRules;
-          if (st === "recreate" || st === "draft") next.historicalPlayStyle = st;
-          setRules(next);
-          setRoomName(`${preset.name}${st === "recreate" ? " (Recreate)" : " (Draft)"}`);
-        }
+      const m = sp.get("mode");
+      if (m === "legends" || m === "current" || m === "normal") {
+        setRules((r) => ({ ...r, mode: m, excludedPlayerIds: [] }));
       }
     }
   }, []);
@@ -174,40 +173,6 @@ export default function ConfigurePage() {
       ...prev,
       excludedPlayerIds: Array.from(new Set([...prev.excludedPlayerIds, ...ids])),
     }));
-  };
-
-  const applyPreset = (preset: RulePreset) => {
-    setRules(JSON.parse(JSON.stringify(preset.rules)));
-    setRoomName(preset.name);
-  };
-
-  const saveNamedPreset = () => {
-    const name = newPresetName.trim();
-    if (!name) return;
-    const preset: RulePreset = {
-      id: `custom-${Date.now()}`,
-      name,
-      description: `${formatINR(rules.startingPurse)} purse • ${rules.minSquadSize}-${rules.maxSquadSize} squad • ${rules.overseasLimitEnabled ? rules.maxOverseasInSquad + " OS" : "Unlimited OS"}`,
-      rules: { ...rules, presetId: `custom-${Date.now()}`, presetName: name },
-    };
-    const next = [...customPresets, preset];
-    setCustomPresets(next);
-    setNewPresetName("");
-    try {
-      localStorage.setItem(CUSTOM_PRESETS_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-  };
-
-  const deleteCustomPreset = (id: string) => {
-    const next = customPresets.filter((p) => p.id !== id);
-    setCustomPresets(next);
-    try {
-      localStorage.setItem(CUSTOM_PRESETS_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
   };
 
   const toggleExcludePlayer = (playerId: string) => {
@@ -299,15 +264,15 @@ export default function ConfigurePage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-300 mb-1">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6F432] mb-1">
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Customizable Rules Engine</span>
+              <span>Room Setup</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
               Configure Your Auction
             </h1>
             <p className="text-sm text-slate-400 mt-1">
-              IPL 2027 rules are defaults — never restrictions. Tune every rule or start from a preset.
+              Pick one of the three balanced 170-player pools, assign teams, and tune purse, squad size, and bidding timer.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -330,154 +295,48 @@ export default function ConfigurePage() {
           </div>
         </div>
 
-        {/* Presets Bar */}
-        <section className="stadium-panel rounded-2xl p-4 space-y-3">
+        {/* 3 Player Pools Selector (no presets / no historical archive) */}
+        <section className="rounded-2xl bg-[#101827] border border-white/10 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-slate-300">
-              Starting Rule Presets
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#C6F432]">
+              Select Player Pool (170 Balanced Players Each)
             </h2>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={newPresetName}
-                onChange={(e) => setNewPresetName(e.target.value)}
-                placeholder="Save current as…"
-                className="bg-slate-950/70 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white w-40"
-              />
-              <button
-                type="button"
-                onClick={saveNamedPreset}
-                className="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 text-xs font-semibold text-amber-300 cursor-pointer"
-              >
-                <Save className="w-3 h-3" />
-                Save
-              </button>
-            </div>
           </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            {BUILTIN_PRESETS.filter((p) => !isHistoricalMode(p.rules.mode)).map((p) => {
-              const active = rules.presetId === p.id;
+          <div className="grid sm:grid-cols-3 gap-3">
+            {THREE_POOLS.map((pool) => {
+              const active = rules.mode === pool.mode;
               return (
                 <button
-                  key={p.id}
+                  key={pool.mode}
                   type="button"
-                  onClick={() => applyPreset(p)}
-                  className={`rounded-xl border p-3 text-left transition-all cursor-pointer ${
+                  onClick={() =>
+                    setRules((r) => ({
+                      ...r,
+                      mode: pool.mode,
+                      overseasLimitEnabled: false,
+                      excludedPlayerIds: [],
+                    }))
+                  }
+                  className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
                     active
-                      ? "bg-amber-400/15 border-amber-400/70 shadow-md"
-                      : "bg-slate-900/60 border-slate-800 hover:border-slate-600"
+                      ? "bg-[#C6F432]/12 border-[#C6F432] shadow-[0_0_20px_rgba(198,244,50,0.14)]"
+                      : "bg-[#080C17] border-white/10 hover:border-white/25"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-white">{p.name}</span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
-                      {p.rules.mode === "legends" ? "Legends" : "IPL 2027"}
+                    <span className="font-black text-base text-white">{pool.title}</span>
+                    <span
+                      className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+                        active ? "bg-[#C6F432] text-[#080C17]" : "bg-white/10 text-slate-300"
+                      }`}
+                    >
+                      {pool.countLabel}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">{p.description}</p>
+                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{pool.description}</p>
                 </button>
               );
             })}
-            {customPresets.map((p) => (
-              <div
-                key={p.id}
-                className={`rounded-xl border p-3 flex items-start justify-between gap-2 ${
-                  rules.presetId === p.id
-                    ? "bg-sky-500/15 border-sky-400/70"
-                    : "bg-slate-900/60 border-slate-800"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => applyPreset(p)}
-                  className="text-left flex-1 cursor-pointer"
-                >
-                  <div className="font-bold text-sm text-sky-200">{p.name}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">{p.description}</div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => deleteCustomPreset(p.id)}
-                  aria-label={`Delete preset ${p.name}`}
-                  className="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ))}
-          </div>
-
-          {/* Dedicated Full-Width Historical IPL Auctions Group (2022–2025) */}
-          <div className="pt-3 border-t border-slate-800/80 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">
-                Historical IPL Auctions (2022–2025)
-              </div>
-              <Link href="/historical" className="text-[11px] font-semibold text-sky-300 hover:text-sky-200">
-                Explore Archive &amp; Results →
-              </Link>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              {HISTORICAL_SEASONS.map((s) => {
-                const preset = BUILTIN_PRESETS.find((p) => p.rules.mode === s.seasonId);
-                const active = rules.mode === s.seasonId;
-                const count = getRecordsForSeason(s.seasonId).length;
-                return (
-                  <button
-                    key={s.seasonId}
-                    type="button"
-                    onClick={() => preset && applyPreset(preset)}
-                    className={`rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                      active
-                        ? "bg-amber-400/15 border-amber-400"
-                        : "bg-slate-900/60 border-slate-800 hover:border-slate-600"
-                    }`}
-                    style={{ borderTop: `3px solid ${s.accentColor}` }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-black text-white text-sm">IPL {s.year}</span>
-                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
-                        {s.auctionType === "Mega Auction" ? "MEGA" : "MINI"}
-                      </span>
-                    </div>
-                    <div className="text-[10px] text-amber-300 font-semibold mt-1 tabular-nums">
-                      {formatINR(s.totalPurse)} • {count} verified
-                    </div>
-                    <div className="text-[10px] text-slate-400 truncate mt-0.5">{s.auctionDate}</div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {isHistoricalMode(rules.mode) && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-950/70 border border-slate-800 px-3.5 py-2.5 text-xs">
-                <span className="text-slate-300 font-semibold">
-                  Historical Gameplay Style (IPL {rules.mode.slice(4)}):
-                </span>
-                <div className="flex gap-1.5">
-                  {(
-                    [
-                      ["recreate", "Recreate Original Auction"],
-                      ["draft", "Custom Historical Draft"],
-                    ] as const
-                  ).map(([st, lbl]) => (
-                    <button
-                      key={st}
-                      type="button"
-                      onClick={() => setRules((r) => ({ ...r, historicalPlayStyle: st }))}
-                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold border cursor-pointer ${
-                        (rules.historicalPlayStyle || "draft") === st
-                          ? "bg-amber-400 text-slate-950 border-amber-300"
-                          : "bg-slate-900 text-slate-300 border-slate-700"
-                      }`}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </section>
 
@@ -499,8 +358,8 @@ export default function ConfigurePage() {
                     onClick={() => setSection(s.key)}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
                       active
-                        ? "bg-amber-400 text-slate-950 shadow-sm"
-                        : "text-slate-300 hover:text-white hover:bg-slate-800/70"
+                        ? "bg-[#C6F432] text-[#080C17] shadow-sm"
+                        : "text-slate-300 hover:text-white hover:bg-white/10"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -558,39 +417,37 @@ export default function ConfigurePage() {
                       <span className="text-xs font-semibold text-slate-300">
                         Reserve per Remaining Mandatory Slot (Lakhs)
                       </span>
-                      <input
-                        type="number"
+                      <SmoothNumberInput
                         min={0}
                         max={200}
-                        step={5}
                         value={Math.round(rules.minReservePerRemainingSlot / LAKH)}
-                        onChange={(e) =>
+                        onValueChange={(val) =>
                           setRules((r) => ({
                             ...r,
-                            minReservePerRemainingSlot: Math.max(0, Number(e.target.value)) * LAKH,
+                            minReservePerRemainingSlot: Math.max(0, Math.round(val)) * LAKH,
                           }))
                         }
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white tabular-nums"
+                        aria-label="Reserve per Remaining Mandatory Slot"
+                        className="w-full bg-[#080C17] border border-white/15 rounded-xl px-3 py-2 text-sm text-white tabular-nums"
                       />
                     </label>
                     <label className="space-y-1.5">
                       <span className="text-xs font-semibold text-slate-300">
                         Max Spend per Player (Cr, 0 = Unlimited)
                       </span>
-                      <input
-                        type="number"
+                      <SmoothNumberInput
                         min={0}
                         max={200}
-                        step={1}
                         value={rules.maxSpendPerPlayer ? Math.round(rules.maxSpendPerPlayer / CRORE) : 0}
-                        onChange={(e) => {
-                          const v = Number(e.target.value);
+                        onValueChange={(val) => {
+                          const v = Math.round(val);
                           setRules((r) => ({
                             ...r,
                             maxSpendPerPlayer: v > 0 ? v * CRORE : null,
                           }));
                         }}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white tabular-nums"
+                        aria-label="Max Spend per Player"
+                        className="w-full bg-[#080C17] border border-white/15 rounded-xl px-3 py-2 text-sm text-white tabular-nums"
                       />
                     </label>
                   </div>
@@ -640,21 +497,21 @@ export default function ConfigurePage() {
                         {FRANCHISES.map((f) => (
                           <div key={f.id} className="flex items-center justify-between gap-2 bg-slate-900/70 rounded-xl px-3 py-2 border border-slate-800">
                             <span className="text-xs font-bold text-slate-200">{f.code} — {f.shortName}</span>
-                            <input
-                              type="number"
+                            <SmoothNumberInput
                               min={10}
                               max={300}
                               value={Math.round((rules.customTeamPurses[f.id] ?? rules.startingPurse) / CRORE)}
-                              onChange={(e) =>
+                              onValueChange={(val) =>
                                 setRules((r) => ({
                                   ...r,
                                   customTeamPurses: {
                                     ...r.customTeamPurses,
-                                    [f.id]: Math.max(10, Number(e.target.value)) * CRORE,
+                                    [f.id]: Math.max(10, Math.round(val)) * CRORE,
                                   },
                                 }))
                               }
-                              className="w-20 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-right text-amber-300 tabular-nums"
+                              aria-label={`${f.code} purse`}
+                              className="w-20 bg-[#080C17] border border-white/15 rounded-lg px-2 py-1 text-xs text-right text-[#C6F432] tabular-nums"
                             />
                           </div>
                         ))}
@@ -698,15 +555,15 @@ export default function ConfigurePage() {
                     ].map(([label, key]) => (
                       <label key={key} className="space-y-1.5">
                         <span className="text-xs font-semibold text-slate-300">{label}</span>
-                        <input
-                          type="number"
+                        <SmoothNumberInput
                           min={1}
                           max={30}
                           value={rules[key as "minSquadSize" | "targetSquadSize" | "maxSquadSize"]}
-                          onChange={(e) =>
-                            setRules((r) => ({ ...r, [key]: Math.max(1, Number(e.target.value)) }))
+                          onValueChange={(val) =>
+                            setRules((r) => ({ ...r, [key]: Math.round(val) }))
                           }
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white tabular-nums"
+                          aria-label={label}
+                          className="w-full bg-[#080C17] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white tabular-nums"
                         />
                       </label>
                     ))}
@@ -722,155 +579,6 @@ export default function ConfigurePage() {
                       type="checkbox"
                       checked={rules.enforceSquadBalance}
                       onChange={(e) => setRules((r) => ({ ...r, enforceSquadBalance: e.target.checked }))}
-                      className="w-5 h-5 accent-amber-400"
-                    />
-                  </label>
-                </div>
-              )}
-
-              {section === "overseas" && (
-                <div className="space-y-5">
-                  <h3 className="text-lg font-bold text-white">Overseas Player Restrictions</h3>
-                  <label className="flex items-center justify-between gap-3 cursor-pointer">
-                    <div>
-                      <div className="text-sm font-medium text-white">Enable Overseas Player Limits</div>
-                      <div className="text-xs text-slate-400">
-                        Turn OFF for unlimited overseas dream teams. Rankings automatically adapt!
-                      </div>
-                    </div>
-                    <input
-                      type="checkbox"
-                      checked={rules.overseasLimitEnabled}
-                      onChange={(e) => setRules((r) => ({ ...r, overseasLimitEnabled: e.target.checked }))}
-                      className="w-5 h-5 accent-amber-400"
-                    />
-                  </label>
-
-                  {rules.overseasLimitEnabled && (
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <label className="space-y-1.5">
-                        <span className="text-xs font-semibold text-slate-300">Max Overseas in Squad</span>
-                        <input
-                          type="number"
-                          min={0}
-                          max={25}
-                          value={rules.maxOverseasInSquad}
-                          onChange={(e) => setRules((r) => ({ ...r, maxOverseasInSquad: Math.max(0, Number(e.target.value)) }))}
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white tabular-nums"
-                        />
-                      </label>
-                      <label className="space-y-1.5">
-                        <span className="text-xs font-semibold text-slate-300">Max Overseas in Playing XI</span>
-                        <input
-                          type="number"
-                          min={0}
-                          max={11}
-                          value={rules.maxOverseasInXI}
-                          onChange={(e) => setRules((r) => ({ ...r, maxOverseasInXI: Math.max(0, Number(e.target.value)) }))}
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white tabular-nums"
-                        />
-                      </label>
-                    </div>
-                  )}
-
-                  <div className="pt-3 border-t border-slate-800 space-y-3">
-                    <label className="flex items-center justify-between gap-3 cursor-pointer">
-                      <div>
-                        <div className="text-sm font-medium text-white">
-                          IPL 2027 Mini-Auction Overseas Fee Cap Rule
-                        </div>
-                        <div className="text-xs text-slate-400">
-                          Full winning bid deducts from team purse; player payout capped with surplus logged to welfare fund.
-                        </div>
-                      </div>
-                      <input
-                        type="checkbox"
-                        checked={rules.overseasFeeCapEnabled}
-                        onChange={(e) => setRules((r) => ({ ...r, overseasFeeCapEnabled: e.target.checked }))}
-                        className="w-5 h-5 accent-amber-400"
-                      />
-                    </label>
-                    {rules.overseasFeeCapEnabled && (
-                      <label className="block space-y-1 max-w-xs">
-                        <span className="text-xs font-semibold text-slate-300">Overseas Fee Cap (Crore)</span>
-                        <input
-                          type="number"
-                          min={5}
-                          max={50}
-                          value={Math.round(rules.overseasFeeCapAmount / CRORE)}
-                          onChange={(e) =>
-                            setRules((r) => ({
-                              ...r,
-                              overseasFeeCapAmount: Math.max(1, Number(e.target.value)) * CRORE,
-                            }))
-                          }
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white tabular-nums"
-                        />
-                      </label>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {section === "pricing" && (
-                <div className="space-y-5">
-                  <h3 className="text-lg font-bold text-white">Player Base Price Brackets</h3>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <label className="space-y-1.5">
-                      <span className="text-xs font-semibold text-slate-300">Minimum Base Price (Lakhs)</span>
-                      <input
-                        type="number"
-                        min={5}
-                        max={200}
-                        step={5}
-                        value={Math.round(rules.minBasePrice / LAKH)}
-                        onChange={(e) =>
-                          setRules((r) => ({ ...r, minBasePrice: Math.max(5, Number(e.target.value)) * LAKH }))
-                        }
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white tabular-nums"
-                      />
-                    </label>
-                    <label className="space-y-1.5">
-                      <span className="text-xs font-semibold text-slate-300">Maximum Base Price (Lakhs)</span>
-                      <input
-                        type="number"
-                        min={10}
-                        max={500}
-                        step={10}
-                        value={Math.round(rules.maxBasePrice / LAKH)}
-                        onChange={(e) =>
-                          setRules((r) => ({ ...r, maxBasePrice: Math.max(10, Number(e.target.value)) * LAKH }))
-                        }
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white tabular-nums"
-                      />
-                    </label>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Active Brackets
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {rules.basePriceCategories.map((c) => (
-                        <span
-                          key={c}
-                          className="rounded-lg bg-slate-800/90 border border-slate-700 px-3 py-1 text-xs font-semibold text-amber-200 tabular-nums"
-                        >
-                          {formatINR(c)}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <label className="flex items-center justify-between gap-3 pt-2 border-t border-slate-800 cursor-pointer">
-                    <div>
-                      <div className="text-sm font-medium text-white">Automatic Base-Price Clamping</div>
-                      <div className="text-xs text-slate-400">
-                        Automatically clamps dataset base prices inside your min–max range.
-                      </div>
-                    </div>
-                    <input
-                      type="checkbox"
-                      checked={rules.autoBasePriceEnabled}
-                      onChange={(e) => setRules((r) => ({ ...r, autoBasePriceEnabled: e.target.checked }))}
                       className="w-5 h-5 accent-amber-400"
                     />
                   </label>
@@ -969,15 +677,15 @@ export default function ConfigurePage() {
                     </div>
                     <label className="space-y-1.5">
                       <span className="text-xs font-semibold text-slate-300">Reset Timer on New Bid (s)</span>
-                      <input
-                        type="number"
+                      <SmoothNumberInput
                         min={5}
                         max={60}
                         value={rules.resetSecondsOnBid}
-                        onChange={(e) =>
-                          setRules((r) => ({ ...r, resetSecondsOnBid: Math.max(5, Number(e.target.value)) }))
+                        onValueChange={(val) =>
+                          setRules((r) => ({ ...r, resetSecondsOnBid: Math.max(5, Math.round(val)) }))
                         }
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white tabular-nums"
+                        aria-label="Reset Timer on New Bid"
+                        className="w-full bg-[#080C17] border border-white/15 rounded-xl px-3 py-2 text-sm text-white tabular-nums"
                       />
                     </label>
                   </div>
@@ -995,13 +703,13 @@ export default function ConfigurePage() {
                     {(rules.finalCallEnabled ?? true) && (
                       <label className="flex items-center justify-between gap-3 text-xs text-slate-300">
                         <span>Final Call Duration (seconds)</span>
-                        <input
-                          type="number"
+                        <SmoothNumberInput
                           min={1}
                           max={30}
                           value={rules.finalCallSeconds ?? 3}
-                          onChange={(e) => setRules((r) => ({ ...r, finalCallSeconds: Math.max(1, Math.min(30, Number(e.target.value))) }))}
-                          className="w-20 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-right text-amber-300 tabular-nums"
+                          onValueChange={(val) => setRules((r) => ({ ...r, finalCallSeconds: Math.max(1, Math.min(30, Math.round(val))) }))}
+                          aria-label="Final Call Duration"
+                          className="w-20 bg-[#080C17] border border-white/15 rounded-lg px-2 py-1 text-right text-[#C6F432] tabular-nums"
                         />
                       </label>
                     )}
@@ -1042,25 +750,26 @@ export default function ConfigurePage() {
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-lg font-bold text-white">Player Pool Selection</h3>
-                    <div className="flex gap-2">
-                      {(["legends", "ipl-2027"] as const).map((m) => (
+                    <div className="flex flex-wrap gap-2">
+                      {THREE_POOLS.map((pool) => (
                         <button
-                          key={m}
+                          key={pool.mode}
                           type="button"
                           onClick={() =>
                             setRules((r) => ({
-                              ...createBaseRules(m),
-                              startingPurse: r.startingPurse,
+                              ...r,
+                              mode: pool.mode,
+                              overseasLimitEnabled: false,
                               excludedPlayerIds: [],
                             }))
                           }
-                          className={`rounded-xl px-3.5 py-1.5 text-xs font-bold border cursor-pointer ${
-                            rules.mode === m
-                              ? "bg-amber-400 text-slate-950 border-amber-300"
-                              : "bg-slate-900 border-slate-700 text-slate-300"
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer ${
+                            rules.mode === pool.mode
+                              ? "bg-[#C6F432] text-[#080C17] border-[#C6F432]"
+                              : "bg-[#080C17] border-white/15 text-slate-300"
                           }`}
                         >
-                          {m === "legends" ? "Legends (200)" : "IPL 2027 (193)"}
+                          {pool.title} (170)
                         </button>
                       ))}
                     </div>
@@ -1109,67 +818,31 @@ export default function ConfigurePage() {
                     <div className="flex flex-wrap gap-4 text-[11px] text-slate-400">
                       <label className="flex items-center gap-1.5">
                         Base (Cr):
-                        <input
-                          type="number"
+                        <SmoothNumberInput
                           min={0.2}
                           max={5}
-                          step={0.1}
+                          allowDecimal
                           value={customBaseCr}
-                          onChange={(e) => setCustomBaseCr(Number(e.target.value))}
-                          className="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white"
+                          onValueChange={(val) => setCustomBaseCr(val)}
+                          aria-label="Custom Player Base Price"
+                          className="w-16 bg-[#080C17] border border-white/15 rounded px-1.5 py-0.5 text-white"
                         />
                       </label>
                       <label className="flex items-center gap-1.5">
                         OVR Rating:
-                        <input
-                          type="number"
+                        <SmoothNumberInput
                           min={60}
                           max={99}
                           value={customRating}
-                          onChange={(e) => setCustomRating(Number(e.target.value))}
-                          className="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white"
+                          onValueChange={(val) => setCustomRating(Math.round(val))}
+                          aria-label="Custom Player Overall Rating"
+                          className="w-16 bg-[#080C17] border border-white/15 rounded px-1.5 py-0.5 text-white"
                         />
                       </label>
                     </div>
                   </div>
 
                   <div className="space-y-2.5">
-                    {isHistoricalMode(rules.mode) && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-sky-500/10 border border-sky-500/30 px-3 py-2 text-xs">
-                        <span className="text-sky-200 font-semibold">
-                          Historical {rules.mode.slice(4)} Mode:
-                        </span>
-                        <div className="flex gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setRules((r) => ({ ...r, historicalPlayStyle: "draft", excludedPlayerIds: [] }))
-                            }
-                            className={`rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
-                              (rules.historicalPlayStyle || "draft") === "draft"
-                                ? "bg-amber-400 text-slate-950"
-                                : "bg-slate-900 text-slate-300 border border-slate-700"
-                            }`}
-                          >
-                            Mode A: Complete Squad Pool
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setRules((r) => ({ ...r, historicalPlayStyle: "recreate", excludedPlayerIds: [] }))
-                            }
-                            className={`rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
-                              rules.historicalPlayStyle === "recreate"
-                                ? "bg-amber-400 text-slate-950"
-                                : "bg-slate-900 text-slate-300 border border-slate-700"
-                            }`}
-                          >
-                            Mode B: Recreate Auction
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
                     <div className="grid sm:grid-cols-5 gap-2">
                       <input
                         type="search"
@@ -1262,7 +935,6 @@ export default function ConfigurePage() {
                   <div className="max-h-72 overflow-y-auto divide-y divide-slate-800/80 border border-slate-800 rounded-xl">
                     {filteredPlayers.slice(0, 120).map((p) => {
                       const excluded = rules.excludedPlayerIds.includes(p.id);
-                      const override = rules.basePriceOverrides[p.id];
                       return (
                         <div
                           key={p.id}
@@ -1274,39 +946,20 @@ export default function ConfigurePage() {
                             <div className="font-semibold text-white truncate">
                               {p.fullName}
                               {p.currentFranchise && (
-                                <span className="ml-1.5 text-[10px] font-bold text-amber-300">
+                                <span className="ml-1.5 text-[10px] font-bold text-[#C6F432]">
                                   ({p.currentFranchise})
                                 </span>
                               )}
                             </div>
                             <div className="text-[11px] text-slate-400">
-                              {p.country} • {p.primaryRole} • {p.acquisitionStatus} • OVR {p.overallRating}
+                              {p.country} • {p.primaryRole} • OVR {p.overallRating}
                             </div>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
-                            <input
-                              type="number"
-                              min={10}
-                              max={500}
-                              step={10}
-                              aria-label={`Base price in lakhs for ${p.fullName}`}
-                              value={Math.round((override ?? p.basePrice) / LAKH)}
-                              onChange={(e) =>
-                                setRules((r) => ({
-                                  ...r,
-                                  basePriceOverrides: {
-                                    ...r.basePriceOverrides,
-                                    [p.id]: Math.max(5, Number(e.target.value)) * LAKH,
-                                  },
-                                }))
-                              }
-                              className="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-right text-amber-300 tabular-nums"
-                            />
-                            <span className="text-[10px] text-slate-500">L</span>
                             <button
                               type="button"
                               onClick={() => toggleExcludePlayer(p.id)}
-                              className={`rounded-lg px-2 py-1 font-semibold border cursor-pointer ${
+                              className={`rounded-lg px-2.5 py-1 font-semibold border cursor-pointer ${
                                 excluded
                                   ? "border-emerald-500/40 text-emerald-300 bg-emerald-500/10"
                                   : "border-rose-500/30 text-rose-300 bg-rose-500/10"
@@ -1385,31 +1038,31 @@ export default function ConfigurePage() {
 
           {/* Right: Live Sticky Configuration Summary */}
           <aside className="lg:col-span-4 stadium-panel-gold rounded-2xl p-5 space-y-4 lg:sticky lg:top-20">
-            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-amber-300">
+            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-[#C6F432]">
               Auction Configuration
             </h2>
             <dl className="space-y-2.5 text-sm">
               {[
                 [
-                  "Mode",
+                  "Player Pool",
                   rules.mode === "legends"
-                    ? "Legends Auction"
-                    : rules.mode === "ipl-2027"
-                    ? "Current IPL 2027"
-                    : `Historical IPL ${rules.mode.slice(4)} (${rules.historicalPlayStyle === "recreate" ? "Recreate" : "Draft"})`,
+                    ? "Legends (170)"
+                    : rules.mode === "current"
+                    ? "Current (170 · 17×10)"
+                    : "Normal (170)",
                 ],
                 ["Participating Teams", `${teamSummary.total} franchises`],
                 ["Team Control", `${teamSummary.human}H / ${teamSummary.ai}AI / ${teamSummary.open} Open`],
                 ["Active Player Pool", `${activePool.length} players`],
                 ["Starting Purse", rules.allowCustomTeamPurses ? "Custom per team" : formatINR(rules.startingPurse)],
                 ["Squad Size", rules.minSquadSize === rules.maxSquadSize ? `${rules.minSquadSize} players` : `${rules.minSquadSize}–${rules.maxSquadSize} players`],
-                ["Overseas Limit", rules.overseasLimitEnabled ? `${rules.maxOverseasInSquad} squad / ${rules.maxOverseasInXI} XI` : "Unlimited"],
-                ["Base Prices", `${formatINR(rules.minBasePrice)} – ${formatINR(rules.maxBasePrice)}`],
                 ["Bidding Increments", rules.bidIncrementMode === "official_ipl_2027" ? "Official IPL Tiered" : "Custom Buttons"],
                 ["Countdown", `${rules.countdownSeconds}s / reset ${rules.resetSecondsOnBid}s`],
+                ["Auctioneer Voice", rules.voiceEnabled ? "ON by default" : "OFF"],
+                ["Opening Ceremony", "30s intro (skippable)"],
                 ["AI Difficulty", teamSummary.ai > 0 ? rules.aiDifficulty.toUpperCase() : "NO AI"],
               ].map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+                <div key={k} className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
                   <dt className="text-slate-400 text-xs">{k}</dt>
                   <dd className="font-bold text-white text-xs text-right tabular-nums">{v}</dd>
                 </div>
@@ -1457,7 +1110,7 @@ export default function ConfigurePage() {
               type="button"
               onClick={handleCreateRoom}
               disabled={creating || hasErrors}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black py-3.5 text-sm shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6F432] hover:bg-[#d6ff52] disabled:opacity-50 disabled:cursor-not-allowed text-[#080C17] font-black py-3.5 text-sm shadow-lg shadow-[#C6F432]/15 transition-all cursor-pointer"
             >
               <Gavel className="w-4 h-4" />
               <span>{creating ? "Creating Room…" : "Create Multiplayer Room"}</span>

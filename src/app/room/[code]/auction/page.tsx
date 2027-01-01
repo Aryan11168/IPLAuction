@@ -3,17 +3,18 @@
 import { use, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Bot,
   FastForward,
-  Gavel,
   History,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   QrCode,
-  Radio,
   RotateCcw,
   Search,
   SkipForward,
@@ -31,6 +32,7 @@ import { ChatVoicePanel } from "@/components/ChatVoicePanel";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { PlayerProfileDialog } from "@/components/PlayerProfileDialog";
 import { RarityBadge } from "@/components/RarityBadge";
+import { SmoothProgressBar } from "@/components/SmoothProgressBar";
 import { QrCodeCard } from "@/components/QrCodeCard";
 import { TeamCrest } from "@/components/TeamCrest";
 import { useRoomStream } from "@/hooks/useRoomStream";
@@ -47,8 +49,6 @@ import { computePlayerRarity, DEFAULT_RARITY_CONFIG } from "@/lib/rarity";
 import {
   canTeamBidOnPlayer,
   getAvailableIncrementSteps,
-  getTeamOverseasCount,
-  getTeamRoleCounts,
 } from "@/lib/auction/rules";
 import { getPlayerMapForRules } from "@/lib/data/players";
 import { cn, formatINR, getCountryFlag, getRoleMeta } from "@/lib/format";
@@ -66,6 +66,7 @@ function kickTeamIdOrDefault(activeId: string | null, rowId: string, val: "vacan
 
 export default function BroadcastAuctionPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = use(params);
+  const router = useRouter();
   const upper = code.toUpperCase();
   const { sendAction } = useRoomStream(upper);
 
@@ -76,7 +77,7 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
   const [nowMs, setNowMs] = useState(Date.now());
   const [muted, setMuted] = useState(false);
   const [masterVolume, setMasterVolume] = useState(0.9);
-  const [voiceOn, setVoiceOn] = useState(false);
+  const [voiceOn, setVoiceOn] = useState(true);
   const [voiceVolume, setVoiceVolume] = useState(0.95);
   const [sfxVolume, setSfxVolume] = useState(0.8);
   const [voiceStyle, setVoiceStyle] = useState<VoiceStyle>("energetic");
@@ -98,10 +99,11 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
   const [overrideReason, setOverrideReason] = useState("");
   const [kickTargetId, setKickTargetId] = useState<string | null>(null);
   const [kickTeamHandling, setKickTeamHandling] = useState<"vacant" | "ai" | "host">("ai");
-  const [leftCollapsed, setLeftCollapsed] = useState(false);
-  const [rightCollapsed, setRightCollapsed] = useState(false);
-  const [viewMode, setViewMode] = useState<"2d" | "3d">("2d");
+  const [viewMode, setViewMode] = useState<"2d" | "3d">("3d");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [closingRoom, setClosingRoom] = useState(false);
 
+  const hallWrapperRef = useRef<HTMLDivElement | null>(null);
   const qrDialogRef = useRef<HTMLDialogElement | null>(null);
   const teamDialogRef = useRef<HTMLDialogElement | null>(null);
   const searchDialogRef = useRef<HTMLDialogElement | null>(null);
@@ -152,9 +154,61 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
   }, []);
 
   useEffect(() => {
-    const id = setInterval(() => setNowMs(Date.now()), 120);
+    const id = setInterval(() => setNowMs(Date.now()), 500);
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) setIsFullscreen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isFullscreen && !document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isFullscreen]);
+
+  const toggleFullscreen = async () => {
+    const el = hallWrapperRef.current;
+    if (!isFullscreen) {
+      setIsFullscreen(true);
+      try {
+        if (el && el.requestFullscreen) {
+          await el.requestFullscreen();
+        }
+      } catch {
+        // CSS fixed inset-0 fallback stays active (e.g. iOS Safari)
+      }
+    } else {
+      setIsFullscreen(false);
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const handleCloseRoom = async () => {
+    if (!window.confirm(`Close room ${upper} for everyone and return home?`)) return;
+    setClosingRoom(true);
+    try {
+      await fetch(`/api/rooms/${upper}`, { method: "DELETE" });
+      router.push("/");
+    } catch {
+      showToast("Failed to close room.");
+      setClosingRoom(false);
+    }
+  };
 
   const playersById = useMemo(
     () => (room ? getPlayerMapForRules(room.rules) : new Map<string, Player>()),
@@ -182,20 +236,21 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
   );
 
   // Countdown calculation from authoritative server deadline
+  const introSecondsLeft = useMemo(() => {
+    if (!room || room.status !== "intro" || !room.introEndsAt) return 0;
+    return Math.max(0, Math.ceil((room.introEndsAt - nowMs) / 1000));
+  }, [room, nowMs]);
+
   const secondsLeft = useMemo(() => {
-    if (!room?.activeLot) return 0;
+    if (!room) return 0;
+    if (room.status === "intro") return introSecondsLeft;
+    if (!room.activeLot) return 0;
     if (room.status === "paused" && room.activeLot.remainingMsOnPause !== null) {
       return Math.ceil(room.activeLot.remainingMsOnPause / 1000);
     }
     if (!room.activeLot.deadlineAt) return 0;
     return Math.max(0, Math.ceil((room.activeLot.deadlineAt - nowMs) / 1000));
-  }, [room, nowMs]);
-
-  const countdownPct = useMemo(() => {
-    if (!room) return 0;
-    const total = Math.max(1, room.rules.resetSecondsOnBid || room.rules.countdownSeconds);
-    return Math.min(100, Math.max(0, (secondsLeft / total) * 100));
-  }, [room, secondsLeft]);
+  }, [room, nowMs, introSecondsLeft]);
 
   // IPL-style live commentary, spoken TTS announcements, rarity fanfare, Final Call & confetti
   useEffect(() => {
@@ -219,8 +274,16 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
         setLiveLine(line);
         if (voiceOn && !muted) voiceEngine.speak({ text: line, priority: "high", eventId: evStatusId });
       } else if (
-        room.status === "running" &&
+        room.status === "intro" &&
         prevRoomStatusRef.current === "lobby" &&
+        commentaryDirector.canPlayEvent(evStatusId, 0, true)
+      ) {
+        const line = `Welcome to ${room.name}! ${room.queuePlayerIds.length} players in the draw, ${room.teams.length} teams at the tables. Our opening ceremony begins — first player in 30 seconds!`;
+        setLiveLine(line);
+        if (voiceOn && !muted) voiceEngine.speak({ text: line, priority: "high", eventId: evStatusId });
+      } else if (
+        room.status === "running" &&
+        (prevRoomStatusRef.current === "lobby" || prevRoomStatusRef.current === "intro") &&
         commentaryDirector.canPlayEvent(evStatusId, 0, true)
       ) {
         const line = commentaryDirector.generateLine("auction_start", {});
@@ -470,8 +533,7 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
           !q ||
           p.fullName.toLowerCase().includes(q) ||
           p.country.toLowerCase().includes(q)
-      )
-      .slice(0, 60);
+      );
   }, [room, playersById, searchQuery, roleFilter]);
 
   const showToast = (msg: string) => {
@@ -479,7 +541,9 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
     setTimeout(() => setFeedback((cur) => (cur === msg ? null : cur)), 2500);
   };
 
-  const handleControl = async (action: "pause" | "resume" | "skip" | "next" | "undo" | "unsold_round" | "complete") => {
+  const handleControl = async (
+    action: "pause" | "resume" | "skip" | "next" | "undo" | "restart_lot" | "skip_intro" | "unsold_round" | "complete"
+  ) => {
     const res = await sendAction("control", { action });
     if (!res.ok) showToast(res.error || "Control failed");
   };
@@ -560,171 +624,115 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
       ).eligible
   );
 
+  const poolLabel =
+    room.rules.mode === "legends"
+      ? "Legends"
+      : room.rules.mode === "current"
+      ? "Current"
+      : room.rules.mode === "normal"
+      ? "Normal"
+      : "Auction";
+
+  const onlineCount = room.teams.filter(
+    (t) =>
+      t.isBot ||
+      room.participants.some((p) => p.teamId === t.id && p.connectionStatus !== "disconnected")
+  ).length;
+
   return (
-    <div className="min-h-dvh flex flex-col broadcast-grid overflow-x-hidden">
-      {/* TOP BROADCAST HEADER */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#060b18]/95 backdrop-blur-md">
+    <div className="min-h-dvh flex flex-col bg-[#080C17] text-white overflow-x-hidden">
+      {/* SLEEK DARK-OBSIDIAN + LIME TOP BAR (Matches Screenshot 4 & 5) */}
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#080C17]/95 backdrop-blur-md">
         <div className="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Link href="/" className="w-8 h-8 rounded-lg bg-amber-400 flex items-center justify-center shrink-0">
-              <Gavel className="w-4 h-4 text-slate-950" />
+          <div className="flex items-center gap-3 min-w-0">
+            <Link href="/" className="flex items-center gap-2 shrink-0">
+              <span className="w-7 h-7 rounded-full bg-[#C6F432] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#080C17]" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M7.5 6.5c2 2.5 2 8.5 0 11M16.5 6.5c-2 2.5-2 8.5 0 11" />
+                </svg>
+              </span>
+              <span className="font-black text-white text-sm tracking-tight hidden sm:inline">Auction Arena</span>
             </Link>
-            <div className="min-w-0 leading-tight">
-              <div className="flex items-center gap-2">
-                <span className="font-black text-white text-sm tracking-tight truncate">
-                  AUCTION <span className="text-amber-400">ARENA</span>
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                  {room.rules.mode === "legends" ? "Legends" : "IPL 2027"} • R{room.round}
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-amber-300 bg-amber-400/10 border border-amber-400/30 rounded px-1.5 py-0.5">
-                  {room.code}
-                </span>
-              </div>
-              <div className="text-[11px] text-slate-400 tabular-nums">
-                Lot {Math.min(room.currentLotCursor + 1, room.queuePlayerIds.length)} /{" "}
-                {room.queuePlayerIds.length} • {stats?.soldCount ?? 0} Sold •{" "}
-                {stats?.unsoldCount ?? 0} Unsold
-              </div>
+            <span className="text-white/20 hidden sm:inline">|</span>
+            <div className="min-w-0 leading-tight flex items-center gap-2">
+              <span className="font-bold text-white text-sm truncate">
+                {room.name} · <span className="font-mono text-[#C6F432]">{room.code}</span>
+              </span>
+              <span className="hidden md:inline-flex text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/[0.07] text-slate-300">
+                {poolLabel}
+              </span>
             </div>
           </div>
 
-          {/* Host Controls + Utility Pills */}
           <div className="flex items-center flex-wrap gap-1.5">
             <span
               className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold border",
-                connected
-                  ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
-                  : "bg-rose-500/10 text-rose-300 border-rose-500/30"
+                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                connected ? "text-emerald-300" : "text-rose-300"
               )}
             >
-              <Radio className="w-3 h-3" />
-              {connected ? "LIVE" : "RETRY"}
+              <span className={cn("w-2 h-2 rounded-full", connected ? "bg-emerald-400" : "bg-rose-400")} />
+              {connected ? "Connected" : "Reconnecting"}
             </span>
-
-            {isHost && (
-              <>
-                {room.status === "running" ? (
-                  <button
-                    type="button"
-                    onClick={() => handleControl("pause")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
-                  >
-                    <Pause className="w-3.5 h-3.5 text-amber-300" />
-                    <span className="hidden md:inline">Pause</span>
-                  </button>
-                ) : room.status === "paused" ? (
-                  <button
-                    type="button"
-                    onClick={() => handleControl("resume")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-2.5 py-1.5 text-xs font-bold text-slate-950 cursor-pointer"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-slate-950" />
-                    <span className="hidden md:inline">Resume</span>
-                  </button>
-                ) : null}
-
-                {room.status !== "completed" && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => handleControl("undo")}
-                      title="Undo last bid or sale"
-                      className="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer"
-                    >
-                      <Undo2 className="w-3.5 h-3.5" />
-                      <span className="hidden lg:inline">Undo</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleControl("skip")}
-                      title="Skip player"
-                      className="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer"
-                    >
-                      <SkipForward className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleControl("next")}
-                      title="Finalize / Force hammer now"
-                      className="inline-flex items-center gap-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 px-2.5 py-1.5 text-xs font-bold text-amber-200 cursor-pointer"
-                    >
-                      <FastForward className="w-3.5 h-3.5" />
-                      <span className="hidden md:inline">Hammer</span>
-                    </button>
-                  </>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => adminDialogRef.current?.showModal()}
-                  title="Participants, Kick/Ban & Audit Log"
-                  className="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-sky-200 cursor-pointer"
-                >
-                  <span>Admin</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleControl("complete")}
-                  title="End auction and rank teams"
-                  className="inline-flex items-center gap-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 px-2.5 py-1.5 text-xs font-semibold text-rose-200 cursor-pointer"
-                >
-                  <Trophy className="w-3.5 h-3.5" />
-                  <span className="hidden xl:inline">Finish</span>
-                </button>
-              </>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setViewMode((v) => (v === "2d" ? "3d" : "2d"))}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-black cursor-pointer",
-                viewMode === "3d"
-                  ? "bg-purple-500 text-white border-purple-300"
-                  : "bg-slate-800 hover:bg-slate-700 border-slate-600 text-purple-200"
-              )}
-            >
-              <span>{viewMode === "3d" ? "2D Stage" : "3D Hall"}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => searchDialogRef.current?.showModal()}
-              aria-label="Search players"
-              className="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 p-1.5 text-slate-200 cursor-pointer"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => qrDialogRef.current?.showModal()}
-              aria-label="Show QR code to join"
-              className="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 p-1.5 text-amber-300 cursor-pointer"
-            >
-              <QrCode className="w-4 h-4" />
-            </button>
             <button
               type="button"
               onClick={() => setMuted((m) => !m)}
-              aria-label={muted ? "Unmute sounds" : "Mute sounds"}
-              className="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 p-1.5 text-slate-200 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-3 py-1 text-xs font-semibold text-white cursor-pointer"
             >
-              {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
+              {muted ? <VolumeX className="w-3.5 h-3.5 text-rose-400" /> : <Volume2 className="w-3.5 h-3.5 text-emerald-400" />}
+              <span className="hidden sm:inline">{muted ? "Sound off" : "Sound on"}</span>
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (voiceOn) {
+                  setVoiceOn(false);
+                  voiceEngine.stopAll();
+                } else {
+                  handleEnableVoice();
+                }
+              }}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-bold cursor-pointer",
+                voiceOn
+                  ? "bg-[#C6F432]/15 border-[#C6F432]/60 text-[#C6F432]"
+                  : "bg-white/[0.06] border-white/10 text-slate-300"
+              )}
+            >
+              <span>Voice · {voiceOn ? "ON" : "OFF"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-3 py-1 text-xs font-semibold text-white cursor-pointer"
+            >
+              {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{isFullscreen ? "Exit Full" : "Fullscreen"}</span>
+            </button>
+            {isHost && (
+              <button
+                type="button"
+                disabled={closingRoom}
+                onClick={handleCloseRoom}
+                className="inline-flex items-center gap-1 rounded-full bg-rose-500/12 hover:bg-rose-500/25 border border-rose-500/40 px-3 py-1 text-xs font-semibold text-rose-200 cursor-pointer disabled:opacity-50"
+              >
+                <span>{closingRoom ? "Closing…" : "Close room"}</span>
+              </button>
+            )}
             <Link
               href={`/room/${upper}/play`}
-              className="inline-flex items-center gap-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 px-2.5 py-1.5 text-xs font-semibold text-sky-200"
+              className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-2.5 py-1 text-xs font-semibold text-slate-200"
             >
               <Smartphone className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Phone</span>
+              <span className="hidden lg:inline">Phone</span>
             </Link>
             <Link
               href={`/room/${upper}/rankings`}
-              className="inline-flex items-center gap-1 rounded-lg bg-amber-400 text-slate-950 font-bold px-2.5 py-1.5 text-xs"
+              className="inline-flex items-center gap-1 rounded-full bg-[#C6F432] text-[#080C17] font-black px-3 py-1 text-xs"
             >
               <Trophy className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Rankings</span>
+              <span className="hidden lg:inline">Rankings</span>
             </Link>
           </div>
         </div>
@@ -817,568 +825,502 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
         </div>
       )}
 
-      {/* MAIN 3-COLUMN BROADCAST GRID */}
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 grid lg:grid-cols-12 gap-4 items-start overflow-x-clip">
-        {/* LEFT RAIL: Participating Franchises */}
-        {!leftCollapsed && (
-        <aside className="lg:col-span-3 space-y-2 order-2 lg:order-1">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
-              {room.teams.length} Franchises
-            </h2>
-            <button type="button" onClick={() => setLeftCollapsed(true)} className="text-[10px] text-slate-500 hover:text-amber-300 cursor-pointer">
-              Hide
-            </button>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-2">
-            {room.teams.map((t) => {
-              const isLeading = lot?.leadingTeamId === t.id;
-              const isPassed = Boolean(lot?.passedTeamIds.includes(t.id));
-              const roleCounts = getTeamRoleCounts(t, playersById);
-              const ovCount = getTeamOverseasCount(t, playersById);
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedTeam(t);
-                    teamDialogRef.current?.showModal();
-                  }}
-                  className={cn(
-                    "w-full text-left rounded-xl p-2.5 border transition-all cursor-pointer",
-                    isLeading
-                      ? "bg-amber-400/15 border-amber-400 shadow-[0_0_24px_-8px_rgba(245,185,66,0.55)]"
-                      : isPassed
-                      ? "bg-slate-950/60 border-slate-800/70 opacity-60"
-                      : "stadium-panel hover:border-slate-600"
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <TeamCrest
-                        code={t.code}
-                        primaryColor={t.primaryColor}
-                        accentColor={t.accentColor}
-                        size="sm"
-                      />
-                      <div className="min-w-0 leading-tight">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-white text-xs truncate">{t.code}</span>
-                          {t.isBot ? (
-                            <Bot className="w-3 h-3 text-sky-400 shrink-0" />
-                          ) : (
-                            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Human manager" />
-                          )}
-                          {isLeading && (
-                            <span className="text-[9px] font-black uppercase px-1 rounded bg-amber-400 text-slate-950">
-                              BID
-                            </span>
-                          )}
-                          {isPassed && !isLeading && (
-                            <span className="text-[9px] font-bold uppercase px-1 rounded bg-slate-800 text-slate-400">
-                              OUT
-                            </span>
-                          )}
-                          {t.controlMode === "temp_ai" && (
-                            <span className="text-[8px] font-black uppercase px-1 rounded bg-sky-500/20 text-sky-300">
-                              TEMP AI
-                            </span>
-                          )}
-                          {t.reservedForParticipantId &&
-                            room.participants.find((p) => p.id === t.reservedForParticipantId)?.connectionStatus === "disconnected" && (
-                              <span className="text-[8px] font-black uppercase px-1 rounded bg-rose-500/20 text-rose-300">
-                                RESERVED
-                              </span>
-                            )}
-                        </div>
-                        <div className="text-[10px] text-slate-400 tabular-nums">
-                          {t.rosterPlayerIds.length}/{room.rules.maxSquadSize} • OS {ovCount}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="text-right leading-tight shrink-0">
-                      <div className="font-bold text-amber-300 text-xs tabular-nums">
-                        {formatINR(t.remainingPurse)}
-                      </div>
-                      <div className="text-[10px] text-slate-500 tabular-nums">
-                        {Math.max(0, room.rules.maxSquadSize - t.rosterPlayerIds.length)} left
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-1 text-[9px] font-semibold text-slate-400 tabular-nums">
-                    <span className="px-1 rounded bg-sky-500/10 text-sky-300">B{roleCounts.Batter}</span>
-                    <span className="px-1 rounded bg-violet-500/10 text-violet-300">W{roleCounts.Wicketkeeper}</span>
-                    <span className="px-1 rounded bg-amber-500/10 text-amber-300">A{roleCounts["All-Rounder"]}</span>
-                    <span className="px-1 rounded bg-rose-500/10 text-rose-300">P{roleCounts["Fast Bowler"]}</span>
-                    <span className="px-1 rounded bg-emerald-500/10 text-emerald-300">S{roleCounts.Spinner}</span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-          <AuctionInfoPanels
-            room={room}
-            playersById={playersById}
-            myTeam={myTeam}
-            isHost={isHost}
-            onUnsoldRound={() => handleControl("unsold_round")}
-          />
-          {isHost && (
-            <>
-              <TeamManagementPanel
-                room={room}
-                onConfigureController={async (payload) => {
-                  const res = await sendAction(`/api/rooms/${upper}/team`, {
-                    action: "configure_controller",
-                    ...payload,
-                  });
-                  if (!res.ok) setFeedback(res.error || "Could not update team controller.");
-                }}
-              />
-              <AIStrategyDashboard room={room} />
-            </>
-          )}
-        </aside>
-        )}
+      {/* CENTERED LIME STATUS TEXT (Exact screenshot vibe) */}
+      <div className="pt-3 pb-1 text-center text-xs sm:text-sm font-bold text-[#C6F432]">
+        {room.status === "intro"
+          ? `Opening ceremony · First player in ${introSecondsLeft}s`
+          : room.status === "paused"
+          ? "Auction paused"
+          : room.status === "completed"
+          ? "Auction complete"
+          : lot?.phase === "final_call"
+          ? `Final call · ${secondsLeft}s remaining`
+          : "Live bidding"}
+      </div>
 
-        {/* CENTER STAGE: Active Player Spotlight & Bidding */}
-        <section className={cn("space-y-4 order-1 lg:order-2", leftCollapsed && rightCollapsed ? "lg:col-span-12" : leftCollapsed || rightCollapsed ? "lg:col-span-9" : "lg:col-span-6")}>
-          {(leftCollapsed || rightCollapsed) && (
-            <div className="flex gap-2">
-              {leftCollapsed && (
-                <button type="button" onClick={() => setLeftCollapsed(false)} className="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-[10px] font-bold text-amber-300 cursor-pointer">
-                  + Show Franchises &amp; Info Panels
-                </button>
-              )}
-              {rightCollapsed && (
-                <button type="button" onClick={() => setRightCollapsed(false)} className="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-[10px] font-bold text-sky-300 cursor-pointer">
-                  + Show Bid Feed, Chat &amp; Voice
-                </button>
+      {/* MAIN BROADCAST LAYOUT: Left Stage (9 cols) + Right Room Chat & Teams (3 cols) */}
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-2 space-y-4 overflow-x-clip">
+        <div className="grid lg:grid-cols-12 gap-4 items-start">
+          {/* STAGE COLUMN (9 cols) */}
+          <section className="lg:col-span-9 space-y-3">
+            {/* Compact Broadcast Toolbar Strip above 3D Hall */}
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setViewMode((v) => (v === "3d" ? "2d" : "3d"))}
+                className="rounded-full bg-[#101827] hover:bg-[#1a2438] border border-white/10 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+              >
+                {viewMode === "3d" ? "Classic view" : "3D Hall"}
+              </button>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="inline-flex items-center gap-1 rounded-full bg-[#101827] hover:bg-[#1a2438] border border-white/10 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+              >
+                {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                <span>{isFullscreen ? "Exit" : "Expand"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMixerOpen((v) => !v)}
+                className="rounded-full bg-[#101827] hover:bg-[#1a2438] border border-white/10 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+              >
+                {mixerOpen ? "Hide audio" : "▶ Audio & keys"}
+              </button>
+              <button
+                type="button"
+                onClick={() => searchDialogRef.current?.showModal()}
+                className="inline-flex items-center gap-1 rounded-full bg-[#101827] hover:bg-[#1a2438] border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Players</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => qrDialogRef.current?.showModal()}
+                className="inline-flex items-center gap-1 rounded-full bg-[#101827] hover:bg-[#1a2438] border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#C6F432] cursor-pointer"
+              >
+                <QrCode className="w-3.5 h-3.5" />
+                <span>Join QR</span>
+              </button>
+              {isHost && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => adminDialogRef.current?.showModal()}
+                    className="rounded-full bg-[#101827] hover:bg-[#1a2438] border border-white/10 px-3 py-1.5 text-xs font-semibold text-sky-300 cursor-pointer"
+                  >
+                    Admin
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleControl("skip")}
+                    title="Skip lot"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#101827] hover:bg-[#1a2438] border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer"
+                  >
+                    <SkipForward className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleControl("complete")}
+                    className="rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 px-3 py-1.5 text-xs font-semibold text-rose-200 cursor-pointer"
+                  >
+                    Finish
+                  </button>
+                </>
               )}
             </div>
-          )}
-          {room.status === "completed" ? (
-            <div className="stadium-panel-gold rounded-3xl p-10 text-center space-y-5">
-              <Trophy className="w-16 h-16 text-amber-400 mx-auto" />
-              <h1 className="text-3xl sm:text-4xl font-black text-white">Auction Complete!</h1>
-              <p className="text-slate-300 max-w-md mx-auto text-sm">
-                {stats?.soldCount} players sold for {formatINR(stats?.totalSpent || 0)} across 10
-                franchises. View the 100-point squad leaderboard and tactical Playing XI reports.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <Link
-                  href={`/room/${upper}/rankings`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black px-6 py-3 text-sm"
-                >
-                  <Trophy className="w-4 h-4" />
-                  <span>Open Final Team Rankings</span>
-                </Link>
-                {isHost && room.unsoldPlayerIds.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => handleControl("unsold_round")}
-                    className="inline-flex items-center gap-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold px-5 py-3 text-sm cursor-pointer"
+
+            {/* 3D Virtual Hall / Classic View Wrapper (Fullscreen-capable) */}
+            {room.status === "completed" ? (
+              <div className="rounded-3xl bg-[#101827] border border-[#C6F432]/40 p-10 text-center space-y-5">
+                <Trophy className="w-16 h-16 text-[#C6F432] mx-auto" />
+                <h1 className="text-3xl sm:text-4xl font-black text-white">Auction Complete!</h1>
+                <p className="text-slate-300 max-w-md mx-auto text-sm">
+                  {stats?.soldCount} players sold for {formatINR(stats?.totalSpent || 0)} across{" "}
+                  {room.teams.length} franchises. Open the post-auction team rankings!
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Link
+                    href={`/room/${upper}/rankings`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#C6F432] text-[#080C17] font-black px-6 py-3 text-sm"
                   >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>Run Unsold Round ({room.unsoldPlayerIds.length})</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          ) : currentPlayer && lot ? (
-            <div className="relative stadium-panel-gold rounded-3xl p-5 sm:p-7 overflow-hidden">
-              {viewMode === "3d" ? (
-                <div className="relative z-10 space-y-3">
-                  <AuctionHall3D
-                    room={room}
-                    currentPlayer={currentPlayer}
-                    leadingTeam={leadingTeam}
-                    myTeamId={myTeam?.id || null}
-                    secondsLeft={secondsLeft}
-                  />
-                  {lot.phase === "final_call" && (
-                    <div className="rounded-xl bg-rose-600/25 border-2 border-rose-500 px-4 py-2 text-center font-black text-rose-200 tracking-[0.2em] uppercase animate-pulse">
-                      ⚠ FINAL CALL — {secondsLeft}s REMAINING!
-                    </div>
-                  )}
-                </div>
-              ) : (
-              <>
-              {/* Background Spotlight */}
-              <div
-                className="pointer-events-none absolute inset-0 opacity-20"
-                style={{
-                  background: `radial-gradient(circle at 50% 0%, ${roleMeta?.accentHex || "#f5b942"}, transparent 65%)`,
-                }}
-              />
-
-              {/* Top Lot Meta + Countdown */}
-              <div className="relative z-10 flex items-center justify-between gap-3 mb-5">
-                  <div className="flex items-center flex-wrap gap-2">
-                  <span className="rounded-full bg-slate-950/75 border border-slate-700 px-3 py-1 text-xs font-bold text-slate-200 tabular-nums">
-                    LOT #{lot.lotIndex}
-                  </span>
-                  {lot.phase === "final_call" && (
-                    <span className="rounded-full bg-rose-600 text-white px-3 py-1 text-xs font-black uppercase tracking-widest animate-pulse">
-                      ⚠ FINAL CALL
-                    </span>
-                  )}
-                  <RarityBadge player={currentPlayer} config={room.rules.rarityConfig} size="md" />
-                  <span className={cn("rounded-full border px-3 py-1 text-xs font-bold", roleMeta?.badgeClass)}>
-                    {currentPlayer.primaryRole}
-                  </span>
-                  {currentPlayer.marquee && (
-                    <span className="rounded-full bg-amber-400/20 border border-amber-400/50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-300">
-                      Marquee
-                    </span>
-                  )}
-                  <span className="rounded-full bg-slate-900 border border-slate-700 px-2.5 py-1 text-[10px] font-semibold text-slate-300">
-                    {currentPlayer.isIndian ? "Indian" : "Overseas"}
-                  </span>
-                </div>
-
-                {/* Live Countdown */}
-                <div
-                  className={cn(
-                    "flex items-center gap-2 rounded-2xl border px-3.5 py-1.5 font-mono font-black text-2xl tabular-nums",
-                    room.status === "paused"
-                      ? "bg-slate-800 border-slate-600 text-amber-300"
-                      : lot.phase === "final_call"
-                      ? "bg-rose-600/35 border-rose-400 text-rose-100 urgent-pulse"
-                      : secondsLeft <= 5 && (lot.phase === "opening" || lot.phase === "bidding")
-                      ? "bg-rose-500/20 border-rose-500 text-rose-300 urgent-pulse"
-                      : "bg-slate-950/80 border-slate-700 text-white"
-                  )}
-                >
-                  <span>{room.status === "paused" ? "PAUSED" : `${secondsLeft}s`}</span>
-                </div>
-              </div>
-
-              {/* Progress Countdown Bar */}
-              <div className="relative z-10 h-1.5 rounded-full bg-slate-800 overflow-hidden mb-5">
-                <div
-                  className={cn(
-                    "h-full transition-all duration-150",
-                    secondsLeft <= 5 ? "bg-rose-500" : "bg-gradient-to-r from-amber-400 to-emerald-400"
-                  )}
-                  style={{ width: `${countdownPct}%` }}
-                />
-              </div>
-
-              {/* Animated Player Presentation — stays crisp & bright (no mid-fade dim trap) */}
-              <AnimatePresence mode="sync">
-                <motion.div
-                  key={currentPlayer.id}
-                  initial={{ opacity: 0.92, y: 12, scale: 0.99 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.25 }}
-                  className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setProfilePlayer(currentPlayer)}
-                    title="Inspect full player profile & format statistics"
-                    className="cursor-pointer shrink-0 transition-transform hover:scale-[1.02]"
-                  >
-                    <PlayerAvatar player={currentPlayer} size="hero" rarityConfig={room.rules.rarityConfig} />
-                  </button>
-
-                  <div className="flex-1 min-w-0 text-center sm:text-left space-y-3">
-                    <div>
-                      <div className="text-sm text-slate-300 font-medium flex items-center justify-center sm:justify-start gap-2">
-                        <span>{getCountryFlag(currentPlayer.country)}</span>
-                        <span>{currentPlayer.country}</span>
-                        <span className="text-slate-600">•</span>
-                        <span>{currentPlayer.era}</span>
-                      </div>
-                      <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mt-0.5 leading-tight">
-                        {currentPlayer.fullName}
-                      </h1>
-                      <p className="text-xs text-slate-400 mt-1">{currentPlayer.careerSummary}</p>
-                    </div>
-
-                    <div className="flex flex-wrap justify-center sm:justify-start gap-2 text-[11px] text-slate-300">
-                      <span className="rounded-lg bg-slate-900/90 border border-slate-800 px-2.5 py-1">
-                        {currentPlayer.battingStyle}
-                      </span>
-                      {currentPlayer.bowlingStyle && currentPlayer.bowlingStyle !== "None" && (
-                        <span className="rounded-lg bg-slate-900/90 border border-slate-800 px-2.5 py-1">
-                          {currentPlayer.bowlingStyle}
-                        </span>
-                      )}
-                      {currentPlayer.acquisitionStatus && currentPlayer.acquisitionStatus !== "Legend Pool" && (
-                        <span className="rounded-lg bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 text-sky-200">
-                          {currentPlayer.acquisitionStatus}
-                          {currentPlayer.currentFranchise ? ` (${currentPlayer.currentFranchise})` : ""}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Ratings Grid */}
-                    <div className="grid grid-cols-4 gap-2 pt-1">
-                      {[
-                        ["BAT", currentPlayer.battingRating, "text-sky-300"],
-                        ["BOWL", currentPlayer.bowlingRating, "text-rose-300"],
-                        ["FLD", currentPlayer.fieldingRating, "text-emerald-300"],
-                        ["OVR", currentPlayer.overallRating, "text-amber-300"],
-                      ].map(([lbl, val, cls]) => (
-                        <div
-                          key={String(lbl)}
-                          className="rounded-xl bg-slate-950/75 border border-slate-800 p-2 text-center"
-                        >
-                          <div className="text-[10px] font-bold text-slate-400">{lbl}</div>
-                          <div className={cn("text-lg font-black tabular-nums", cls)}>{val}</div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px]">
-                      <span className="text-slate-400">
-                        Base Price:{" "}
-                        <strong className="text-white tabular-nums">
-                          {formatINR(lot.basePrice)}
-                        </strong>{" "}
-                        <span className="text-slate-500">({currentPlayer.basePriceType})</span>
-                      </span>
-                      {currentPlayer.officialAuctionPrice !== null && (
-                        <span className="text-sky-300">
-                          Historical IPL 2027:{" "}
-                          <strong className="tabular-nums">
-                            {formatINR(currentPlayer.officialAuctionPrice)}
-                          </strong>
-                        </span>
-                      )}
-                      {currentPlayer.statsType === "estimated_rating" && (
-                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
-                          Est. Game Ratings
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Current Bid Display */}
-              <div className="relative z-10 mt-6 rounded-2xl bg-slate-950/85 border border-amber-400/35 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="text-center sm:text-left">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                    {lot.leadingTeamId ? "Current Highest Bid" : "Opening / Base Price"}
-                  </div>
-                  <motion.div
-                    key={lot.currentBid}
-                    initial={{ scale: 1.12, color: "#fde047" }}
-                    animate={{ scale: 1, color: "#ffffff" }}
-                    transition={{ duration: 0.25 }}
-                    className="text-4xl sm:text-5xl font-black tracking-tight tabular-nums mt-0.5"
-                  >
-                    {formatINR(lot.currentBid)}
-                  </motion.div>
-                </div>
-
-                {leadingTeam ? (
-                  <div className="flex items-center gap-3 rounded-xl bg-amber-400/15 border border-amber-400/40 px-4 py-2.5">
-                    <TeamCrest
-                      code={leadingTeam.code}
-                      primaryColor={leadingTeam.primaryColor}
-                      accentColor={leadingTeam.accentColor}
-                      size="md"
-                    />
-                    <div className="leading-tight">
-                      <div className="text-[10px] uppercase font-bold tracking-wider text-amber-300">
-                        Leading Bidder
-                      </div>
-                      <div className="text-base font-black text-white">{leadingTeam.name}</div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="rounded-xl bg-slate-900 border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-400">
-                    Waiting for opening bid…
-                  </div>
-                )}
-              </div>
-
-              {/* INLINE QUICK CONTROLS FOR HOST WHEN CONTROLLING A TEAM */}
-              {myTeam && (lot.phase === "opening" || lot.phase === "bidding") && room.status === "running" && (
-                <div className="relative z-10 mt-4 rounded-2xl bg-slate-900/85 border border-slate-700/80 p-3.5 space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-200 flex items-center gap-2">
-                      <TeamCrest code={myTeam.code} primaryColor={myTeam.primaryColor} accentColor={myTeam.accentColor} size="sm" />
-                      <span>{myTeam.name} Quick Pad</span>
-                    </span>
-                    <span className="text-amber-300 font-bold tabular-nums">
-                      Purse: {formatINR(myTeam.remainingPurse)}
-                    </span>
-                  </div>
-                  {isMyTeamLeading ? (
-                    <div className="text-center text-xs font-bold text-emerald-300 py-2">
-                      ✓ You hold the highest bid ({formatINR(lot.currentBid)})
-                    </div>
-                  ) : myTeamPassed ? (
-                    <div className="text-center text-xs font-semibold text-slate-500 py-2">
-                      You have passed on this player.
-                    </div>
-                  ) : lot.leadingTeamId === null ? (
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        disabled={!canOpenMyTeam}
-                        onClick={() => handleHostBid(lot.basePrice)}
-                        className="rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 font-black py-3 text-sm cursor-pointer"
-                      >
-                        OPEN {formatINR(lot.basePrice)}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleHostPass}
-                        className="rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-bold py-3 text-sm cursor-pointer"
-                      >
-                        PASS
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="flex flex-wrap gap-2">
-                      {incSteps.map((step) => {
-                        const next = lot.currentBid + step;
-                        const ok = canTeamBidOnPlayer(
-                          myTeam,
-                          currentPlayer,
-                          next,
-                          lot.leadingTeamId,
-                          lot.passedTeamIds,
-                          room.rules,
-                          playersById
-                        ).eligible;
-                        return (
-                          <button
-                            key={step}
-                            type="button"
-                            disabled={!ok}
-                            onClick={() => handleHostBid(next)}
-                            className="flex-1 min-w-[110px] rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-35 text-slate-950 font-black py-2.5 px-3 text-xs cursor-pointer"
-                          >
-                            <div>+{formatINR(step)}</div>
-                            <div className="text-[10px] font-bold opacity-80 tabular-nums">
-                              → {formatINR(next)}
-                            </div>
-                          </button>
-                        );
-                      })}
-                      <button
-                        type="button"
-                        onClick={handleHostPass}
-                        className="rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-bold px-4 py-2.5 text-xs cursor-pointer"
-                      >
-                        PASS
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* AUCTIONEER-ONLY OVERRIDE CONTROLS */}
-              {isHost && (lot.phase === "opening" || lot.phase === "bidding") && (
-                <div className="relative z-10 mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300/80 mr-1">
-                    Auctioneer:
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setForceTeamId(lot.leadingTeamId || room.teams[0]?.id || "");
-                      setForcePriceCr(String((lot.currentBid / 10000000).toFixed(2)));
-                      setForceOverrideRule(false);
-                      setOverrideReason("");
-                      forceSellDialogRef.current?.showModal();
-                    }}
-                    className="rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-bold text-emerald-200 cursor-pointer"
-                  >
-                    FORCE SELL
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (
-                        lot.leadingTeamId &&
-                        !window.confirm(`Active bid exists (${formatINR(lot.currentBid)}). Cancel bidding and mark ${currentPlayer.fullName} UNSOLD?`)
-                      ) {
-                        return;
-                      }
-                      handleOverride({ action: "mark_unsold", reason: "Auctioneer marked unsold" });
-                    }}
-                    className="rounded-lg bg-rose-600/25 hover:bg-rose-600/40 border border-rose-500/40 px-2.5 py-1 text-[11px] font-bold text-rose-200 cursor-pointer"
-                  >
-                    MARK UNSOLD
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleOverride({ action: "adjust_timer", secondsDelta: 10, reason: "+10s clock extension" })}
-                    className="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 text-[11px] font-bold text-sky-200 cursor-pointer"
-                  >
-                    +10s Timer
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const nextCr = window.prompt("Enter new current bid in Crores (e.g. 4.5):", String((lot.currentBid / 10000000).toFixed(2)));
-                      if (nextCr && Number(nextCr) >= 0) {
-                        handleOverride({ action: "adjust_bid", price: Math.round(Number(nextCr) * 10000000), reason: "Manual bid correction" });
-                      }
-                    }}
-                    className="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 text-[11px] font-bold text-amber-200 cursor-pointer"
-                  >
-                    Adjust Bid
-                  </button>
-                </div>
-              )}
-
-              {/* SOLD / UNSOLD STAMP OVERLAY */}
-              <AnimatePresence>
-                {(lot.phase === "sold" || lot.phase === "unsold") && lot.resultBanner && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 1.5, rotate: -10 }}
-                    animate={{ opacity: 1, scale: 1, rotate: -6 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                    className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm"
-                  >
-                    <div
-                      className={cn(
-                        "rounded-3xl border-4 px-10 py-6 text-center shadow-2xl",
-                        lot.resultBanner.status === "sold"
-                          ? "bg-emerald-950/90 border-emerald-400 text-emerald-200"
-                          : "bg-rose-950/90 border-rose-400 text-rose-200"
-                      )}
+                    <Trophy className="w-4 h-4" />
+                    <span>Open Final Team Rankings</span>
+                  </Link>
+                  {isHost && room.unsoldPlayerIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleControl("unsold_round")}
+                      className="inline-flex items-center gap-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold px-5 py-3 text-sm cursor-pointer"
                     >
-                      <div className="text-5xl sm:text-6xl font-black tracking-widest uppercase">
-                        {lot.resultBanner.status === "sold" ? "SOLD!" : "UNSOLD"}
-                      </div>
-                      {lot.resultBanner.status === "sold" ? (
-                        <>
-                          <div className="text-xl font-bold text-white mt-2">
-                            {lot.resultBanner.teamName}
-                          </div>
-                          <div className="text-3xl font-black text-amber-300 tabular-nums mt-1">
-                            {formatINR(lot.resultBanner.price || 0)}
-                          </div>
-                          {lot.resultBanner.welfareSurplus > 0 && (
-                            <div className="text-xs text-sky-300 mt-1">
-                              +{formatINR(lot.resultBanner.welfareSurplus)} to player-welfare fund
+                      <RotateCcw className="w-4 h-4" />
+                      <span>Run Unsold Round ({room.unsoldPlayerIds.length})</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <>
+                <div
+                  ref={hallWrapperRef}
+                  className={cn(
+                    "relative",
+                    isFullscreen && "fixed inset-0 z-50 bg-[#080C17] h-dvh w-screen p-0 overflow-hidden"
+                  )}
+                >
+                  {isFullscreen && (
+                    <button
+                      type="button"
+                      onClick={toggleFullscreen}
+                      className="fixed top-14 right-3 z-[60] inline-flex items-center gap-1.5 rounded-full bg-[#080C17]/90 border border-[#C6F432]/60 text-[#C6F432] font-bold px-3.5 py-1.5 text-xs cursor-pointer shadow-lg"
+                    >
+                      <Minimize2 className="w-3.5 h-3.5" />
+                      <span>Exit Fullscreen</span>
+                    </button>
+                  )}
+
+                  {viewMode === "3d" ? (
+                    <AuctionHall3D
+                      room={room}
+                      currentPlayer={currentPlayer}
+                      leadingTeam={leadingTeam}
+                      myTeamId={myTeam?.id || null}
+                      secondsLeft={secondsLeft}
+                      isFullscreen={isFullscreen}
+                    />
+                  ) : currentPlayer && lot ? (
+                    <div className="relative rounded-3xl bg-[#101827] border border-white/10 p-6 overflow-hidden">
+                      <div
+                        className="pointer-events-none absolute inset-0 opacity-20"
+                        style={{
+                          background: `radial-gradient(circle at 50% 0%, ${roleMeta?.accentHex || "#C6F432"}, transparent 65%)`,
+                        }}
+                      />
+                      <AnimatePresence mode="sync">
+                        <motion.div
+                          key={currentPlayer.id}
+                          initial={{ opacity: 0.92, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.25 }}
+                          className="relative z-10 flex flex-col sm:flex-row items-center gap-6"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setProfilePlayer(currentPlayer)}
+                            className="cursor-pointer shrink-0"
+                          >
+                            <PlayerAvatar player={currentPlayer} size="hero" rarityConfig={room.rules.rarityConfig} hideRating />
+                          </button>
+                          <div className="flex-1 min-w-0 text-center sm:text-left space-y-2">
+                            <div className="flex flex-wrap justify-center sm:justify-start gap-2 text-xs text-slate-300">
+                              <span>{getCountryFlag(currentPlayer.country)} {currentPlayer.country}</span>
+                              <span>•</span>
+                              <span>{currentPlayer.era}</span>
+                              <RarityBadge player={currentPlayer} config={room.rules.rarityConfig} size="sm" />
                             </div>
-                          )}
-                        </>
-                      ) : (
-                        <div className="text-sm text-rose-100 mt-2">
-                          Base price {formatINR(lot.basePrice)}
-                        </div>
-                      )}
+                            <h2 className="text-3xl font-black text-white">{currentPlayer.fullName}</h2>
+                            <p className="text-xs text-slate-400">{currentPlayer.careerSummary}</p>
+                            <div className="flex flex-wrap justify-center sm:justify-start gap-2 pt-2 text-xs">
+                              <span className="rounded-xl bg-[#080C17] border border-white/10 px-3 py-1.5 font-semibold text-slate-200">
+                                {currentPlayer.battingStyle}
+                              </span>
+                              {currentPlayer.bowlingStyle && currentPlayer.bowlingStyle !== "None" && (
+                                <span className="rounded-xl bg-[#080C17] border border-white/10 px-3 py-1.5 font-semibold text-slate-200">
+                                  {currentPlayer.bowlingStyle}
+                                </span>
+                              )}
+                              <span className="rounded-xl bg-[#080C17] border border-white/10 px-3 py-1.5 font-bold text-[#C6F432]">
+                                Base {formatINR(lot.basePrice)}
+                              </span>
+                            </div>
+                          </div>
+                        </motion.div>
+                      </AnimatePresence>
                     </div>
-                  </motion.div>
+                  ) : null}
+                </div>
+
+                {/* OPENING CEREMONY CARD (Matches Screenshot 4) */}
+                {room.status === "intro" && (
+                  <div className="rounded-2xl bg-[#101827] border border-white/10 overflow-hidden">
+                    <div className="p-5 flex flex-wrap items-center justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C6F432]">
+                          OPENING CEREMONY
+                        </div>
+                        <div className="text-2xl sm:text-3xl font-black text-white">
+                          {room.teams.length} teams · {room.queuePlayerIds.length} players
+                        </div>
+                        <p className="text-xs text-slate-400">
+                          {poolLabel} pool · {formatINR(room.rules.startingPurse)} purse ·{" "}
+                          {room.rules.minSquadSize === room.rules.maxSquadSize
+                            ? `${room.rules.maxSquadSize} squad`
+                            : `${room.rules.minSquadSize}-${room.rules.maxSquadSize} squad`}{" "}
+                          · {room.rules.countdownSeconds}s clock. Every team wants the same trophy!
+                        </p>
+                      </div>
+                      <div className="flex flex-col items-end gap-2">
+                        <div className="text-2xl font-black text-[#C6F432] tabular-nums">{introSecondsLeft}s</div>
+                        {isHost && (
+                          <button
+                            type="button"
+                            onClick={() => handleControl("skip_intro")}
+                            className="rounded-xl bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                          >
+                            Skip intro
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <SmoothProgressBar
+                      deadlineAt={room.introEndsAt ?? null}
+                      totalSeconds={30}
+                      className="h-1"
+                    />
+                  </div>
                 )}
-              </AnimatePresence>
+
+                {/* LIVE PLAYER SPOTLIGHT CARD + ACTION BUTTONS (Matches Screenshot 5) */}
+                {room.status !== "intro" && currentPlayer && lot && (
+                  <>
+                    <div className="relative rounded-2xl bg-[#101827] border border-white/10 overflow-hidden">
+                      <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        {/* Left: Portrait + Info */}
+                        <div className="flex items-center gap-4 min-w-0">
+                          <button
+                            type="button"
+                            onClick={() => setProfilePlayer(currentPlayer)}
+                            className="shrink-0 cursor-pointer"
+                            title="Open full player profile"
+                          >
+                            <PlayerAvatar player={currentPlayer} size="md" rarityConfig={room.rules.rarityConfig} />
+                          </button>
+                          <div className="min-w-0 space-y-1">
+                            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C6F432]">
+                              LOT {lot.lotIndex} / {room.queuePlayerIds.length}
+                            </div>
+                            <div className="text-xl sm:text-2xl font-black text-white truncate">
+                              {currentPlayer.fullName}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                              <RarityBadge player={currentPlayer} config={room.rules.rarityConfig} size="sm" />
+                              <span>
+                                {currentPlayer.primaryRole} · Base {formatINR(lot.basePrice)}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Right: Bid Readout + Square Timer Box */}
+                        <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                          <div className="text-left sm:text-right">
+                            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-[#C6F432]">
+                              {leadingTeam ? `${leadingTeam.code} LEADS` : "OPENING BID"}
+                            </div>
+                            <motion.div
+                              key={lot.currentBid}
+                              initial={{ scale: 1.08 }}
+                              animate={{ scale: 1 }}
+                              className="text-2xl sm:text-3xl font-black text-white tabular-nums"
+                            >
+                              {formatINR(lot.currentBid)}
+                            </motion.div>
+                            <div className="text-[10px] text-slate-400">
+                              {leadingTeam ? "Highest bid" : "Waiting for paddle"}
+                            </div>
+                          </div>
+
+                          <div
+                            className={cn(
+                              "w-16 h-16 rounded-2xl border flex flex-col items-center justify-center shrink-0",
+                              room.status === "paused"
+                                ? "bg-amber-500/15 border-amber-400/50 text-amber-300"
+                                : lot.phase === "final_call"
+                                ? "bg-rose-600/30 border-rose-400 text-rose-100 urgent-pulse"
+                                : "bg-[#080C17] border-white/15 text-white"
+                            )}
+                          >
+                            <div className="text-xl font-black tabular-nums leading-none">
+                              {room.status === "paused" ? "II" : `${secondsLeft}s`}
+                            </div>
+                            <div className="text-[9px] text-slate-400 mt-1">
+                              {lot.phase === "final_call" ? "Final" : "Time left"}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Smooth 60fps lime countdown bar along bottom edge */}
+                      <SmoothProgressBar
+                        deadlineAt={lot.phase === "final_call" ? lot.finalCallDeadlineAt ?? lot.deadlineAt : lot.deadlineAt}
+                        totalSeconds={
+                          lot.phase === "final_call"
+                            ? Math.max(1, room.rules.finalCallSeconds ?? 3)
+                            : Math.max(1, room.rules.resetSecondsOnBid || room.rules.countdownSeconds)
+                        }
+                        remainingMsOnPause={lot.remainingMsOnPause}
+                        paused={room.status === "paused"}
+                        danger={lot.phase === "final_call"}
+                        className="h-1"
+                      />
+
+                      {/* SOLD / UNSOLD Stamp Overlay */}
+                      <AnimatePresence>
+                        {(lot.phase === "sold" || lot.phase === "unsold") && lot.resultBanner && (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 1.15 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="absolute inset-0 z-20 flex items-center justify-center bg-[#080C17]/85 backdrop-blur-sm"
+                          >
+                            <div className="text-center">
+                              <div
+                                className={cn(
+                                  "text-3xl sm:text-4xl font-black tracking-widest uppercase",
+                                  lot.resultBanner.status === "sold" ? "text-[#C6F432]" : "text-rose-400"
+                                )}
+                              >
+                                {lot.resultBanner.status === "sold" ? "SOLD!" : "UNSOLD"}
+                              </div>
+                              {lot.resultBanner.status === "sold" && (
+                                <div className="text-sm font-bold text-white mt-1">
+                                  {lot.resultBanner.teamName} · {formatINR(lot.resultBanner.price || 0)}
+                                </div>
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+
+                    {/* CENTERED HOST ACTION BAR (Matches Screenshot 5) */}
+                    {isHost && (
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        {room.status === "running" ? (
+                          <button
+                            type="button"
+                            onClick={() => handleControl("pause")}
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#101827] hover:bg-[#1a2438] border border-white/15 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                          >
+                            <Pause className="w-3.5 h-3.5" />
+                            <span>Pause</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleControl("resume")}
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-2 text-xs font-black text-[#080C17] cursor-pointer"
+                          >
+                            <Play className="w-3.5 h-3.5 fill-[#080C17]" />
+                            <span>Resume</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleControl("undo")}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#101827] hover:bg-[#1a2438] border border-white/15 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                        >
+                          <Undo2 className="w-3.5 h-3.5" />
+                          <span>Undo last action</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleControl("restart_lot")}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#101827] hover:bg-[#1a2438] border border-white/15 px-4 py-2 text-xs font-bold text-slate-200 cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>Restart bidding</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (lot.leadingTeamId) {
+                              handleControl("next");
+                            } else {
+                              setForceTeamId(room.teams[0]?.id || "");
+                              setForcePriceCr(String((lot.currentBid / 10000000).toFixed(2)));
+                              setForceOverrideRule(false);
+                              setOverrideReason("");
+                              forceSellDialogRef.current?.showModal();
+                            }
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#C6F432] hover:bg-[#d6ff52] text-[#080C17] font-black px-5 py-2 text-xs shadow-lg shadow-[#C6F432]/15 cursor-pointer"
+                        >
+                          <FastForward className="w-3.5 h-3.5" />
+                          <span>Force sold</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (
+                              lot.leadingTeamId &&
+                              !window.confirm(`Active bid exists (${formatINR(lot.currentBid)}). Mark ${currentPlayer.fullName} UNSOLD?`)
+                            ) {
+                              return;
+                            }
+                            handleOverride({ action: "mark_unsold", reason: "Auctioneer marked unsold" });
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#101827] hover:bg-rose-500/20 border border-white/15 hover:border-rose-500/40 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                        >
+                          <span>Mark unsold</span>
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Quick Bidding Pad (only if host also controls a team in solo/shared mode) */}
+                    {myTeam && (lot.phase === "opening" || lot.phase === "bidding") && room.status === "running" && (
+                      <div className="rounded-2xl bg-[#101827] border border-white/10 p-3.5 space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-bold text-white flex items-center gap-2">
+                            <TeamCrest code={myTeam.code} primaryColor={myTeam.primaryColor} accentColor={myTeam.accentColor} size="sm" />
+                            <span>{myTeam.name} Bid Pad</span>
+                          </span>
+                          <span className="text-[#C6F432] font-bold tabular-nums">
+                            Purse: {formatINR(myTeam.remainingPurse)}
+                          </span>
+                        </div>
+                        {myTeamPassed ? (
+                          <div className="text-center text-xs text-slate-500 py-1">Passed on this player.</div>
+                        ) : lot.leadingTeamId === null ? (
+                          <div className="grid grid-cols-2 gap-2">
+                            <button
+                              type="button"
+                              disabled={!canOpenMyTeam}
+                              onClick={() => handleHostBid(lot.basePrice)}
+                              className="rounded-xl bg-[#C6F432] disabled:opacity-35 disabled:cursor-not-allowed text-[#080C17] font-black py-2.5 text-sm cursor-pointer"
+                            >
+                              OPEN {formatINR(lot.basePrice)}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleHostPass}
+                              className="rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 font-bold py-2.5 text-sm cursor-pointer"
+                            >
+                              PASS
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="flex flex-wrap gap-2">
+                            {incSteps.map((step) => {
+                              const next = lot.currentBid + step;
+                              const ok = canTeamBidOnPlayer(
+                                myTeam,
+                                currentPlayer,
+                                next,
+                                lot.leadingTeamId,
+                                lot.passedTeamIds,
+                                room.rules,
+                                playersById
+                              ).eligible;
+                              return (
+                                <button
+                                  key={step}
+                                  type="button"
+                                  disabled={isMyTeamLeading || !ok}
+                                  onClick={() => handleHostBid(next)}
+                                  className="flex-1 min-w-[100px] rounded-xl bg-[#C6F432] disabled:opacity-35 disabled:cursor-not-allowed text-[#080C17] font-black py-2 px-3 text-xs cursor-pointer"
+                                >
+                                  +{formatINR(step)} → {formatINR(next)}
+                                </button>
+                              );
+                            })}
+                            <button
+                              type="button"
+                              disabled={isMyTeamLeading}
+                              onClick={handleHostPass}
+                              className="rounded-xl bg-rose-500/20 disabled:opacity-35 disabled:cursor-not-allowed border border-rose-500/40 text-rose-200 font-bold px-4 py-2 text-xs cursor-pointer"
+                            >
+                              PASS
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </>
+                )}
               </>
-              )}
-            </div>
-          ) : null}
+            )}
 
           {/* Live IPL Spoken Auctioneer Commentary & 4-Channel Audio Mixer */}
           {room.rules.commentaryEnabled && (
@@ -1581,104 +1523,194 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
           )}
         </section>
 
-        {/* RIGHT RAIL: Live Bid Feed + Recent Results + Chat & Voice */}
-        {!rightCollapsed && (
-        <aside className="lg:col-span-3 space-y-3 order-3">
-          <div className="flex justify-end px-1">
-            <button type="button" onClick={() => setRightCollapsed(true)} className="text-[10px] text-slate-500 hover:text-sky-300 cursor-pointer">
-              Hide Side Panel
-            </button>
-          </div>
-          <ChatVoicePanel room={room} participantId={participantId} defaultOpen />
-          <div className="stadium-panel rounded-2xl p-4 space-y-3">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 flex items-center gap-1.5">
-              <History className="w-3.5 h-3.5 text-amber-400" />
-              Live Bid Feed
-            </h2>
-            <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
-              {lot && lot.bids.length > 0 ? (
-                lot.bids.map((b) => (
-                  <div
-                    key={b.id}
-                    className={cn(
-                      "rounded-xl px-3 py-2 border text-xs flex items-center justify-between gap-2",
-                      b.undone
-                        ? "opacity-40 line-through border-slate-800 bg-slate-950"
-                        : "border-slate-800 bg-slate-900/70"
-                    )}
-                  >
-                    <div className="min-w-0">
-                      <div className="font-bold text-white flex items-center gap-1.5">
-                        <span>{b.teamCode}</span>
-                        {b.isBot && (
-                          <span className="text-[9px] text-sky-400 bg-sky-500/10 px-1 rounded">AI</span>
-                        )}
-                      </div>
-                      <div className="text-[10px] text-slate-400">
-                        {b.isOpening ? "Opening bid" : `+${formatINR(b.increment)}`}
-                      </div>
-                    </div>
-                    <div className="font-black text-amber-300 tabular-nums">{formatINR(b.amount)}</div>
-                  </div>
-                ))
-              ) : (
-                <p className="text-xs text-slate-500 py-4 text-center">No bids yet on this lot.</p>
-              )}
-            </div>
-          </div>
+        {/* RIGHT RAIL: Room Chat + Teams (Matches Screenshots 4 & 5!) */}
+        <aside className="lg:col-span-3 space-y-3">
+          <ChatVoicePanel room={room} participantId={participantId} defaultOpen={false} />
 
-          <div className="stadium-panel rounded-2xl p-4 space-y-3">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
-              Recent Results
+          <div className="rounded-2xl bg-[#101827] border border-white/10 p-3.5 space-y-2.5">
+            <h2 className="text-sm font-black text-white">
+              Teams · {onlineCount} online
             </h2>
-            <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
-              {room.results.length > 0 ? (
-                room.results.slice(0, 14).map((r) => (
-                  <div
-                    key={`${r.lotIndex}-${r.playerId}`}
-                    className="rounded-xl px-3 py-2 bg-slate-900/60 border border-slate-800 text-xs flex items-center justify-between gap-2"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-semibold text-white truncate">{r.playerName}</div>
-                      <div className="text-[10px] text-slate-400">{r.primaryRole}</div>
-                    </div>
-                    {r.status === "sold" ? (
-                      <div className="text-right shrink-0 flex items-center gap-1.5">
-                        <div>
-                          <div className="font-bold text-emerald-300 tabular-nums">
-                            {formatINR(r.winningPrice || 0)}
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-semibold">{r.winningTeamCode}</div>
-                        </div>
-                        {isHost && (
-                          <button
-                            type="button"
-                            title="Reverse sale & refund purse"
-                            onClick={() => {
-                              if (window.confirm(`Reverse sale of ${r.playerName} and refund ${formatINR(r.winningPrice || 0)} to ${r.winningTeamCode}?`)) {
-                                handleOverride({ action: "reverse_sale", playerId: r.playerId, reason: "Auctioneer sale reversal" });
-                              }
-                            }}
-                            className="rounded p-1 bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 cursor-pointer"
-                          >
-                            <RotateCcw className="w-3 h-3" />
-                          </button>
-                        )}
-                      </div>
-                    ) : (
-                      <span className="text-[10px] font-bold uppercase text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded px-1.5 py-0.5">
-                        Unsold
-                      </span>
+            <div className="space-y-2 max-h-[520px] overflow-y-auto pr-0.5">
+              {room.teams.map((t) => {
+                const isLeading = lot?.leadingTeamId === t.id;
+                const isPassed = Boolean(lot?.passedTeamIds.includes(t.id));
+                const mgr = room.participants.find((p) => p.teamId === t.id);
+                const toMin = Math.max(0, room.rules.minSquadSize - t.rosterPlayerIds.length);
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedTeam(t);
+                      teamDialogRef.current?.showModal();
+                    }}
+                    className={cn(
+                      "w-full text-left rounded-xl p-2.5 border transition-all cursor-pointer",
+                      isLeading
+                        ? "bg-[#C6F432]/12 border-[#C6F432]"
+                        : isPassed
+                        ? "bg-[#080C17]/60 border-white/5 opacity-60"
+                        : "bg-[#080C17]/75 border-white/10 hover:border-white/25"
                     )}
-                  </div>
-                ))
-              ) : (
-                <p className="text-xs text-slate-500 py-4 text-center">Sales will appear here.</p>
-              )}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-white text-xs truncate">
+                        {t.code} · {mgr ? mgr.name : t.isBot ? `AI · ${t.code}` : t.shortName}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-[10px] font-bold shrink-0",
+                          isLeading
+                            ? "text-[#C6F432]"
+                            : isPassed
+                            ? "text-slate-500"
+                            : "text-emerald-400"
+                        )}
+                      >
+                        {isLeading ? "Leading" : isPassed ? "Out" : "Ready"}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-400 mt-0.5 tabular-nums flex items-center gap-1.5">
+                      <span>{formatINR(t.remainingPurse)}</span>
+                      <span>·</span>
+                      <span>{t.rosterPlayerIds.length}/{room.rules.maxSquadSize}</span>
+                      {toMin > 0 && (
+                        <>
+                          <span>·</span>
+                          <span>{toMin} to reach {room.rules.minSquadSize}</span>
+                        </>
+                      )}
+                      {t.isBot && <Bot className="w-3 h-3 text-sky-400 ml-auto shrink-0" />}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </aside>
-        )}
+        </div>
+
+        {/* BELOW-THE-FOLD: Info Panels, Bid Feed, Recent Results & Host Tools */}
+        <div className="grid lg:grid-cols-12 gap-4 pt-2 border-t border-white/[0.08]">
+          <div className="lg:col-span-5 space-y-3">
+            <AuctionInfoPanels
+              room={room}
+              playersById={playersById}
+              myTeam={myTeam}
+              isHost={isHost}
+              onUnsoldRound={() => handleControl("unsold_round")}
+            />
+          </div>
+
+          <div className="lg:col-span-4 space-y-3">
+            <div className="rounded-2xl bg-[#101827] border border-white/10 p-4 space-y-3">
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 flex items-center gap-1.5">
+                <History className="w-3.5 h-3.5 text-[#C6F432]" />
+                Live Bid Feed
+              </h2>
+              <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
+                {lot && lot.bids.length > 0 ? (
+                  lot.bids.map((b) => (
+                    <div
+                      key={b.id}
+                      className={cn(
+                        "rounded-xl px-3 py-2 border text-xs flex items-center justify-between gap-2",
+                        b.undone
+                          ? "opacity-40 line-through border-white/5 bg-[#080C17]"
+                          : "border-white/10 bg-[#080C17]/80"
+                      )}
+                    >
+                      <div className="min-w-0">
+                        <div className="font-bold text-white flex items-center gap-1.5">
+                          <span>{b.teamCode}</span>
+                          {b.isBot && (
+                            <span className="text-[9px] text-sky-400 bg-sky-500/10 px-1 rounded">AI</span>
+                          )}
+                        </div>
+                        <div className="text-[10px] text-slate-400">
+                          {b.isOpening ? "Opening bid" : `+${formatINR(b.increment)}`}
+                        </div>
+                      </div>
+                      <div className="font-black text-[#C6F432] tabular-nums">{formatINR(b.amount)}</div>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-xs text-slate-500 py-4 text-center">No bids yet on this lot.</p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-3 space-y-3">
+            <div className="rounded-2xl bg-[#101827] border border-white/10 p-4 space-y-3">
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                Recent Results
+              </h2>
+              <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
+                {room.results.length > 0 ? (
+                  room.results.slice(0, 14).map((r) => (
+                    <div
+                      key={`${r.lotIndex}-${r.playerId}`}
+                      className="rounded-xl px-3 py-2 bg-[#080C17]/80 border border-white/10 text-xs flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-white truncate">{r.playerName}</div>
+                        <div className="text-[10px] text-slate-400">{r.primaryRole}</div>
+                      </div>
+                      {r.status === "sold" ? (
+                        <div className="text-right shrink-0 flex items-center gap-1.5">
+                          <div>
+                            <div className="font-bold text-[#C6F432] tabular-nums">
+                              {formatINR(r.winningPrice || 0)}
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-semibold">{r.winningTeamCode}</div>
+                          </div>
+                          {isHost && (
+                            <button
+                              type="button"
+                              title="Reverse sale & refund purse"
+                              onClick={() => {
+                                if (window.confirm(`Reverse sale of ${r.playerName} and refund ${formatINR(r.winningPrice || 0)} to ${r.winningTeamCode}?`)) {
+                                  handleOverride({ action: "reverse_sale", playerId: r.playerId, reason: "Auctioneer sale reversal" });
+                                }
+                              }}
+                              className="rounded p-1 bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 cursor-pointer"
+                            >
+                              <RotateCcw className="w-3 h-3" />
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-[10px] font-bold uppercase text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded px-1.5 py-0.5">
+                          Unsold
+                        </span>
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-xs text-slate-500 py-4 text-center">Sales will appear here.</p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {isHost && (
+            <div className="lg:col-span-12 grid md:grid-cols-2 gap-4">
+              <TeamManagementPanel
+                room={room}
+                onConfigureController={async (payload) => {
+                  const res = await sendAction(`/api/rooms/${upper}/team`, {
+                    action: "configure_controller",
+                    ...payload,
+                  });
+                  if (!res.ok) setFeedback(res.error || "Could not update team controller.");
+                }}
+              />
+              <AIStrategyDashboard room={room} />
+            </div>
+          )}
+        </div>
       </main>
 
       {/* FORCE SELL DIALOG */}
@@ -1906,7 +1938,7 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
                         <div className="min-w-0">
                           <div className="font-bold text-white truncate">{p.fullName}</div>
                           <div className="text-[10px] text-slate-400">
-                            {p.primaryRole} • {p.country} • OVR {p.overallRating}
+                            {p.primaryRole} • {p.country}
                           </div>
                         </div>
                       </div>
@@ -1927,6 +1959,7 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
         player={profilePlayer}
         onClose={() => setProfilePlayer(null)}
         rarityConfig={room.rules.rarityConfig}
+        hideRatings
         statusLabel={
           profilePlayer && room.activeLot?.playerId === profilePlayer.id
             ? "LIVE"
@@ -1979,7 +2012,7 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
                 <div className="min-w-0">
                   <div className="font-semibold text-white truncate">{p.fullName}</div>
                   <div className="text-[10px] text-slate-400">
-                    {p.primaryRole} • {p.country} • OVR {p.overallRating} • Base {formatINR(p.basePrice)}
+                    {p.primaryRole} • {p.country} • Base {formatINR(p.basePrice)}
                   </div>
                 </div>
                 {soldResult ? (

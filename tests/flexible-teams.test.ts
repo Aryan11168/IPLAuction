@@ -111,8 +111,8 @@ describe("Flexible Human/AI/Open Team Assignment & Custom Team Counts (2–10)",
     expect(cskAi.aiPersonality).toBe("star_collector");
     expect(cskAi.remainingPurse).toBe(originalPurse);
 
-    // Start auction with 3 teams works smoothly
-    const started = await startAuction(room.code, hostId);
+    // Start auction with 3 teams works smoothly (skip 30s intro for unit assertion)
+    const started = await startAuction(room.code, hostId, { skipIntro: true });
     expect(started.status).toBe("running");
     expect(started.teams).toHaveLength(3);
   });

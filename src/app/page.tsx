@@ -14,16 +14,11 @@ import {
   Bot,
   ArrowRight,
   Database,
-  Play,
   Clock,
   ShieldCheck,
+  X,
 } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
-import { TeamCrest } from "@/components/TeamCrest";
-import { FRANCHISES } from "@/lib/format";
-import { getPresetById } from "@/lib/auction/rules";
-import { saveToken } from "@/store/useAuctionStore";
-import type { GameMode } from "@/lib/types";
 
 interface SavedRoomSummary {
   code: string;
@@ -35,18 +30,21 @@ interface SavedRoomSummary {
   updatedAt: number;
 }
 
+function poolLabel(mode: string): string {
+  if (mode === "legends") return "Legends · 170";
+  if (mode === "current") return "Current · 170";
+  if (mode === "normal") return "Normal · 170";
+  if (mode.startsWith("ipl-")) return mode.toUpperCase();
+  return mode;
+}
+
 export default function HomePage() {
   const router = useRouter();
   const [joinCode, setJoinCode] = useState("");
   const [joinError, setJoinError] = useState<string | null>(null);
   const [savedRooms, setSavedRooms] = useState<SavedRoomSummary[]>([]);
   const [backendMode, setBackendMode] = useState<"local" | "supabase">("local");
-
-  // Quick solo launcher
-  const [soloMode, setSoloMode] = useState<GameMode>("legends");
-  const [soloTeamId, setSoloTeamId] = useState<string>("csk");
-  const [soloName, setSoloName] = useState("Manager");
-  const [launchingSolo, setLaunchingSolo] = useState(false);
+  const [closingCode, setClosingCode] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/rooms", { cache: "no-store" })
@@ -71,269 +69,139 @@ export default function HomePage() {
     router.push(`/room/${cleaned}`);
   };
 
-  const handleQuickSolo = async () => {
-    setLaunchingSolo(true);
+  const handleCloseRoom = async (roomCode: string) => {
+    setClosingCode(roomCode);
     try {
-      const preset = getPresetById(
-        soloMode === "legends" ? "legends-classic" : "official-ipl-2027"
-      );
-      const res = await fetch("/api/rooms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: soloMode === "legends" ? "Solo Legends Auction" : "Solo IPL 2027 Auction",
-          hostName: soloName.trim() || "Manager",
-          quickSolo: true,
-          hostTeamId: soloTeamId,
-          rules: preset.rules,
-        }),
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        setJoinError(data.error || "Failed to launch solo auction.");
-        setLaunchingSolo(false);
-        return;
+      const res = await fetch(`/api/rooms/${roomCode}`, { method: "DELETE" });
+      if (res.ok) {
+        setSavedRooms((prev) => prev.filter((r) => r.code !== roomCode));
       }
-      saveToken(data.room.code, data.token, data.participantId);
-      router.push(`/room/${data.room.code}/auction`);
-    } catch {
-      setJoinError("Network error launching auction.");
-      setLaunchingSolo(false);
+    } finally {
+      setClosingCode(null);
     }
   };
 
   return (
-    <div className="min-h-dvh flex flex-col broadcast-grid">
+    <div className="min-h-dvh flex flex-col">
       <TopNav active="home" backendMode={backendMode} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
-        {/* HERO */}
-        <section className="grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 rounded-full bg-amber-400/10 border border-amber-400/30 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Real-Time 10-Franchise Cricket Auction</span>
-            </motion.div>
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
+        {/* HERO — Clean dark obsidian + lime-green broadcast theme */}
+        <section className="max-w-3xl mx-auto text-center space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2 rounded-full bg-[#C6F432]/10 border border-[#C6F432]/30 px-4 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#C6F432]"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Live 3D Multiplayer Cricket Auction</span>
+          </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="text-4xl sm:text-6xl font-black tracking-tight leading-[1.06] text-white"
-            >
-              Own the{" "}
-              <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 bg-clip-text text-transparent">
-                Gavel.
-              </span>
-              <br />
-              Build Your Franchise.
-            </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="text-4xl sm:text-6xl font-black tracking-tight leading-[1.06] text-white"
+          >
+            Own the{" "}
+            <span className="text-[#C6F432]">Gavel.</span>
+            <br />
+            Build Your Franchise.
+          </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed"
-            >
-              Host a live broadcast-grade IPL & Legends auction on your laptop or TV while friends
-              scan a QR code to bid from their phones — or battle 9 strategic AI managers across
-              fully customizable auction rules.
-            </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed"
+          >
+            Host a televised 3D IPL auction room with friends from laptops or phones.
+            Choose from three balanced 170-player pools — <strong className="text-white">Legends</strong>,{" "}
+            <strong className="text-white">Current</strong>, or <strong className="text-white">Normal</strong>.
+          </motion.p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                href="/configure"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-bold px-6 py-3.5 text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all"
-              >
-                <Gavel className="w-5 h-5" />
-                <span>Create Multiplayer Room</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/data"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-100 font-semibold px-5 py-3.5 text-sm transition-colors"
-              >
-                <Database className="w-4 h-4 text-sky-400" />
-                <span>Browse 393 Players</span>
-              </Link>
-            </div>
-
-            {/* Join Room Code Box */}
-            <form
-              onSubmit={handleJoin}
-              className="stadium-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-3 max-w-xl"
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              href="/configure"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C6F432] hover:bg-[#d4fa55] text-[#080C17] font-black px-7 py-3.5 text-sm sm:text-base shadow-[0_0_24px_rgba(198,244,50,0.28)] transition-all"
             >
-              <div className="flex items-center gap-2 text-slate-400 pl-1">
-                <QrCode className="w-5 h-5 text-amber-400 shrink-0" />
-                <span className="text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
-                  Join Room
-                </span>
-              </div>
-              <input
-                type="text"
-                value={joinCode}
-                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                maxLength={6}
-                placeholder="Enter 6-char code"
-                aria-label="6-character auction room code"
-                className="flex-1 bg-slate-950/70 border border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono uppercase tracking-[0.25em] text-white placeholder:tracking-normal placeholder:font-sans placeholder:text-slate-500"
-              />
-              <button
-                type="submit"
-                className="rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2.5 text-sm transition-colors cursor-pointer"
-              >
-                Join
-              </button>
-            </form>
-            {joinError && (
-              <p className="text-sm text-rose-400 font-medium" role="alert">
-                {joinError}
-              </p>
-            )}
+              <Gavel className="w-5 h-5" />
+              <span>Create Multiplayer Room</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/data"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111827] hover:bg-[#1a2438] border border-white/15 text-slate-100 font-semibold px-6 py-3.5 text-sm transition-colors"
+            >
+              <Database className="w-4 h-4 text-[#C6F432]" />
+              <span>Browse Players</span>
+            </Link>
           </div>
 
-          {/* RIGHT: QUICK SOLO LAUNCHER */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="lg:col-span-5 stadium-panel-gold rounded-3xl p-6 space-y-5"
+          {/* Join Room Code Box */}
+          <form
+            onSubmit={handleJoin}
+            className="rounded-2xl bg-[#101827] border border-white/10 p-3 flex flex-col sm:flex-row gap-2.5 max-w-lg mx-auto"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-amber-300" />
-                </div>
-                <div>
-                  <h2 className="font-bold text-white text-lg">Quick Solo vs 9 AI Teams</h2>
-                  <p className="text-xs text-slate-400">Jump straight onto the live auction floor</p>
-                </div>
-              </div>
+            <div className="flex items-center gap-2 text-slate-400 pl-2">
+              <QrCode className="w-5 h-5 text-[#C6F432] shrink-0" />
+              <span className="text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
+                Join Room
+              </span>
             </div>
-
-            <div className="space-y-3">
-              <label className="block space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Game Mode
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSoloMode("legends")}
-                    className={`rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
-                      soloMode === "legends"
-                        ? "bg-amber-400/15 border-amber-400 text-white"
-                        : "bg-slate-900/70 border-slate-700/70 text-slate-300 hover:border-slate-500"
-                    }`}
-                  >
-                    <div className="text-sm font-bold">Legends</div>
-                    <div className="text-[11px] text-slate-400">200 All-Time Greats</div>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSoloMode("ipl-2027")}
-                    className={`rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
-                      soloMode === "ipl-2027"
-                        ? "bg-amber-400/15 border-amber-400 text-white"
-                        : "bg-slate-900/70 border-slate-700/70 text-slate-300 hover:border-slate-500"
-                    }`}
-                  >
-                    <div className="text-sm font-bold">IPL 2027</div>
-                    <div className="text-[11px] text-slate-400">193 Current Stars</div>
-                  </button>
-                </div>
-              </label>
-
-              <label className="block space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Your Manager Name
-                </span>
-                <input
-                  type="text"
-                  value={soloName}
-                  onChange={(e) => setSoloName(e.target.value)}
-                  maxLength={32}
-                  className="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white"
-                  placeholder="Enter your name"
-                />
-              </label>
-
-              <div className="space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Pick Your Franchise
-                </span>
-                <div className="grid grid-cols-5 gap-2">
-                  {FRANCHISES.map((f) => (
-                    <button
-                      key={f.id}
-                      type="button"
-                      onClick={() => setSoloTeamId(f.id)}
-                      title={f.name}
-                      className={`p-1.5 rounded-xl border flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                        soloTeamId === f.id
-                          ? "bg-amber-400/20 border-amber-400 scale-[1.03]"
-                          : "bg-slate-900/60 border-slate-800 hover:border-slate-600"
-                      }`}
-                    >
-                      <TeamCrest
-                        code={f.code}
-                        primaryColor={f.primaryColor}
-                        accentColor={f.accentColor}
-                        size="sm"
-                      />
-                      <span className="text-[10px] font-bold text-slate-200">{f.code}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
+            <input
+              type="text"
+              value={joinCode}
+              onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+              maxLength={6}
+              placeholder="Enter 6-char code"
+              aria-label="6-character auction room code"
+              className="flex-1 bg-[#080C17] border border-white/10 rounded-xl px-4 py-2.5 text-sm font-mono uppercase tracking-[0.22em] text-white placeholder:tracking-normal placeholder:font-sans placeholder:text-slate-500"
+            />
             <button
-              type="button"
-              onClick={handleQuickSolo}
-              disabled={launchingSolo}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-60 text-slate-950 font-black py-3.5 text-sm shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
+              type="submit"
+              className="rounded-xl bg-[#C6F432] hover:bg-[#d4fa55] text-[#080C17] font-black px-5 py-2.5 text-sm transition-colors cursor-pointer"
             >
-              <Play className="w-4 h-4 fill-slate-950" />
-              <span>{launchingSolo ? "Preparing Auction Floor…" : "Launch Solo Auction Now"}</span>
+              Join
             </button>
-          </motion.div>
+          </form>
+          {joinError && (
+            <p className="text-sm text-rose-400 font-medium" role="alert">
+              {joinError}
+            </p>
+          )}
         </section>
 
-        {/* FEATURE HIGHLIGHTS */}
+        {/* 3 BALANCED 170-PLAYER POOL HIGHLIGHTS */}
         <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
               icon: SlidersHorizontal,
-              color: "text-amber-400",
-              title: "100% Customizable Rules",
-              desc: "Purse, squad size (11/15/25/custom), overseas caps, tiered IPL or custom increments, and named presets.",
+              color: "text-[#C6F432]",
+              title: "3 Balanced Pools (170 Each)",
+              desc: "Legends (IPL all-time greats), Current (17 from every IPL team), and Normal (2016 to present).",
             },
             {
               icon: Users,
               color: "text-sky-400",
-              title: "Phone QR Multiplayer",
-              desc: "Scan the lobby QR code from any phone. Server-authoritative bidding prevents race conditions and overspending.",
+              title: "QR Phone Multiplayer",
+              desc: "Friends scan a QR code to control their franchise desk live from any phone or laptop.",
             },
             {
               icon: Bot,
               color: "text-emerald-400",
-              title: "4 AI Personalities",
-              desc: "Balanced, Aggressive, Economical & Analytics bots across Easy, Medium & Hard difficulties with budget pacing.",
+              title: "Smart AI Managers",
+              desc: "Assign any team to Human, AI, or Open — 2 to 10 franchises with strategic purse pacing.",
             },
             {
               icon: Trophy,
-              color: "text-rose-400",
-              title: "100-Point Squad Rankings",
-              desc: "14-department evaluation engine dynamically adapts to your configured rules with Playing XI and Recharts visuals.",
+              color: "text-amber-300",
+              title: "3D Hall & Voice Host",
+              desc: "Opens in fullscreen-ready 3D auction hall with a 30s opening ceremony and live voice commentary.",
             },
           ].map((feat) => (
-            <div key={feat.title} className="stadium-panel rounded-2xl p-5 space-y-2.5">
+            <div key={feat.title} className="rounded-2xl bg-[#101827] border border-white/10 p-5 space-y-2.5">
               <feat.icon className={`w-6 h-6 ${feat.color}`} />
               <h3 className="font-bold text-white text-base">{feat.title}</h3>
               <p className="text-xs text-slate-400 leading-relaxed">{feat.desc}</p>
@@ -341,31 +209,30 @@ export default function HomePage() {
           ))}
         </section>
 
-        {/* SAVED / RECENT ROOMS */}
+        {/* SAVED & ACTIVE ROOMS WITH CLOSE ROOM BUTTON */}
         {savedRooms.length > 0 && (
           <section className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                <Clock className="w-5 h-5 text-amber-400" />
-                <span>Saved & Active Rooms</span>
+                <Clock className="w-5 h-5 text-[#C6F432]" />
+                <span>Saved &amp; Active Rooms</span>
               </h2>
-              <span className="text-xs text-slate-400">Resume any previous auction anytime</span>
+              <span className="text-xs text-slate-400">Resume or close any room</span>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {savedRooms.map((r) => (
                 <div
                   key={r.code}
-                  className="stadium-panel rounded-2xl p-4 flex flex-col justify-between gap-3"
+                  className="rounded-2xl bg-[#101827] border border-white/10 p-4 flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="font-bold text-white text-sm">{r.name}</div>
+                    <div className="min-w-0">
+                      <div className="font-bold text-white text-sm truncate">{r.name}</div>
                       <div className="text-xs text-slate-400 mt-0.5">
-                        {r.mode === "legends" ? "Legends" : "IPL 2027"} • {r.soldCount} sold •{" "}
-                        {r.participants} joined
+                        {poolLabel(r.mode)} • {r.soldCount} sold • {r.participants} joined
                       </div>
                     </div>
-                    <span className="font-mono text-xs font-bold tracking-widest bg-amber-400/15 text-amber-300 border border-amber-400/30 rounded-md px-2 py-0.5">
+                    <span className="font-mono text-xs font-bold tracking-widest bg-[#C6F432]/15 text-[#C6F432] border border-[#C6F432]/30 rounded-md px-2 py-0.5 shrink-0">
                       {r.code}
                     </span>
                   </div>
@@ -373,7 +240,7 @@ export default function HomePage() {
                     <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-400">
                       Status: <span className="text-slate-200">{r.status}</span>
                     </span>
-                    <div className="flex gap-1.5">
+                    <div className="flex items-center gap-1.5">
                       <Link
                         href={
                           r.status === "completed"
@@ -382,16 +249,20 @@ export default function HomePage() {
                             ? `/room/${r.code}`
                             : `/room/${r.code}/auction`
                         }
-                        className="rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 text-xs font-semibold px-3 py-1.5 transition-colors"
+                        className="rounded-lg bg-[#C6F432] hover:bg-[#d4fa55] text-[#080C17] text-xs font-bold px-3 py-1.5 transition-colors"
                       >
                         Resume
                       </Link>
-                      <Link
-                        href={`/room/${r.code}/play`}
-                        className="rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-2.5 py-1.5 transition-colors"
+                      <button
+                        type="button"
+                        disabled={closingCode === r.code}
+                        onClick={() => handleCloseRoom(r.code)}
+                        className="inline-flex items-center gap-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-semibold px-2.5 py-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                        title="Close and remove this room"
                       >
-                        Mobile
-                      </Link>
+                        <X className="w-3.5 h-3.5" />
+                        <span>{closingCode === r.code ? "Closing…" : "Close"}</span>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -400,21 +271,17 @@ export default function HomePage() {
           </section>
         )}
 
-        {/* FOOTER NOTE */}
-        <footer className="border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <footer className="border-t border-white/[0.06] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
-            <span>
-              Original broadcast identity. Server-authoritative integer rupee engine. Estimated
-              ratings clearly labelled.
-            </span>
+            <ShieldCheck className="w-4 h-4 text-[#C6F432]" />
+            <span>Server-authoritative integer rupee engine • Original broadcast UI.</span>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/data" className="hover:text-slate-300 transition-colors">
-              Data Sources & Licences
+              Player Database
             </Link>
             <Link href="/configure" className="hover:text-slate-300 transition-colors">
-              Rules Engine
+              Create Room
             </Link>
           </div>
         </footer>

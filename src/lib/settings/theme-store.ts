@@ -21,6 +21,21 @@ export interface ThemePalette {
 
 export const BUILTIN_THEMES: ThemePalette[] = [
   {
+    id: "obsidian-lime",
+    name: "Obsidian Lime",
+    mode: "dark",
+    bg: "#080C17",
+    secondary: "#101827",
+    card: "#101827",
+    accent: "#C6F432",
+    accent2: "#22C55E",
+    highlight: "#C6F432",
+    text: "#F8FAFC",
+    muted: "#94A3B8",
+    border: "rgba(255, 255, 255, 0.10)",
+    glow: "rgba(198, 244, 50, 0.18)",
+  },
+  {
     id: "midnight-arena",
     name: "Midnight Arena",
     mode: "dark",
@@ -223,7 +238,7 @@ interface SettingsState {
 export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
-      activeThemeId: "midnight-arena",
+      activeThemeId: "obsidian-lime",
       customThemes: [],
       useSystemTheme: false,
       graphics: { ...GRAPHICS_PRESETS.high },
@@ -244,9 +259,9 @@ export const useSettingsStore = create<SettingsState>()(
       deleteCustomTheme: (id) =>
         set((s) => ({
           customThemes: s.customThemes.filter((t) => t.id !== id),
-          activeThemeId: s.activeThemeId === id ? "midnight-arena" : s.activeThemeId,
+          activeThemeId: s.activeThemeId === id ? "obsidian-lime" : s.activeThemeId,
         })),
-      resetTheme: () => set({ activeThemeId: "midnight-arena", useSystemTheme: false }),
+      resetTheme: () => set({ activeThemeId: "obsidian-lime", useSystemTheme: false }),
 
       setGraphicsPreset: (preset) =>
         set((s) => ({

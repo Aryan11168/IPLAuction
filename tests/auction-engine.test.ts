@@ -11,16 +11,27 @@ import {
 } from "@/lib/auction/rules";
 import { calculateBotMaxBid, decideBotAction, estimateFairPlayerValue } from "@/lib/auction/ai";
 import { rankAllTeams } from "@/lib/auction/evaluation";
-import { IPL_2027_PLAYERS, LEGENDS_PLAYERS, getPlayerMapForRules, getPoolForRules } from "@/lib/data/players";
+import {
+  CURRENT_170_PLAYERS,
+  IPL_2027_PLAYERS,
+  LEGENDS_170_PLAYERS,
+  LEGENDS_PLAYERS,
+  NORMAL_170_PLAYERS,
+  getPlayerMapForRules,
+  getPoolForRules,
+} from "@/lib/data/players";
 import {
   assignTeam,
   createRoom,
+  deleteRoom,
   getRoom,
   hostControl,
   joinRoom,
   kickOrReplaceWithBot,
+  markParticipantDisconnected,
   passCurrentLot,
   placeBid,
+  recordHeartbeat,
   sanitizeRoomForParticipant,
   startAuction,
   toggleWatchlist,
@@ -74,6 +85,7 @@ describe("Customizable Auction Rules & Validation", () => {
 
   it("catches invalid rule combinations with actionable suggestions", () => {
     const bad = createBaseRules("legends");
+    bad.overseasLimitEnabled = true;
     bad.minSquadSize = 20;
     bad.maxSquadSize = 15;
     bad.maxOverseasInSquad = 18;
@@ -110,14 +122,15 @@ describe("Customizable Auction Rules & Validation", () => {
 describe("Eligibility & Limit Enforcement", () => {
   it("blocks overspending, self-bidding, passed teams, squad cap, and overseas cap", () => {
     const rules = createBaseRules("legends");
+    rules.overseasLimitEnabled = true;
     rules.minSquadSize = 3;
     rules.maxSquadSize = 3;
     rules.maxOverseasInSquad = 1;
     rules.minReservePerRemainingSlot = 50 * LAKH;
     const map = getPlayerMapForRules(rules);
 
-    const overseasPlayer = LEGENDS_PLAYERS.find((p) => !p.isIndian)!;
-    const indianPlayer = LEGENDS_PLAYERS.find((p) => p.isIndian)!;
+    const overseasPlayer = LEGENDS_170_PLAYERS.find((p) => !p.isIndian)!;
+    const indianPlayer = LEGENDS_170_PLAYERS.find((p) => p.isIndian)!;
 
     const team: TeamState = {
       id: "t1",
@@ -190,8 +203,8 @@ describe("Multiplayer Server Store & Atomic Bidding", () => {
     expect(p1View.teams.find((t) => t.id === "csk")!.watchlistPlayerIds).toHaveLength(1);
     expect(p2View.teams.find((t) => t.id === "csk")!.watchlistPlayerIds).toHaveLength(0);
 
-    // Start auction (Auctioneer starts)
-    const started = await startAuction(room.code, hostId);
+    // Start auction (Auctioneer starts; skip 30s intro to test live bidding immediately)
+    const started = await startAuction(room.code, hostId, { skipIntro: true });
     expect(started.status).toBe("running");
     expect(started.rulesLocked).toBe(true);
     const lot = started.activeLot!;
@@ -285,7 +298,7 @@ describe("Multiplayer Server Store & Atomic Bidding", () => {
     });
     const { participantId: p1 } = await joinRoom({ code: room.code, name: "Manager One" });
     await assignTeam({ code: room.code, actorId: p1, teamId: "csk" });
-    const started = await startAuction(room.code, hostId);
+    const started = await startAuction(room.code, hostId, { skipIntro: true });
     expect(started.activeLot).not.toBeNull();
     const afterPass = await passCurrentLot({ code: room.code, actorId: p1, teamId: "csk" });
     expect(afterPass.activeLot!.passedTeamIds).toContain("csk");
@@ -357,7 +370,7 @@ describe("AI Engine & Post-Auction 100-Point Rankings", () => {
   it("ranks all 10 teams and removes overseas penalty when overseas limits are disabled", () => {
     const rulesNoOv = { ...createBaseRules("legends"), overseasLimitEnabled: false };
     const map = getPlayerMapForRules(rulesNoOv);
-    const overseasStars = LEGENDS_PLAYERS.filter((p) => !p.isIndian).slice(0, 11);
+    const overseasStars = LEGENDS_170_PLAYERS.filter((p) => !p.isIndian).slice(0, 11);
 
     const teams: TeamState[] = Array.from({ length: 10 }, (_, idx) => ({
       id: `t${idx}`,
@@ -391,5 +404,143 @@ describe("AI Engine & Post-Auction 100-Point Rankings", () => {
     const ovDept = rankings[0].departments.find((d) => d.key === "overseasBalance")!;
     expect(ovDept.score).toBeGreaterThanOrEqual(90);
     expect(rankings[0].playingXI.length).toBe(11);
+  });
+});
+
+describe("13-Point Overhaul: 3×170 Pools, 30s Opening Ceremony, Restart Lot & Close Room", () => {
+  it("exposes three exact balanced 170-player pools with Current = 17 per franchise", () => {
+    expect(LEGENDS_170_PLAYERS).toHaveLength(170);
+    expect(CURRENT_170_PLAYERS).toHaveLength(170);
+    expect(NORMAL_170_PLAYERS).toHaveLength(170);
+
+    expect(new Set(LEGENDS_170_PLAYERS.map((p) => p.id)).size).toBe(170);
+    expect(new Set(CURRENT_170_PLAYERS.map((p) => p.id)).size).toBe(170);
+    expect(new Set(NORMAL_170_PLAYERS.map((p) => p.id)).size).toBe(170);
+
+    const perTeam = new Map<string, number>();
+    for (const p of CURRENT_170_PLAYERS) {
+      const code = p.currentFranchise || "NONE";
+      perTeam.set(code, (perTeam.get(code) || 0) + 1);
+    }
+    expect(perTeam.size).toBe(10);
+    for (const count of perTeam.values()) {
+      expect(count).toBe(17);
+    }
+  });
+
+  it("launches 30s Opening Ceremony, supports skip_intro, restart_lot, and deleteRoom", async () => {
+    const { room, participantId: hostId } = await createRoom({
+      name: "Overhaul Check",
+      hostName: "Host",
+      rules: { ...createBaseRules("current"), countdownSeconds: 15, resetSecondsOnBid: 15 },
+    });
+    const { participantId: p1 } = await joinRoom({ code: room.code, name: "Skipper" });
+    await assignTeam({ code: room.code, actorId: p1, teamId: "csk" });
+
+    // Default start enters 30s Opening Ceremony intro
+    const intro = await startAuction(room.code, hostId);
+    expect(intro.status).toBe("intro");
+    expect(intro.introEndsAt).toBeGreaterThan(Date.now() + 20_000);
+    expect(intro.queuePlayerIds).toHaveLength(170);
+
+    // Host skips intro -> Lot #1 starts cleanly
+    const running = await hostControl({ code: room.code, actorId: hostId, action: "skip_intro" });
+    expect(running.status).toBe("running");
+    expect(running.activeLot).not.toBeNull();
+    const base = running.activeLot!.basePrice;
+
+    await placeBid({ code: room.code, actorId: p1, teamId: "csk", amount: base });
+    const afterRestart = await hostControl({ code: room.code, actorId: hostId, action: "restart_lot" });
+    expect(afterRestart.activeLot!.currentBid).toBe(base);
+    expect(afterRestart.activeLot!.leadingTeamId).toBeNull();
+    expect(afterRestart.activeLot!.phase).toBe("opening");
+
+    // Close / delete room removes it from memory
+    expect(deleteRoom(room.code)).toBe(true);
+    expect(getRoom(room.code)).toBeNull();
+  });
+
+  it("sells player to highest bidder when Force Sold / Hammer is pressed during FINAL CALL", async () => {
+    const { room, participantId: hostId } = await createRoom({
+      name: "Final Call Hammer",
+      hostName: "Host",
+      rules: { ...createBaseRules("current"), countdownSeconds: 15, resetSecondsOnBid: 15, finalCallEnabled: true, finalCallSeconds: 5 },
+    });
+    const { participantId: p1 } = await joinRoom({ code: room.code, name: "Buyer" });
+    await assignTeam({ code: room.code, actorId: p1, teamId: "mi" });
+
+    const started = await startAuction(room.code, hostId, { skipIntro: true });
+    const lot = started.activeLot!;
+    await placeBid({ code: room.code, actorId: p1, teamId: "mi", amount: lot.basePrice });
+
+    // Simulate entering FINAL CALL phase right before host clicks Hammer / Force Sold
+    const live = getRoom(room.code)!;
+    live.activeLot!.phase = "final_call";
+    live.activeLot!.finalCallDeadlineAt = Date.now() + 4000;
+    live.activeLot!.deadlineAt = live.activeLot!.finalCallDeadlineAt;
+
+    const afterHammer = await hostControl({ code: room.code, actorId: hostId, action: "next" });
+    expect(afterHammer.results[0].status).toBe("sold");
+    expect(afterHammer.results[0].winningTeamId).toBe("mi");
+    expect(afterHammer.teams.find((t) => t.id === "mi")!.rosterPlayerIds).toContain(lot.playerId);
+    deleteRoom(room.code);
+  });
+
+  it("auto-pauses on disconnect, auto-resumes on reconnect, and releases device lock after 20s keeping sold players", async () => {
+    const { room, participantId: hostId } = await createRoom({
+      name: "Disconnect Flow",
+      hostName: "Host",
+      rules: {
+        ...createBaseRules("current"),
+        countdownSeconds: 15,
+        resetSecondsOnBid: 15,
+        autoPauseOnDisconnect: true,
+        disconnectGraceSeconds: 8,
+        reconnectWindowSeconds: 20,
+      },
+    });
+    const { participantId: p1 } = await joinRoom({ code: room.code, name: "Device1" });
+    await assignTeam({ code: room.code, actorId: p1, teamId: "csk" });
+
+    const started = await startAuction(room.code, hostId, { skipIntro: true });
+    const lot = started.activeLot!;
+    await placeBid({ code: room.code, actorId: p1, teamId: "csk", amount: lot.basePrice });
+
+    // Disconnect during active bidding -> auto-pauses
+    const paused = await markParticipantDisconnected({ code: room.code, actorId: p1 });
+    expect(paused.status).toBe("paused");
+    expect(paused.autoPausedReason).toMatch(/Waiting for/i);
+
+    // Reconnect within 20s -> auto-resumes!
+    const resumed = await recordHeartbeat({ code: room.code, actorId: p1 });
+    expect(resumed.status).toBe("running");
+
+    // Buy the player first
+    const sold = await hostControl({ code: room.code, actorId: hostId, action: "next" });
+    const boughtPid = sold.results[0].playerId;
+    expect(sold.teams.find((t) => t.id === "csk")!.rosterPlayerIds).toContain(boughtPid);
+
+    // Now simulate >20s offline -> old device lock released while sold player & purse stay intact!
+    const live = getRoom(room.code)!;
+    const oldP = live.participants.find((p) => p.id === p1)!;
+    oldP.connected = false;
+    oldP.connectionStatus = "disconnected";
+    oldP.lastSeenAt = Date.now() - 35_000;
+    oldP.disconnectedAt = Date.now() - 25_000;
+    oldP.reconnectDeadline = Date.now() - 5_000;
+    await recordHeartbeat({ code: room.code, actorId: hostId });
+
+    const releasedTeam = getRoom(room.code)!.teams.find((t) => t.id === "csk")!;
+    expect(releasedTeam.managerIds).toEqual([]);
+    expect(releasedTeam.controlMode).toBe("open");
+    expect(releasedTeam.rosterPlayerIds).toContain(boughtPid);
+
+    // New device scans QR and reclaims CSK with all sold players preserved!
+    const { participantId: p2 } = await joinRoom({ code: room.code, name: "Device2" });
+    const reclaimed = await assignTeam({ code: room.code, actorId: p2, teamId: "csk" });
+    const cskNew = reclaimed.teams.find((t) => t.id === "csk")!;
+    expect(cskNew.managerIds).toContain(p2);
+    expect(cskNew.rosterPlayerIds).toContain(boughtPid);
+    deleteRoom(room.code);
   });
 });
