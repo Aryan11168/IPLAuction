@@ -4,6 +4,8 @@ import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Bookmark,
+  ChevronDown,
+  ChevronUp,
   Gavel,
   Radio,
   RefreshCw,
@@ -50,6 +52,9 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
   const [statusMsg, setStatusMsg] = useState<{ text: string; type: "ok" | "err" } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [watchSearch, setWatchSearch] = useState("");
+  const [watchFilter, setWatchFilter] = useState<"all" | "starred">("all");
+  const [squadView, setSquadView] = useState<"mine" | "all">("mine");
+  const [expandedTeamId, setExpandedTeamId] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(Date.now());
 
   useEffect(() => {
@@ -86,6 +91,42 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
     return Math.max(0, Math.ceil((lot.deadlineAt - nowMs) / 1000));
   }, [lot, room?.status, nowMs]);
 
+  // Only players still remaining in the auction — sorted A–Z so the coming order stays hidden!
+  const remainingPlayers = useMemo(() => {
+    if (!room) return [] as Player[];
+    const decidedIds = new Set(room.results.map((r) => r.playerId));
+    if (room.activeLot) decidedIds.add(room.activeLot.playerId);
+    const sourceIds =
+      room.queuePlayerIds.length > 0
+        ? room.queuePlayerIds.slice(room.currentLotCursor + (room.activeLot ? 1 : 0))
+        : Array.from(playersById.keys());
+    const uniqueIds = Array.from(new Set(sourceIds)).filter((id) => !decidedIds.has(id));
+    return uniqueIds
+      .map((id) => playersById.get(id))
+      .filter((p): p is Player => Boolean(p))
+      .sort((a, b) => a.fullName.localeCompare(b.fullName));
+  }, [room, playersById]);
+
+  const starredRemainingCount = useMemo(() => {
+    if (!myTeam) return 0;
+    const starSet = new Set(myTeam.watchlistPlayerIds);
+    return remainingPlayers.filter((p) => starSet.has(p.id)).length;
+  }, [myTeam, remainingPlayers]);
+
+  const watchlistFiltered = useMemo(() => {
+    const q = watchSearch.trim().toLowerCase();
+    const starSet = new Set(myTeam?.watchlistPlayerIds || []);
+    return remainingPlayers.filter((p) => {
+      if (watchFilter === "starred" && !starSet.has(p.id)) return false;
+      if (!q) return true;
+      return (
+        p.fullName.toLowerCase().includes(q) ||
+        p.primaryRole.toLowerCase().includes(q) ||
+        p.country.toLowerCase().includes(q)
+      );
+    });
+  }, [remainingPlayers, watchFilter, watchSearch, myTeam?.watchlistPlayerIds]);
+
   const flash = (text: string, type: "ok" | "err" = "ok") => {
     setStatusMsg({ text, type });
     setTimeout(() => setStatusMsg((cur) => (cur?.text === text ? null : cur)), 2400);
@@ -114,6 +155,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
     if (joinRes.data?.token && joinRes.data?.participantId) {
       saveToken(upper, joinRes.data.token, joinRes.data.participantId);
       setSession(joinRes.data.participantId, joinRes.data.token);
+      reconnect();
     }
     const assignRes = await sendAction("team", { action: "assign", teamId: selectedJoinTeam });
     if (!assignRes.ok) {
@@ -300,13 +342,6 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
           playersById
         )
       : { eligible: false, reason: "Select a team to bid." };
-
-  const watchlistFiltered = Array.from(playersById.values()).filter(
-    (p) =>
-      !watchSearch.trim() ||
-      p.fullName.toLowerCase().includes(watchSearch.trim().toLowerCase()) ||
-      p.primaryRole.toLowerCase().includes(watchSearch.trim().toLowerCase())
-  );
 
   return (
     <div className="min-h-dvh flex flex-col pb-24 broadcast-grid">
@@ -670,135 +705,354 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
           </div>
         )}
 
-        {/* TAB 2: MY SQUAD DASHBOARD */}
+        {/* TAB 2: MY SQUAD & ALL TEAMS DASHBOARD */}
         {tab === "squad" && (
           <div className="space-y-4">
-            {!myTeam ? (
-              <div className="stadium-panel rounded-2xl p-6 text-center text-sm text-slate-400">
-                Join a team to inspect your squad dashboard.
-              </div>
-            ) : (
-              <>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {[
-                    ["Remaining Purse", formatINR(myTeam.remainingPurse), "text-amber-300"],
-                    ["Money Spent", formatINR(myTeam.spentPurse), "text-white"],
-                    ["Players / Slots", `${mySquad.length} / ${room.rules.maxSquadSize}`, "text-sky-300"],
-                    [
-                      "Overseas Quota",
-                      room.rules.overseasLimitEnabled
-                        ? `${overseasCount} / ${room.rules.maxOverseasInSquad}`
-                        : `${overseasCount} (∞)`,
-                      "text-emerald-300",
-                    ],
-                  ].map(([lbl, val, cls]) => (
-                    <div key={String(lbl)} className="stadium-panel rounded-2xl p-3.5">
-                      <div className="text-[10px] uppercase font-bold text-slate-400">{lbl}</div>
-                      <div className={cn("text-lg font-black tabular-nums mt-0.5", cls)}>{val}</div>
-                    </div>
-                  ))}
-                </div>
-
-                {roleCounts && (
-                  <div className="stadium-panel rounded-2xl p-4 space-y-2.5">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                      Role Distribution
-                    </div>
-                    <div className="grid grid-cols-5 gap-1.5 text-center text-[11px] font-bold">
-                      <div className="rounded-xl bg-sky-500/15 py-2 text-sky-300">
-                        <div>{roleCounts.Batter}</div>
-                        <div className="text-[9px]">BAT</div>
-                      </div>
-                      <div className="rounded-xl bg-violet-500/15 py-2 text-violet-300">
-                        <div>{roleCounts.Wicketkeeper}</div>
-                        <div className="text-[9px]">WK</div>
-                      </div>
-                      <div className="rounded-xl bg-amber-500/15 py-2 text-amber-300">
-                        <div>{roleCounts["All-Rounder"]}</div>
-                        <div className="text-[9px]">AR</div>
-                      </div>
-                      <div className="rounded-xl bg-rose-500/15 py-2 text-rose-300">
-                        <div>{roleCounts["Fast Bowler"]}</div>
-                        <div className="text-[9px]">PACE</div>
-                      </div>
-                      <div className="rounded-xl bg-emerald-500/15 py-2 text-emerald-300">
-                        <div>{roleCounts.Spinner}</div>
-                        <div className="text-[9px]">SPIN</div>
-                      </div>
-                    </div>
-                  </div>
+            {/* Segmented Toggle: My Squad vs All Teams */}
+            <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-950/90 border border-slate-800 p-1">
+              <button
+                type="button"
+                onClick={() => setSquadView("mine")}
+                className={cn(
+                  "rounded-xl py-2 text-xs font-bold transition-colors cursor-pointer",
+                  squadView === "mine"
+                    ? "bg-[#C6F432] text-[#080C17]"
+                    : "text-slate-400 hover:text-white"
                 )}
+              >
+                My Squad {myTeam ? `(${mySquad.length})` : ""}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSquadView("all")}
+                className={cn(
+                  "rounded-xl py-2 text-xs font-bold transition-colors cursor-pointer",
+                  squadView === "all"
+                    ? "bg-[#C6F432] text-[#080C17]"
+                    : "text-slate-400 hover:text-white"
+                )}
+              >
+                All Teams ({room.teams.length})
+              </button>
+            </div>
 
-                <div className="stadium-panel rounded-2xl overflow-hidden divide-y divide-slate-800">
-                  {mySquad.length === 0 ? (
-                    <div className="p-8 text-center text-xs text-slate-500">
-                      No purchases yet. Target players in your Watchlist!
+            {squadView === "mine" ? (
+              !myTeam ? (
+                <div className="stadium-panel rounded-2xl p-6 text-center text-sm text-slate-400 space-y-2">
+                  <p>Join a team to inspect your squad dashboard.</p>
+                  <button
+                    type="button"
+                    onClick={() => setSquadView("all")}
+                    className="rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-bold text-[#C6F432] cursor-pointer"
+                  >
+                    Browse All Teams
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {[
+                      ["Remaining Purse", formatINR(myTeam.remainingPurse), "text-amber-300"],
+                      ["Money Spent", formatINR(myTeam.spentPurse), "text-white"],
+                      ["Players / Slots", `${mySquad.length} / ${room.rules.maxSquadSize}`, "text-sky-300"],
+                      [
+                        "Overseas Quota",
+                        room.rules.overseasLimitEnabled
+                          ? `${overseasCount} / ${room.rules.maxOverseasInSquad}`
+                          : `${overseasCount} (∞)`,
+                        "text-emerald-300",
+                      ],
+                    ].map(([lbl, val, cls]) => (
+                      <div key={String(lbl)} className="stadium-panel rounded-2xl p-3.5">
+                        <div className="text-[10px] uppercase font-bold text-slate-400">{lbl}</div>
+                        <div className={cn("text-lg font-black tabular-nums mt-0.5", cls)}>{val}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {roleCounts && (
+                    <div className="stadium-panel rounded-2xl p-4 space-y-2.5">
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Role Distribution
+                      </div>
+                      <div className="grid grid-cols-5 gap-1.5 text-center text-[11px] font-bold">
+                        <div className="rounded-xl bg-sky-500/15 py-2 text-sky-300">
+                          <div>{roleCounts.Batter}</div>
+                          <div className="text-[9px]">BAT</div>
+                        </div>
+                        <div className="rounded-xl bg-violet-500/15 py-2 text-violet-300">
+                          <div>{roleCounts.Wicketkeeper}</div>
+                          <div className="text-[9px]">WK</div>
+                        </div>
+                        <div className="rounded-xl bg-amber-500/15 py-2 text-amber-300">
+                          <div>{roleCounts["All-Rounder"]}</div>
+                          <div className="text-[9px]">AR</div>
+                        </div>
+                        <div className="rounded-xl bg-rose-500/15 py-2 text-rose-300">
+                          <div>{roleCounts["Fast Bowler"]}</div>
+                          <div className="text-[9px]">PACE</div>
+                        </div>
+                        <div className="rounded-xl bg-emerald-500/15 py-2 text-emerald-300">
+                          <div>{roleCounts.Spinner}</div>
+                          <div className="text-[9px]">SPIN</div>
+                        </div>
+                      </div>
                     </div>
-                  ) : (
-                    mySquad.map((p) => (
-                      <div key={p.id} className="flex items-center justify-between gap-3 p-3 text-xs">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <PlayerAvatar player={p} size="sm" />
-                          <div className="min-w-0">
-                            <div className="font-bold text-white truncate">{p.fullName}</div>
-                            <div className="text-[10px] text-slate-400">
-                              {p.primaryRole} • {p.isIndian ? "IND" : p.country}
+                  )}
+
+                  <div className="stadium-panel rounded-2xl overflow-hidden divide-y divide-slate-800">
+                    {mySquad.length === 0 ? (
+                      <div className="p-8 text-center text-xs text-slate-500">
+                        No purchases yet. Target players in your Watch tab!
+                      </div>
+                    ) : (
+                      mySquad.map((p) => (
+                        <div key={p.id} className="flex items-center justify-between gap-3 p-3 text-xs">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <PlayerAvatar player={p} size="sm" />
+                            <div className="min-w-0">
+                              <div className="font-bold text-white truncate">{p.fullName}</div>
+                              <div className="text-[10px] text-slate-400">
+                                {p.primaryRole} • {p.isIndian ? "IND" : p.country}
+                              </div>
                             </div>
                           </div>
+                          <span className="font-bold text-amber-300 tabular-nums shrink-0">
+                            {formatINR(myTeam.rosterPurchases[p.id] || 0)}
+                          </span>
                         </div>
-                        <span className="font-bold text-amber-300 tabular-nums shrink-0">
-                          {formatINR(myTeam.rosterPurchases[p.id] || 0)}
-                        </span>
-                      </div>
-                    ))
-                  )}
-                </div>
-              </>
+                      ))
+                    )}
+                  </div>
+                </>
+              )
+            ) : (
+              /* ALL TEAMS VIEW: budgets, counts, roles & expandable squads */
+              <div className="space-y-2.5">
+                {room.teams.map((t) => {
+                  const squad = t.rosterPlayerIds
+                    .map((id) => playersById.get(id))
+                    .filter((p): p is Player => Boolean(p));
+                  const rc = getTeamRoleCounts(t, playersById);
+                  const isMine = myTeam?.id === t.id;
+                  const isExpanded = expandedTeamId === t.id;
+                  const managerNames = t.managerIds
+                    .map((mid) => room.participants.find((p) => p.id === mid)?.name)
+                    .filter(Boolean)
+                    .join(", ");
+                  const spentPct = Math.min(
+                    100,
+                    Math.round((t.spentPurse / Math.max(1, t.startingPurse)) * 100)
+                  );
+                  return (
+                    <div
+                      key={t.id}
+                      className={cn(
+                        "stadium-panel rounded-2xl overflow-hidden border transition-colors",
+                        isMine ? "border-[#C6F432]/50" : "border-slate-800"
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setExpandedTeamId(isExpanded ? null : t.id)}
+                        className="w-full p-3.5 text-left space-y-2.5 cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <TeamCrest
+                              code={t.code}
+                              primaryColor={t.primaryColor}
+                              accentColor={t.accentColor}
+                              size="sm"
+                            />
+                            <div className="min-w-0 leading-tight">
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-bold text-white text-sm truncate">{t.name}</span>
+                                {isMine && (
+                                  <span className="rounded bg-[#C6F432] text-[#080C17] px-1.5 py-0.5 text-[9px] font-black shrink-0">
+                                    YOU
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[10px] text-slate-400 truncate">
+                                {t.isBot
+                                  ? "AI Controlled"
+                                  : managerNames || "Open slot"}{" "}
+                                • {squad.length}/{room.rules.maxSquadSize} players
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            <div className="text-right leading-tight tabular-nums">
+                              <div className="text-sm font-black text-amber-300">
+                                {formatINR(t.remainingPurse)}
+                              </div>
+                              <div className="text-[9px] uppercase text-slate-400">
+                                left · {formatINR(t.spentPurse)} spent
+                              </div>
+                            </div>
+                            {isExpanded ? (
+                              <ChevronUp className="w-4 h-4 text-slate-400" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4 text-slate-400" />
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                            <div
+                              className="h-full rounded-full transition-all"
+                              style={{ width: `${spentPct}%`, backgroundColor: t.primaryColor }}
+                            />
+                          </div>
+                          <div className="flex flex-wrap gap-1 text-[9px] font-bold">
+                            <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">
+                              BAT {rc.Batter}
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300">
+                              WK {rc.Wicketkeeper}
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">
+                              AR {rc["All-Rounder"]}
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300">
+                              PACE {rc["Fast Bowler"]}
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">
+                              SPIN {rc.Spinner}
+                            </span>
+                          </div>
+                        </div>
+                      </button>
+
+                      {isExpanded && (
+                        <div className="border-t border-slate-800 bg-slate-950/60 divide-y divide-slate-800/80">
+                          {squad.length === 0 ? (
+                            <div className="p-4 text-center text-[11px] text-slate-500">
+                              No players bought yet.
+                            </div>
+                          ) : (
+                            squad.map((p) => (
+                              <div
+                                key={p.id}
+                                className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 text-xs"
+                              >
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <PlayerAvatar player={p} size="sm" hideRating />
+                                  <div className="min-w-0">
+                                    <div className="font-bold text-white truncate">{p.fullName}</div>
+                                    <div className="text-[10px] text-slate-400">
+                                      {p.primaryRole} • {p.isIndian ? "IND" : p.country}
+                                    </div>
+                                  </div>
+                                </div>
+                                <span className="font-bold text-amber-300 tabular-nums shrink-0">
+                                  {formatINR(t.rosterPurchases[p.id] || 0)}
+                                </span>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             )}
           </div>
         )}
 
-        {/* TAB 3: PRIVATE WATCHLIST */}
+        {/* TAB 3: REMAINING PLAYERS & PRIVATE WATCHLIST (sorted A–Z, draw order hidden) */}
         {tab === "watchlist" && (
           <div className="space-y-3">
+            <div className="stadium-panel rounded-2xl p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Remaining Players
+                </div>
+                <div className="text-2xl font-black text-[#C6F432] tabular-nums leading-tight">
+                  {remainingPlayers.length}
+                </div>
+              </div>
+              <div className="text-right text-[10px] text-slate-400 leading-snug">
+                <div className="font-bold text-slate-200">Sorted A–Z</div>
+                <div>Draw order hidden</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-950/90 border border-slate-800 p-1">
+              <button
+                type="button"
+                onClick={() => setWatchFilter("all")}
+                className={cn(
+                  "rounded-lg py-1.5 text-[11px] font-bold cursor-pointer",
+                  watchFilter === "all" ? "bg-[#C6F432] text-[#080C17]" : "text-slate-400"
+                )}
+              >
+                All Remaining ({remainingPlayers.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setWatchFilter("starred")}
+                className={cn(
+                  "rounded-lg py-1.5 text-[11px] font-bold cursor-pointer",
+                  watchFilter === "starred" ? "bg-amber-400 text-[#080C17]" : "text-slate-400"
+                )}
+              >
+                Starred ({starredRemainingCount})
+              </button>
+            </div>
+
             <div className="rounded-xl bg-sky-500/10 border border-sky-500/30 px-3.5 py-2 text-[11px] text-sky-200">
-              Private to <strong>{myTeam?.code || "your team"}</strong> — rival managers cannot see your targets.
+              Stars are private to <strong>{myTeam?.code || "your team"}</strong> — rival managers cannot see them.
             </div>
             <input
               type="search"
               value={watchSearch}
               onChange={(e) => setWatchSearch(e.target.value)}
-              placeholder="Search players to star…"
+              placeholder="Search remaining players…"
               className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white"
             />
-            <div className="stadium-panel rounded-2xl divide-y divide-slate-800 max-h-[55vh] overflow-y-auto">
-              {watchlistFiltered.map((p) => {
-                const starred = Boolean(myTeam?.watchlistPlayerIds.includes(p.id));
-                return (
-                  <div key={p.id} className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
-                    <div className="min-w-0">
-                      <div className="font-bold text-white truncate">{p.fullName}</div>
-                      <div className="text-[10px] text-slate-400">
-                        {p.primaryRole} • {p.country} • Base {formatINR(p.basePrice)}
+            <div className="stadium-panel rounded-2xl divide-y divide-slate-800 max-h-[52vh] overflow-y-auto">
+              {watchlistFiltered.length === 0 ? (
+                <div className="p-8 text-center text-xs text-slate-500">
+                  {watchFilter === "starred"
+                    ? "No starred remaining players yet."
+                    : remainingPlayers.length === 0
+                    ? "No players remaining in the auction."
+                    : "No matching remaining players."}
+                </div>
+              ) : (
+                watchlistFiltered.map((p) => {
+                  const starred = Boolean(myTeam?.watchlistPlayerIds.includes(p.id));
+                  return (
+                    <div key={p.id} className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
+                      <div className="min-w-0">
+                        <div className="font-bold text-white truncate">{p.fullName}</div>
+                        <div className="text-[10px] text-slate-400">
+                          {p.primaryRole} • {p.country} • Base {formatINR(p.basePrice)}
+                        </div>
                       </div>
+                      <button
+                        type="button"
+                        disabled={!myTeam}
+                        onClick={() => handleWatchToggle(p.id)}
+                        aria-label={`Toggle watchlist for ${p.fullName}`}
+                        className={cn(
+                          "rounded-lg p-2 border cursor-pointer shrink-0",
+                          starred
+                            ? "bg-amber-400/20 border-amber-400 text-amber-300"
+                            : "bg-slate-900 border-slate-700 text-slate-500"
+                        )}
+                      >
+                        <Bookmark className={cn("w-4 h-4", starred && "fill-amber-300")} />
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      disabled={!myTeam}
-                      onClick={() => handleWatchToggle(p.id)}
-                      aria-label={`Toggle watchlist for ${p.fullName}`}
-                      className={cn(
-                        "rounded-lg p-2 border cursor-pointer",
-                        starred
-                          ? "bg-amber-400/20 border-amber-400 text-amber-300"
-                          : "bg-slate-900 border-slate-700 text-slate-500"
-                      )}
-                    >
-                      <Bookmark className={cn("w-4 h-4", starred && "fill-amber-300")} />
-                    </button>
-                  </div>
-                );
-              })}
+                  );
+                })
+              )}
             </div>
           </div>
         )}

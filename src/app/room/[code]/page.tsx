@@ -26,7 +26,7 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
   const { code } = use(params);
   const upper = code.toUpperCase();
   const router = useRouter();
-  const { sendAction } = useRoomStream(upper);
+  const { sendAction, reconnect } = useRoomStream(upper);
 
   const room = useAuctionStore((s) => s.room);
   const participantId = useAuctionStore((s) => s.participantId);
@@ -79,6 +79,7 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
     if (res.data?.token && res.data?.participantId) {
       saveToken(upper, res.data.token, res.data.participantId);
       setSession(res.data.participantId, res.data.token);
+      reconnect();
     }
   };
 

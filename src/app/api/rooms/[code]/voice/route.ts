@@ -78,7 +78,7 @@ export async function POST(
       return NextResponse.json({ ok: true, room: sanitizeRoomForParticipant(room, actorId) });
     }
 
-    if (!checkRateLimit(`voice:${code}:${actorId}`, 40, 4000)) {
+    if (!checkRateLimit(`voice:${code}:${actorId}`, 120, 4000)) {
       return NextResponse.json({ ok: false, error: "Voice signaling rate limit exceeded." }, { status: 429 });
     }
 

@@ -50,6 +50,9 @@ export function useRoomStream(code: string) {
     es.onopen = () => {
       setConnected(true);
       setError(null);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("aa:stream-open", { detail: { code: upper } }));
+      }
     };
 
     es.onmessage = (event) => {

@@ -70,11 +70,22 @@ export function AuctionInfoPanels({
     });
   };
 
-  const upcomingPlayers = useMemo(() => {
-    const slice = room.queuePlayerIds.slice(room.currentLotCursor + 1);
-    return slice
+  const remainingPlayers = useMemo(() => {
+    const decidedIds = new Set(room.results.map((r) => r.playerId));
+    if (room.activeLot) decidedIds.add(room.activeLot.playerId);
+    const sourceIds =
+      room.queuePlayerIds.length > 0
+        ? room.queuePlayerIds.slice(room.currentLotCursor + (room.activeLot ? 1 : 0))
+        : Array.from(playersById.keys());
+    const uniqueIds = Array.from(new Set(sourceIds)).filter((id) => !decidedIds.has(id));
+    return uniqueIds
       .map((id) => playersById.get(id))
       .filter((p): p is Player => Boolean(p))
+      .sort((a, b) => a.fullName.localeCompare(b.fullName));
+  }, [room.queuePlayerIds, room.currentLotCursor, room.activeLot, room.results, playersById]);
+
+  const upcomingPlayers = useMemo(() => {
+    return remainingPlayers
       .filter((p) =>
         upcomingRole === "ALL"
           ? true
@@ -87,7 +98,7 @@ export function AuctionInfoPanels({
           !upcomingSearch.trim() ||
           p.fullName.toLowerCase().includes(upcomingSearch.trim().toLowerCase())
       );
-  }, [room.queuePlayerIds, room.currentLotCursor, playersById, upcomingRole, upcomingSearch]);
+  }, [remainingPlayers, upcomingRole, upcomingSearch]);
 
   const unsoldPlayers = useMemo(() => {
     return room.unsoldPlayerIds
@@ -270,13 +281,16 @@ export function AuctionInfoPanels({
         </div>
       )}
 
-      {/* UPCOMING PLAYERS PANEL */}
+      {/* REMAINING PLAYERS PANEL (alphabetical — draw order hidden) */}
       {renderSection(
         "upcoming",
-        "Upcoming Players",
+        "Remaining Players",
         <Clock className="w-3.5 h-3.5 text-violet-400" />,
-        Math.max(0, room.queuePlayerIds.length - room.currentLotCursor - 1),
+        remainingPlayers.length,
         <div className="space-y-2">
+          <div className="text-[10px] text-slate-400">
+            <strong className="text-slate-200 tabular-nums">{remainingPlayers.length}</strong> players left · Sorted A–Z (draw order hidden)
+          </div>
           <div className="flex gap-1.5">
             <input
               type="search"
