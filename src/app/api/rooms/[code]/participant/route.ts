@@ -13,6 +13,7 @@ const ManageSchema = z.object({
     "temp_ai",
     "restore_human",
     "host_take_control",
+    "release_device",
     "forfeit",
     "transfer_host",
     "mark_sold",
@@ -21,7 +22,7 @@ const ManageSchema = z.object({
   ]),
   teamId: z.string().optional(),
   targetParticipantId: z.string().optional(),
-  difficulty: z.enum(["easy", "medium", "hard"]).optional(),
+  difficulty: z.enum(["easy", "medium", "hard", "expert"]).optional(),
 });
 
 export async function POST(

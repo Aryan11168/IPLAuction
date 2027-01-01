@@ -549,7 +549,16 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
   };
 
   const handleManage = async (
-    action: "wait" | "continue" | "temp_ai" | "restore_human" | "host_take_control" | "forfeit" | "mark_sold" | "mark_unsold",
+    action:
+      | "wait"
+      | "continue"
+      | "temp_ai"
+      | "restore_human"
+      | "host_take_control"
+      | "release_device"
+      | "forfeit"
+      | "mark_sold"
+      | "mark_unsold",
     extra: Record<string, unknown> = {}
   ) => {
     const res = await sendAction("participant", { action, ...extra });
@@ -770,7 +779,9 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
 
           {isHost &&
             disconnectedParticipants.map((dp) => {
-              const t = room.teams.find((x) => x.id === (dp.teamId || dp.reservedTeamId));
+              const t = room.teams.find(
+                (x) => x.id === (dp.teamId || dp.reservedTeamId || dp.lastTeamId)
+              );
               const secRem = dp.reconnectDeadline
                 ? Math.max(0, Math.ceil((dp.reconnectDeadline - nowMs) / 1000))
                 : 0;
@@ -781,42 +792,54 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
                 >
                   <div className="text-rose-100">
                     <div className="font-black uppercase tracking-wider text-rose-300">
-                      Participant Disconnected — {t ? t.name : dp.name}
+                      Participant Disconnected — {t ? `${t.name} (${t.code})` : dp.name}
                     </div>
                     <div className="text-[11px] opacity-90">
-                      {dp.name} • Team RESERVED • Reconnect window:{" "}
+                      {dp.name} • {t ? `${t.rosterPlayerIds.length} players & ${formatINR(t.remainingPurse)} kept` : "Disconnected"} • Reconnect window:{" "}
                       <strong className="font-mono tabular-nums">
                         {Math.floor(secRem / 60)}:{String(secRem % 60).padStart(2, "0")}
                       </strong>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    <button type="button" onClick={() => handleManage("wait")} className="rounded-lg bg-slate-800 border border-slate-600 px-2.5 py-1 font-bold text-white cursor-pointer">
-                      Wait
-                    </button>
-                    <button type="button" onClick={() => handleManage("continue")} className="rounded-lg bg-emerald-600 px-2.5 py-1 font-bold text-white cursor-pointer">
-                      Continue
-                    </button>
-                    {t && (
-                      <>
-                        <button type="button" onClick={() => handleManage("temp_ai", { teamId: t.id, difficulty: room.rules.aiDifficulty })} className="rounded-lg bg-sky-600 px-2.5 py-1 font-bold text-white cursor-pointer">
-                          Temp AI
-                        </button>
-                        <button type="button" onClick={() => handleManage("host_take_control", { teamId: t.id })} className="rounded-lg bg-amber-500 text-slate-950 px-2.5 py-1 font-bold cursor-pointer">
-                          Host Control
-                        </button>
-                      </>
-                    )}
                     <button
                       type="button"
-                      onClick={() => {
-                        if (window.confirm(`Forfeit ${dp.name}'s seat and convert their team permanently to AI?`)) {
-                          handleManage("forfeit", { targetParticipantId: dp.id });
-                        }
-                      }}
-                      className="rounded-lg bg-rose-700 px-2.5 py-1 font-bold text-white cursor-pointer"
+                      onClick={() => handleManage("wait")}
+                      className="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 font-bold text-white cursor-pointer"
                     >
-                      Forfeit
+                      Wait
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleManage("forfeit", {
+                          targetParticipantId: dp.id,
+                          ...(t ? { teamId: t.id } : {}),
+                        })
+                      }
+                      className="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 font-bold text-white cursor-pointer"
+                    >
+                      Make AI
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleManage("release_device", {
+                          targetParticipantId: dp.id,
+                          ...(t ? { teamId: t.id } : {}),
+                        })
+                      }
+                      className="rounded-lg bg-amber-400 hover:bg-amber-300 text-[#080C17] px-3 py-1.5 font-black cursor-pointer"
+                    >
+                      Remove &amp; Allow Rejoin
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => qrDialogRef.current?.showModal()}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#C6F432]/15 hover:bg-[#C6F432]/25 border border-[#C6F432]/60 text-[#C6F432] px-3 py-1.5 font-bold cursor-pointer"
+                    >
+                      <QrCode className="w-3.5 h-3.5" />
+                      <span>Show QR</span>
                     </button>
                   </div>
                 </div>

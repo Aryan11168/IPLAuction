@@ -345,6 +345,7 @@ export interface RoomParticipant {
   role: ParticipantRole;
   teamId: string | null;
   reservedTeamId?: string | null; // preserves original team across disconnects
+  lastTeamId?: string | null; // remembers team after 20s device release for Make AI / Remove UI
   ready: boolean;
   connected: boolean;
   connectionStatus?: ConnectionStatus;

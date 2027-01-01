@@ -2091,6 +2091,7 @@ function applyDisconnectToParticipantLocked(
   if (team) {
     team.reservedForParticipantId = p.id;
     p.reservedTeamId = team.id;
+    p.lastTeamId = team.id;
   }
 
   addEvent(
@@ -2163,6 +2164,7 @@ function sweepDisconnectedParticipantsLocked(room: AuctionRoomState, now: number
           );
         } else {
           // Release old device session lock after timeout while KEEPING ALL sold players & purse intact!
+          p.lastTeamId = team.id;
           team.managerIds = team.managerIds.filter((id) => id !== p.id);
           if (team.reservedForParticipantId === p.id) {
             team.reservedForParticipantId = null;
@@ -2201,6 +2203,7 @@ export async function manageParticipantOrLot(params: {
     | "temp_ai"
     | "restore_human"
     | "host_take_control"
+    | "release_device"
     | "forfeit"
     | "transfer_host"
     | "mark_sold"
@@ -2310,12 +2313,39 @@ export async function manageParticipantOrLot(params: {
         emitRoom(room);
         return room;
       }
+      case "release_device": {
+        const p = room.participants.find((x) => x.id === params.targetParticipantId);
+        const tid = params.teamId || p?.teamId || p?.reservedTeamId || p?.lastTeamId || null;
+        if (tid) {
+          const team = room.teams.find((t) => t.id === tid);
+          if (team) {
+            if (p) team.managerIds = team.managerIds.filter((id) => id !== p.id);
+            else team.managerIds = [];
+            team.reservedForParticipantId = null;
+            if (team.managerIds.length === 0) {
+              team.isBot = false;
+              team.controlMode = "open";
+            }
+            addEvent(
+              room,
+              "participant_disconnected",
+              "Auctioneer",
+              `Removed old device for ${p?.name || "player"} from ${team.code}. Sold players & purse preserved — scan QR to rejoin on a different device!`
+            );
+          }
+        }
+        if (p && p.id !== room.hostParticipantId) {
+          room.participants = room.participants.filter((x) => x.id !== p.id);
+        }
+        emitRoom(room);
+        return room;
+      }
       case "forfeit": {
         const p = room.participants.find((x) => x.id === params.targetParticipantId);
         if (!p || p.id === room.hostParticipantId) {
           throw new Error("Invalid participant to forfeit.");
         }
-        const tid = p.teamId || p.reservedTeamId;
+        const tid = params.teamId || p.teamId || p.reservedTeamId || p.lastTeamId;
         if (tid) {
           const team = room.teams.find((t) => t.id === tid);
           if (team) {
@@ -2327,7 +2357,7 @@ export async function manageParticipantOrLot(params: {
           }
         }
         room.participants = room.participants.filter((x) => x.id !== p.id);
-        addEvent(room, "participant_forfeited", "Auctioneer", `${p.name} forfeited their seat. Team converted to AI.`);
+        addEvent(room, "participant_forfeited", "Auctioneer", `${p.name} removed — team converted to AI.`);
         emitRoom(room);
         if (room.status === "running") scheduleBotTurn(room.code);
         return room;
