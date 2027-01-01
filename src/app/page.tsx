@@ -34,6 +34,8 @@ function poolLabel(mode: string): string {
   if (mode === "legends") return "Legends · 170";
   if (mode === "current") return "Current · 170";
   if (mode === "normal") return "Normal · 170";
+  if (mode === "era-2019") return "2019+ · 170";
+  if (mode === "era-2022") return "2022+ · 170";
   if (mode.startsWith("ipl-")) return mode.toUpperCase();
   return mode;
 }

@@ -668,6 +668,10 @@ export default function BroadcastAuctionPage({ params }: { params: Promise<{ cod
       ? "Current"
       : room.rules.mode === "normal"
       ? "Normal"
+      : room.rules.mode === "era-2019"
+      ? "2019+"
+      : room.rules.mode === "era-2022"
+      ? "2022+"
       : "Auction";
 
   const onlineCount = room.teams.filter(

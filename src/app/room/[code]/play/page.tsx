@@ -190,6 +190,10 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
                 ? "Current (170)"
                 : room.rules.mode === "normal"
                 ? "Normal (170)"
+                : room.rules.mode === "era-2019"
+                ? "2019+ (170)"
+                : room.rules.mode === "era-2022"
+                ? "2022+ (170)"
                 : "Auction"}{" "}
               • {formatINR(room.rules.startingPurse)} purse
             </p>
@@ -804,7 +808,7 @@ export default function MobileControllerPage({ params }: { params: Promise<{ cod
           <div className="stadium-panel rounded-2xl p-4 space-y-2.5 text-xs">
             <h2 className="font-bold text-white text-sm mb-2">{room.rules.presetName}</h2>
             {[
-              ["Mode", room.rules.mode === "legends" ? "Legends (170)" : room.rules.mode === "current" ? "Current (170)" : room.rules.mode === "normal" ? "Normal (170)" : "Auction"],
+              ["Mode", room.rules.mode === "legends" ? "Legends (170)" : room.rules.mode === "current" ? "Current (170)" : room.rules.mode === "normal" ? "Normal (170)" : room.rules.mode === "era-2019" ? "2019+ (170)" : room.rules.mode === "era-2022" ? "2022+ (170)" : "Auction"],
               ["Starting Purse", formatINR(room.rules.startingPurse)],
               ["Squad Size", `${room.rules.minSquadSize}–${room.rules.maxSquadSize}`],
               ["Overseas Limit", room.rules.overseasLimitEnabled ? `${room.rules.maxOverseasInSquad} squad / ${room.rules.maxOverseasInXI} XI` : "Disabled"],

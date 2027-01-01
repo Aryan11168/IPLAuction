@@ -17,7 +17,18 @@ export async function POST(
       return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
     }
     const body = await req.json();
-    const validModes = new Set(["legends", "ipl-2027", "ipl-2022", "ipl-2023", "ipl-2024", "ipl-2025"]);
+    const validModes = new Set([
+      "legends",
+      "current",
+      "normal",
+      "era-2019",
+      "era-2022",
+      "ipl-2027",
+      "ipl-2022",
+      "ipl-2023",
+      "ipl-2024",
+      "ipl-2025",
+    ]);
     if (!body?.rules || typeof body.rules !== "object" || !validModes.has(body.rules.mode)) {
       return NextResponse.json({ ok: false, error: "Invalid rules payload." }, { status: 400 });
     }

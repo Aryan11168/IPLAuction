@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CRORE, LAKH, formatINR } from "@/lib/format";
 import {
@@ -13,6 +15,8 @@ import { calculateBotMaxBid, decideBotAction, estimateFairPlayerValue } from "@/
 import { rankAllTeams } from "@/lib/auction/evaluation";
 import {
   CURRENT_170_PLAYERS,
+  ERA_2019_170_PLAYERS,
+  ERA_2022_170_PLAYERS,
   IPL_2027_PLAYERS,
   LEGENDS_170_PLAYERS,
   LEGENDS_PLAYERS,
@@ -426,6 +430,43 @@ describe("13-Point Overhaul: 3×170 Pools, 30s Opening Ceremony, Restart Lot & C
     for (const count of perTeam.values()) {
       expect(count).toBe(17);
     }
+  });
+
+  it("exposes balanced 170-player IPL 2019+ and 2022+ pools with valid local images and accurate eras", () => {
+    const publicDir = path.join(process.cwd(), "public");
+    for (const [mode, pool] of [
+      ["era-2019", ERA_2019_170_PLAYERS],
+      ["era-2022", ERA_2022_170_PLAYERS],
+    ] as const) {
+      expect(pool).toHaveLength(170);
+      expect(new Set(pool.map((p) => p.id)).size).toBe(170);
+      expect(getPoolForRules(createBaseRules(mode))).toHaveLength(170);
+
+      const roles = new Set(pool.map((p) => p.primaryRole));
+      expect(roles.has("Batter")).toBe(true);
+      expect(roles.has("Wicketkeeper")).toBe(true);
+      expect(roles.has("All-Rounder")).toBe(true);
+      expect(roles.has("Fast Bowler")).toBe(true);
+      expect(roles.has("Spinner")).toBe(true);
+
+      for (const player of pool) {
+        expect(player.playerImage).toBeTruthy();
+        const filePath = path.join(publicDir, (player.playerImage ?? "").replace(/^\//, ""));
+        expect(fs.existsSync(filePath)).toBe(true);
+      }
+    }
+
+    const names2019 = new Set(ERA_2019_170_PLAYERS.map((p) => p.fullName));
+    expect(names2019.has("AB de Villiers")).toBe(true);
+    expect(names2019.has("Chris Gayle")).toBe(true);
+    expect(names2019.has("Lasith Malinga")).toBe(true);
+
+    const names2022 = new Set(ERA_2022_170_PLAYERS.map((p) => p.fullName));
+    expect(names2022.has("AB de Villiers")).toBe(false);
+    expect(names2022.has("Chris Gayle")).toBe(false);
+    expect(names2022.has("Lasith Malinga")).toBe(false);
+    expect(names2022.has("Suresh Raina")).toBe(false);
+    expect(names2022.has("Shane Watson")).toBe(false);
   });
 
   it("launches 30s Opening Ceremony, supports skip_intro, restart_lot, and deleteRoom", async () => {

@@ -70,6 +70,18 @@ const THREE_POOLS: Array<{
     countLabel: "170 players",
     description: "170 balanced IPL players from 2016 till now — ideal for classic modern-era drafts.",
   },
+  {
+    mode: "era-2019",
+    title: "2019+",
+    countLabel: "170 players",
+    description: "170 best balanced IPL players from 2019 forward — includes ABD, Gayle, Raina, Malinga & modern stars.",
+  },
+  {
+    mode: "era-2022",
+    title: "2022+",
+    countLabel: "170 players",
+    description: "170 best balanced IPL players from 2022 forward — strictly active modern IPL squads.",
+  },
 ];
 
 export default function ConfigurePage() {
@@ -106,7 +118,7 @@ export default function ConfigurePage() {
     if (typeof window !== "undefined") {
       const sp = new URLSearchParams(window.location.search);
       const m = sp.get("mode");
-      if (m === "legends" || m === "current" || m === "normal") {
+      if (m === "legends" || m === "current" || m === "normal" || m === "era-2019" || m === "era-2022") {
         setRules((r) => ({ ...r, mode: m, excludedPlayerIds: [] }));
       }
     }
@@ -302,7 +314,7 @@ export default function ConfigurePage() {
               Select Player Pool (170 Balanced Players Each)
             </h2>
           </div>
-          <div className="grid sm:grid-cols-3 gap-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {THREE_POOLS.map((pool) => {
               const active = rules.mode === pool.mode;
               return (
@@ -1049,7 +1061,11 @@ export default function ConfigurePage() {
                     ? "Legends (170)"
                     : rules.mode === "current"
                     ? "Current (170 · 17×10)"
-                    : "Normal (170)",
+                    : rules.mode === "normal"
+                    ? "Normal (170)"
+                    : rules.mode === "era-2019"
+                    ? "IPL 2019+ (170)"
+                    : "IPL 2022+ (170)",
                 ],
                 ["Participating Teams", `${teamSummary.total} franchises`],
                 ["Team Control", `${teamSummary.human}H / ${teamSummary.ai}AI / ${teamSummary.open} Open`],

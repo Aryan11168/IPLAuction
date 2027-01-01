@@ -446,7 +446,22 @@ export async function createRoom(params: {
   const room: AuctionRoomState = {
     id: crypto.randomUUID(),
     code,
-    name: (params.name || (rules.mode === "legends" ? "Legends Championship" : "IPL 2027 Auction")).trim().slice(0, 60),
+    name: (
+      params.name ||
+      (rules.mode === "legends"
+        ? "Legends Championship"
+        : rules.mode === "current"
+        ? "Current Players Arena"
+        : rules.mode === "normal"
+        ? "Normal IPL Auction"
+        : rules.mode === "era-2019"
+        ? "IPL 2019+ Auction"
+        : rules.mode === "era-2022"
+        ? "IPL 2022+ Auction"
+        : "IPL 2027 Auction")
+    )
+      .trim()
+      .slice(0, 60),
     hostParticipantId: hostId,
     soloMode: isSolo,
     autoPausedReason: null,
@@ -509,7 +524,19 @@ export async function createRoom(params: {
     room,
     "room_created",
     hostName,
-    `Room ${code} created with preset "${rules.presetName}" (${rules.mode === "legends" ? "Legends" : "IPL 2027"}).`
+    `Room ${code} created with preset "${rules.presetName}" (${
+      rules.mode === "legends"
+        ? "Legends"
+        : rules.mode === "current"
+        ? "Current"
+        : rules.mode === "normal"
+        ? "Normal"
+        : rules.mode === "era-2019"
+        ? "IPL 2019+"
+        : rules.mode === "era-2022"
+        ? "IPL 2022+"
+        : "IPL 2027"
+    }).`
   );
 
   store.rooms.set(code, room);

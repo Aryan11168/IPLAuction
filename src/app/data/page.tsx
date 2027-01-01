@@ -8,13 +8,15 @@ import { PlayerProfileDialog } from "@/components/PlayerProfileDialog";
 import { RarityBadge } from "@/components/RarityBadge";
 import {
   CURRENT_170_PLAYERS,
+  ERA_2019_170_PLAYERS,
+  ERA_2022_170_PLAYERS,
   LEGENDS_170_PLAYERS,
   NORMAL_170_PLAYERS,
 } from "@/lib/data/players";
 import { cn, formatINR, FRANCHISES, getCountryFlag, getRoleMeta } from "@/lib/format";
 import type { Player, PlayerRole } from "@/lib/types";
 
-type PoolKey = "all" | "legends" | "current" | "normal";
+type PoolKey = "all" | "legends" | "current" | "normal" | "era-2019" | "era-2022";
 
 const ROLE_FILTERS: Array<{ key: "ALL" | PlayerRole; label: string }> = [
   { key: "ALL", label: "All Roles" },
@@ -34,7 +36,7 @@ export default function TotalPlayerPoolPage() {
 
   const allUniquePlayers = useMemo(() => {
     const map = new Map<string, Player>();
-    for (const p of [...LEGENDS_170_PLAYERS, ...CURRENT_170_PLAYERS, ...NORMAL_170_PLAYERS]) {
+    for (const p of [...LEGENDS_170_PLAYERS, ...CURRENT_170_PLAYERS, ...NORMAL_170_PLAYERS, ...ERA_2019_170_PLAYERS, ...ERA_2022_170_PLAYERS]) {
       const key = p.fullName.trim().toLowerCase();
       const prev = map.get(key);
       if (!prev) {
@@ -52,6 +54,8 @@ export default function TotalPlayerPoolPage() {
     if (pool === "legends") return LEGENDS_170_PLAYERS;
     if (pool === "current") return CURRENT_170_PLAYERS;
     if (pool === "normal") return NORMAL_170_PLAYERS;
+    if (pool === "era-2019") return ERA_2019_170_PLAYERS;
+    if (pool === "era-2022") return ERA_2022_170_PLAYERS;
     return allUniquePlayers;
   }, [pool, allUniquePlayers]);
 
@@ -75,6 +79,8 @@ export default function TotalPlayerPoolPage() {
     { key: "legends", label: "Legends", count: LEGENDS_170_PLAYERS.length },
     { key: "current", label: "Current", count: CURRENT_170_PLAYERS.length },
     { key: "normal", label: "Normal", count: NORMAL_170_PLAYERS.length },
+    { key: "era-2019", label: "2019+", count: ERA_2019_170_PLAYERS.length },
+    { key: "era-2022", label: "2022+", count: ERA_2022_170_PLAYERS.length },
   ];
 
   return (

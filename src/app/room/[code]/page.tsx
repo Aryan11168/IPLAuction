@@ -156,6 +156,10 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
                     ? "Current (170)"
                     : room.rules.mode === "normal"
                     ? "Normal (170)"
+                    : room.rules.mode === "era-2019"
+                    ? "2019+ (170)"
+                    : room.rules.mode === "era-2022"
+                    ? "2022+ (170)"
                     : "Auction"}
                 </span>
               </div>
@@ -505,7 +509,20 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
         </div>
         <dl className="space-y-2.5 text-sm">
           {[
-            ["Mode", room.rules.mode === "legends" ? "Legends (200 greats)" : "Current IPL 2027"],
+            [
+              "Mode",
+              room.rules.mode === "legends"
+                ? "Legends (170)"
+                : room.rules.mode === "current"
+                ? "Current (170)"
+                : room.rules.mode === "normal"
+                ? "Normal (170)"
+                : room.rules.mode === "era-2019"
+                ? "IPL 2019+ (170)"
+                : room.rules.mode === "era-2022"
+                ? "IPL 2022+ (170)"
+                : "Current IPL 2027",
+            ],
             ["Starting Purse", formatINR(room.rules.startingPurse)],
             ["Squad Size", `${room.rules.minSquadSize} – ${room.rules.maxSquadSize} players`],
             ["Overseas Limit", room.rules.overseasLimitEnabled ? `${room.rules.maxOverseasInSquad} squad / ${room.rules.maxOverseasInXI} in XI` : "Unlimited"],

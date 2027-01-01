@@ -9,6 +9,8 @@ export type GameMode =
   | "legends"
   | "current"
   | "normal"
+  | "era-2019"
+  | "era-2022"
   | "ipl-2027"
   | "ipl-2022"
   | "ipl-2023"

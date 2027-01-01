@@ -81,6 +81,14 @@ export function createBaseRules(mode: GameMode = "legends"): AuctionRules {
     presetName:
       mode === "legends"
         ? "Legends Auction"
+        : mode === "current"
+        ? "Current Players Pool"
+        : mode === "normal"
+        ? "Normal (2016+) Pool"
+        : mode === "era-2019"
+        ? "IPL 2019+ Pool"
+        : mode === "era-2022"
+        ? "IPL 2022+ Pool"
         : mode === "ipl-2027"
         ? "Official IPL 2027 Rules"
         : `IPL ${mode.slice(4)} Historical Auction`,
