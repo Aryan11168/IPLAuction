@@ -4,7 +4,7 @@
     "fullName": "Adam Gilchrist",
     "country": "Australia",
     "isIndian": false,
-    "era": "1996–2013",
+    "era": "1996\u20132013",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Opener",
@@ -25,7 +25,7 @@
     "careerSummary": "Revolutionary attacking keeper-opener; IPL champion captain.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1996–2013"
+      "era": "1996\u20132013"
     },
     "t20Stats": {
       "available": true,
@@ -48,7 +48,7 @@
     "fullName": "Kumar Sangakkara",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "2000–2015",
+    "era": "2000\u20132015",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Captain"
@@ -68,7 +68,7 @@
     "careerSummary": "Elegant 28,016 international runs & elite keeper.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2000–2015"
+      "era": "2000\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -91,7 +91,7 @@
     "fullName": "MS Dhoni",
     "country": "India",
     "isIndian": true,
-    "era": "2004–2026",
+    "era": "2004\u20132026",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Finisher",
@@ -112,7 +112,7 @@
     "careerSummary": "5-time IPL-winning captain & legendary T20 finisher.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2004–2026"
+      "era": "2004\u20132026"
     },
     "t20Stats": {
       "available": true,
@@ -135,7 +135,7 @@
     "fullName": "Rashid Khan",
     "country": "Afghanistan",
     "isIndian": false,
-    "era": "2015–Present",
+    "era": "2015\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "All-Rounder",
@@ -156,7 +156,7 @@
     "careerSummary": "Generational T20 wrist-spinner & clutch finisher.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2015–Present"
+      "era": "2015\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -179,7 +179,7 @@
     "fullName": "Jos Buttler",
     "country": "England",
     "isIndian": false,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Opener",
@@ -200,7 +200,7 @@
     "careerSummary": "2022 IPL Orange Cap (863 runs) & T20 WC-winning captain.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -223,7 +223,7 @@
     "fullName": "Shane Warne",
     "country": "Australia",
     "isIndian": false,
-    "era": "1992–2011",
+    "era": "1992\u20132011",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner",
@@ -244,7 +244,7 @@
     "careerSummary": "Greatest leg-spinner ever; inaugural IPL-winning captain (2008).",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1992–2011"
+      "era": "1992\u20132011"
     },
     "t20Stats": {
       "available": true,
@@ -267,7 +267,7 @@
     "fullName": "Brendon McCullum",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2002–2019",
+    "era": "2002\u20132019",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Opener",
@@ -288,7 +288,7 @@
     "careerSummary": "158* in inaugural IPL match; fearless striker.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2002–2019"
+      "era": "2002\u20132019"
     },
     "t20Stats": {
       "available": true,
@@ -311,7 +311,7 @@
     "fullName": "AB de Villiers",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2004–2021",
+    "era": "2004\u20132021",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Wicketkeeper",
@@ -332,7 +332,7 @@
     "careerSummary": "Mr. 360; unmatched T20 strokeplay & IPL Hall of Famer.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2004–2021"
+      "era": "2004\u20132021"
     },
     "t20Stats": {
       "available": true,
@@ -355,7 +355,7 @@
     "fullName": "Jacques Kallis",
     "country": "South Africa",
     "isIndian": false,
-    "era": "1995–2015",
+    "era": "1995\u20132015",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Medium-Fast"
@@ -375,7 +375,7 @@
     "careerSummary": "Modern Sobers; 25,000+ international runs & 577 wickets.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1995–2015"
+      "era": "1995\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -398,7 +398,7 @@
     "fullName": "Jasprit Bumrah",
     "country": "India",
     "isIndian": true,
-    "era": "2013–Present",
+    "era": "2013\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Death Bowler"
@@ -418,7 +418,7 @@
     "careerSummary": "Premier all-phase T20 fast bowler; unplayable yorker.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2013–Present"
+      "era": "2013\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -441,7 +441,7 @@
     "fullName": "Quinton de Kock",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2012–Present",
+    "era": "2012\u2013Present",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Opener"
@@ -461,7 +461,7 @@
     "careerSummary": "Explosive IPL-winning keeper-opener.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2012–Present"
+      "era": "2012\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -484,7 +484,7 @@
     "fullName": "Dale Steyn",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2004–2021",
+    "era": "2004\u20132021",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Powerplay Bowler"
@@ -504,7 +504,7 @@
     "careerSummary": "Generation's premier express outswing bowler.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2004–2021"
+      "era": "2004\u20132021"
     },
     "t20Stats": {
       "available": true,
@@ -527,7 +527,7 @@
     "fullName": "Muttiah Muralitharan",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "1992–2014",
+    "era": "1992\u20132014",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Off-Spinner"
@@ -547,7 +547,7 @@
     "careerSummary": "1,347 international wickets; unmatched mystery spin.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1992–2014"
+      "era": "1992\u20132014"
     },
     "t20Stats": {
       "available": true,
@@ -570,7 +570,7 @@
     "fullName": "Pat Cummins",
     "country": "Australia",
     "isIndian": false,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Captain",
@@ -591,7 +591,7 @@
     "careerSummary": "World Cup & WTC winning captain; tactical death bowler.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -614,7 +614,7 @@
     "fullName": "Rishabh Pant",
     "country": "India",
     "isIndian": true,
-    "era": "2016–Present",
+    "era": "2016\u2013Present",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Finisher",
@@ -635,7 +635,7 @@
     "careerSummary": "Dynamic left-handed keeper-batter & match-winner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2016–Present"
+      "era": "2016\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -658,7 +658,7 @@
     "fullName": "Sachin Tendulkar",
     "country": "India",
     "isIndian": true,
-    "era": "1989–2013",
+    "era": "1989\u20132013",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Part-time Spin"
@@ -678,7 +678,7 @@
     "careerSummary": "Iconic all-format opener; IPL Orange Cap winner (2010).",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1989–2013"
+      "era": "1989\u20132013"
     },
     "t20Stats": {
       "available": true,
@@ -729,7 +729,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 89,
     "bowlingRating": 0,
@@ -748,7 +748,7 @@
     "fullName": "Virat Kohli",
     "country": "India",
     "isIndian": true,
-    "era": "2008–Present",
+    "era": "2008\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -768,7 +768,7 @@
     "careerSummary": "All-time leading IPL run-scorer; modern chase master.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2008–Present"
+      "era": "2008\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -791,7 +791,7 @@
     "fullName": "Heinrich Klaasen",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2015–Present",
+    "era": "2015\u2013Present",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Finisher"
@@ -799,9 +799,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/heinrich-klaasen.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 17500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -811,7 +811,7 @@
     "careerSummary": "Devastating spin hitter & middle-order destroyer.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2015–Present"
+      "era": "2015\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -825,15 +825,16 @@
     "marquee": false,
     "dataSource": "https://www.espncricinfo.com/cricketers",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-nicholas-pooran",
     "fullName": "Nicholas Pooran",
     "country": "West Indies",
     "isIndian": false,
-    "era": "2013–Present",
+    "era": "2013\u2013Present",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Finisher"
@@ -841,9 +842,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/nicholas-pooran.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 17500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -853,7 +854,7 @@
     "careerSummary": "Premium T20 left-handed six-hitter & keeper.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2013–Present"
+      "era": "2013\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -867,15 +868,16 @@
     "marquee": false,
     "dataSource": "https://www.espncricinfo.com/cricketers",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-andre-russell",
     "fullName": "Andre Russell",
     "country": "West Indies",
     "isIndian": false,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Finisher",
@@ -896,7 +898,7 @@
     "careerSummary": "2-time IPL MVP; unmatched T20 strike rate & power.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -919,7 +921,7 @@
     "fullName": "Ben Stokes",
     "country": "England",
     "isIndian": false,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Medium-Fast",
@@ -941,7 +943,7 @@
     "careerSummary": "2019 ODI & 2022 T20 World Cup final hero.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -964,7 +966,7 @@
     "fullName": "Brett Lee",
     "country": "Australia",
     "isIndian": false,
-    "era": "1999–2015",
+    "era": "1999\u20132015",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [],
     "battingStyle": "Right-hand bat",
@@ -982,7 +984,7 @@
     "careerSummary": "Raw 155+ kmph speed & electric yorkers.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1999–2015"
+      "era": "1999\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -1005,7 +1007,7 @@
     "fullName": "Chris Gayle",
     "country": "West Indies",
     "isIndian": false,
-    "era": "1999–2021",
+    "era": "1999\u20132021",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Off-Spinner"
@@ -1025,7 +1027,7 @@
     "careerSummary": "Universe Boss; highest T20 run-scorer & 175* IPL record.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1999–2021"
+      "era": "1999\u20132021"
     },
     "t20Stats": {
       "available": true,
@@ -1048,7 +1050,7 @@
     "fullName": "KL Rahul",
     "country": "India",
     "isIndian": true,
-    "era": "2013–Present",
+    "era": "2013\u2013Present",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Batter",
@@ -1069,7 +1071,7 @@
     "careerSummary": "Prolific IPL run-scorer & versatile keeper-batter.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2013–Present"
+      "era": "2013\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1092,7 +1094,7 @@
     "fullName": "Lasith Malinga",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "2004–2020",
+    "era": "2004\u20132020",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Death Bowler"
@@ -1112,7 +1114,7 @@
     "careerSummary": "Slinga Malinga; 4-time IPL champion & yorker king.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2004–2020"
+      "era": "2004\u20132020"
     },
     "t20Stats": {
       "available": true,
@@ -1135,7 +1137,7 @@
     "fullName": "Mitchell Starc",
     "country": "Australia",
     "isIndian": false,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Death Bowler",
@@ -1156,7 +1158,7 @@
     "careerSummary": "Express left-arm pace & tournament match-winner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1206,7 +1208,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 90,
     "bowlingRating": 0,
@@ -1225,7 +1227,7 @@
     "fullName": "Shane Watson",
     "country": "Australia",
     "isIndian": false,
-    "era": "2002–2020",
+    "era": "2002\u20132020",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Medium-Fast",
@@ -1246,7 +1248,7 @@
     "careerSummary": "2-time IPL MVP; big-match century specialist.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2002–2020"
+      "era": "2002\u20132020"
     },
     "t20Stats": {
       "available": true,
@@ -1286,17 +1288,17 @@
     "currentFranchise": "KKR",
     "acquisitionStatus": "Retained",
     "statsType": "estimated_rating",
-    "careerSummary": "Previously signed by KKR for ₹25.20 Cr (IPL 2026 auction).",
+    "careerSummary": "Previously signed by KKR for \u20b925.20 Cr (IPL 2026 auction).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Retained",
       "currentFranchise": "KKR",
-      "officialAuctionPriceLabel": "₹25.2 Cr",
+      "officialAuctionPriceLabel": "\u20b925.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 88,
     "bowlingRating": 82,
@@ -1315,7 +1317,7 @@
     "fullName": "Daniel Vettori",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "1997–2015",
+    "era": "1997\u20132015",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "All-Rounder",
@@ -1336,7 +1338,7 @@
     "careerSummary": "Crafty economy & 300+ Test & ODI wickets.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1997–2015"
+      "era": "1997\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -1359,7 +1361,7 @@
     "fullName": "Glenn McGrath",
     "country": "Australia",
     "isIndian": false,
-    "era": "1993–2008",
+    "era": "1993\u20132008",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Medium-Fast"
@@ -1379,7 +1381,7 @@
     "careerSummary": "Metronomic line-and-length legend; 563 Test wickets.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1993–2008"
+      "era": "1993\u20132008"
     },
     "t20Stats": {
       "available": true,
@@ -1429,7 +1431,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 88,
     "bowlingRating": 0,
@@ -1448,7 +1450,7 @@
     "fullName": "Jofra Archer",
     "country": "England",
     "isIndian": false,
-    "era": "2016–Present",
+    "era": "2016\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Death Bowler"
@@ -1457,7 +1459,7 @@
     "bowlingStyle": "Right-arm fast",
     "age": null,
     "playerImage": "/player-images/legends/leg-jofra-archer.jpg",
-    "imageAttribution": "BBC News اردو (via Wikimedia Commons)",
+    "imageAttribution": "BBC News \u0627\u0631\u062f\u0648 (via Wikimedia Commons)",
     "imageLicence": "CC BY 3.0",
     "basePrice": 17500000,
     "basePriceType": "estimated",
@@ -1468,7 +1470,7 @@
     "careerSummary": "2020 IPL MVP; effortless express pace & Super Over ice.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2016–Present"
+      "era": "2016\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1491,7 +1493,7 @@
     "fullName": "Jonny Bairstow",
     "country": "England",
     "isIndian": false,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Opener"
@@ -1511,7 +1513,7 @@
     "careerSummary": "Brutal powerplay hitter with multiple IPL hundreds.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1534,7 +1536,7 @@
     "fullName": "Ravichandran Ashwin",
     "country": "India",
     "isIndian": true,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "All-Rounder",
@@ -1555,7 +1557,7 @@
     "careerSummary": "Tactical genius with over 180 IPL wickets.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1578,7 +1580,7 @@
     "fullName": "Ravindra Jadeja",
     "country": "India",
     "isIndian": true,
-    "era": "2008–Present",
+    "era": "2008\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Left-arm Orthodox",
@@ -1599,7 +1601,7 @@
     "careerSummary": "Electric fielder & championship-winning spin all-rounder.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2008–Present"
+      "era": "2008\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1622,7 +1624,7 @@
     "fullName": "Shakib Al Hasan",
     "country": "Bangladesh",
     "isIndian": false,
-    "era": "2006–Present",
+    "era": "2006\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Left-arm Orthodox"
@@ -1642,7 +1644,7 @@
     "careerSummary": "Multi-year #1 ranked all-rounder; 2-time IPL winner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–Present"
+      "era": "2006\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1665,7 +1667,7 @@
     "fullName": "Sunil Narine",
     "country": "West Indies",
     "isIndian": false,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Spinner",
@@ -1686,7 +1688,7 @@
     "careerSummary": "3-time IPL MVP; mystery spin & powerplay pinch-hitter.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1709,7 +1711,7 @@
     "fullName": "Suresh Raina",
     "country": "India",
     "isIndian": true,
-    "era": "2005–2021",
+    "era": "2005\u20132021",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "All-Rounder",
@@ -1730,7 +1732,7 @@
     "careerSummary": "Mr. IPL; legendary #3 batter & gun fielder.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2005–2021"
+      "era": "2005\u20132021"
     },
     "t20Stats": {
       "available": true,
@@ -1753,7 +1755,7 @@
     "fullName": "Trent Boult",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Powerplay Bowler"
@@ -1773,7 +1775,7 @@
     "careerSummary": "Devastating powerplay swing & IPL champion.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1796,7 +1798,7 @@
     "fullName": "Anil Kumble",
     "country": "India",
     "isIndian": true,
-    "era": "1990–2010",
+    "era": "1990\u20132010",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner",
@@ -1817,7 +1819,7 @@
     "careerSummary": "India's highest Test wicket-taker; miserly IPL leg-spinner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1990–2010"
+      "era": "1990\u20132010"
     },
     "t20Stats": {
       "available": true,
@@ -1868,7 +1870,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 81,
     "bowlingRating": 89,
@@ -1887,7 +1889,7 @@
     "fullName": "David Warner",
     "country": "Australia",
     "isIndian": false,
-    "era": "2009–Present",
+    "era": "2009\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -1907,7 +1909,7 @@
     "careerSummary": "3-time IPL Orange Cap winner & IPL champion captain.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2009–Present"
+      "era": "2009\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -1930,7 +1932,7 @@
     "fullName": "Hardik Pandya",
     "country": "India",
     "isIndian": true,
-    "era": "2015–Present",
+    "era": "2015\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Finisher",
@@ -1951,7 +1953,7 @@
     "careerSummary": "Explosive seam-bowling all-rounder & multiple IPL champion.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2015–Present"
+      "era": "2015\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -2001,7 +2003,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 85,
     "bowlingRating": 0,
@@ -2020,7 +2022,7 @@
     "fullName": "Kagiso Rabada",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2014–Present",
+    "era": "2014\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Death Bowler"
@@ -2040,7 +2042,7 @@
     "careerSummary": "IPL Purple Cap winner (2020); rapid strike rate.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2014–Present"
+      "era": "2014\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -2063,7 +2065,7 @@
     "fullName": "Mitchell Johnson",
     "country": "Australia",
     "isIndian": false,
-    "era": "2005–2018",
+    "era": "2005\u20132018",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [],
     "battingStyle": "Left-hand bat",
@@ -2081,7 +2083,7 @@
     "careerSummary": "Ferocious left-arm pace; 2017 IPL final hero.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2005–2018"
+      "era": "2005\u20132018"
     },
     "t20Stats": {
       "available": true,
@@ -2104,7 +2106,7 @@
     "fullName": "Ricky Ponting",
     "country": "Australia",
     "isIndian": false,
-    "era": "1995–2013",
+    "era": "1995\u20132013",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -2124,7 +2126,7 @@
     "careerSummary": "3-time World Cup winner & legendary #3 batter.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1995–2013"
+      "era": "1995\u20132013"
     },
     "t20Stats": {
       "available": true,
@@ -2147,7 +2149,7 @@
     "fullName": "Rohit Sharma",
     "country": "India",
     "isIndian": true,
-    "era": "2007–Present",
+    "era": "2007\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -2167,7 +2169,7 @@
     "careerSummary": "5-time IPL-winning captain; explosive powerplay opener.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2007–Present"
+      "era": "2007\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -2190,7 +2192,7 @@
     "fullName": "Sanath Jayasuriya",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "1989–2011",
+    "era": "1989\u20132011",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Opener",
@@ -2211,7 +2213,7 @@
     "careerSummary": "Transformed powerplay batting; 1996 World Cup MVP.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1989–2011"
+      "era": "1989\u20132011"
     },
     "t20Stats": {
       "available": true,
@@ -2234,7 +2236,7 @@
     "fullName": "Shane Bond",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2001–2010",
+    "era": "2001\u20132010",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [],
     "battingStyle": "Right-hand bat",
@@ -2252,7 +2254,7 @@
     "careerSummary": "Express pace & sublime ODI strike rate.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2001–2010"
+      "era": "2001\u20132010"
     },
     "t20Stats": {
       "available": true,
@@ -2303,7 +2305,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 93,
     "bowlingRating": 34,
@@ -2322,7 +2324,7 @@
     "fullName": "Adil Rashid",
     "country": "England",
     "isIndian": false,
-    "era": "2006–Present",
+    "era": "2006\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner"
@@ -2342,7 +2344,7 @@
     "careerSummary": "Dual white-ball World Cup winner; lethal googly.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–Present"
+      "era": "2006\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -2365,7 +2367,7 @@
     "fullName": "Andrew Flintoff",
     "country": "England",
     "isIndian": false,
-    "era": "1998–2010",
+    "era": "1998\u20132010",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Fast Bowler"
@@ -2385,7 +2387,7 @@
     "careerSummary": "2005 Ashes hero; fierce pace & six-hitting.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1998–2010"
+      "era": "1998\u20132010"
     },
     "t20Stats": {
       "available": true,
@@ -2435,7 +2437,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 83,
     "bowlingRating": 0,
@@ -2454,7 +2456,7 @@
     "fullName": "Shoaib Akhtar",
     "country": "Pakistan",
     "isIndian": false,
-    "era": "1997–2011",
+    "era": "1997\u20132011",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [],
     "battingStyle": "Right-hand bat",
@@ -2472,7 +2474,7 @@
     "careerSummary": "Rawalpindi Express; fastest recorded ball (161.3 kmph).",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1997–2011"
+      "era": "1997\u20132011"
     },
     "t20Stats": {
       "available": true,
@@ -2495,7 +2497,7 @@
     "fullName": "Suryakumar Yadav",
     "country": "India",
     "isIndian": true,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Finisher"
@@ -2515,7 +2517,7 @@
     "careerSummary": "360-degree T20 batter with elite strike rate.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -2538,7 +2540,7 @@
     "fullName": "Devon Conway",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2017–Present",
+    "era": "2017\u2013Present",
     "primaryRole": "Wicketkeeper",
     "secondaryRoles": [
       "Opener"
@@ -2546,9 +2548,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/devon-conway.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2558,7 +2560,7 @@
     "careerSummary": "2023 IPL Final Player of the Match.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2017–Present"
+      "era": "2017\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -2572,15 +2574,16 @@
     "marquee": false,
     "dataSource": "https://www.espncricinfo.com/cricketers",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-dwayne-bravo",
     "fullName": "Dwayne Bravo",
     "country": "West Indies",
     "isIndian": false,
-    "era": "2004–2022",
+    "era": "2004\u20132022",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Death Bowler",
@@ -2601,7 +2604,7 @@
     "careerSummary": "2-time IPL Purple Cap winner & slower-ball pioneer.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2004–2022"
+      "era": "2004\u20132022"
     },
     "t20Stats": {
       "available": true,
@@ -2624,7 +2627,7 @@
     "fullName": "Graeme Swann",
     "country": "England",
     "isIndian": false,
-    "era": "2000–2013",
+    "era": "2000\u20132013",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Off-Spinner"
@@ -2644,7 +2647,7 @@
     "careerSummary": "Looping match-winner; 2010 T20 World Cup champion.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2000–2013"
+      "era": "2000\u20132013"
     },
     "t20Stats": {
       "available": true,
@@ -2667,7 +2670,7 @@
     "fullName": "James Anderson",
     "country": "England",
     "isIndian": false,
-    "era": "2002–2024",
+    "era": "2002\u20132024",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Powerplay Bowler"
@@ -2687,11 +2690,11 @@
     "careerSummary": "704 Test wickets; master of conventional swing.",
     "careerStats": {
       "note": "Pre-T20 era legend. Ratings are clearly labelled estimated T20 adaptation values, not official T20 statistics.",
-      "era": "2002–2024"
+      "era": "2002\u20132024"
     },
     "t20Stats": {
       "available": false,
-      "note": "No official T20 career — ratings are estimated game values only."
+      "note": "No official T20 career \u2014 ratings are estimated game values only."
     },
     "battingRating": 18,
     "bowlingRating": 92,
@@ -2710,7 +2713,7 @@
     "fullName": "Kane Williamson",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -2730,7 +2733,7 @@
     "careerSummary": "2018 IPL Orange Cap winner; composed leader.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -2753,7 +2756,7 @@
     "fullName": "Kevin Pietersen",
     "country": "England",
     "isIndian": false,
-    "era": "2004–2018",
+    "era": "2004\u20132018",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Off-Spinner"
@@ -2773,7 +2776,7 @@
     "careerSummary": "Switch-hit pioneer & 2010 T20 World Cup MVP.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2004–2018"
+      "era": "2004\u20132018"
     },
     "t20Stats": {
       "available": true,
@@ -2796,7 +2799,7 @@
     "fullName": "Mohammed Shami",
     "country": "India",
     "isIndian": true,
-    "era": "2013–Present",
+    "era": "2013\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Powerplay Bowler"
@@ -2816,7 +2819,7 @@
     "careerSummary": "Seam presentation master & IPL Purple Cap winner (2023).",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2013–Present"
+      "era": "2013\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -2866,7 +2869,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 0,
@@ -2885,7 +2888,7 @@
     "fullName": "Shahid Afridi",
     "country": "Pakistan",
     "isIndian": false,
-    "era": "1996–2018",
+    "era": "1996\u20132018",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Leg-Spinner",
@@ -2906,7 +2909,7 @@
     "careerSummary": "Boom Boom; 2009 T20 World Cup Player of the Final.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1996–2018"
+      "era": "1996\u20132018"
     },
     "t20Stats": {
       "available": true,
@@ -2946,17 +2949,17 @@
     "currentFranchise": "SRH",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Composed West Indies keeper-batter (SRH ₹3.80 Cr).",
+    "careerSummary": "Composed West Indies keeper-batter (SRH \u20b93.80 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "SRH",
-      "officialAuctionPriceLabel": "₹3.8 Cr",
+      "officialAuctionPriceLabel": "\u20b93.8 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 0,
@@ -3003,7 +3006,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 93,
     "bowlingRating": 10,
@@ -3022,7 +3025,7 @@
     "fullName": "Steve Smith",
     "country": "Australia",
     "isIndian": false,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Leg-Spinner",
@@ -3043,7 +3046,7 @@
     "careerSummary": "Modern batting genius with IPL final appearances.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3066,7 +3069,7 @@
     "fullName": "Tillakaratne Dilshan",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "1999–2016",
+    "era": "1999\u20132016",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Off-Spinner",
@@ -3076,7 +3079,7 @@
     "bowlingStyle": "Right-arm off-break",
     "age": null,
     "playerImage": "/player-images/legends/leg-tillakaratne-dilshan.jpg",
-    "imageAttribution": "TM_Dlshan_and_Kumar_Sangakkara.jpg: paddynapper derivative work: ≈ Chamal talk ¤ (via Wikimedia Commons)",
+    "imageAttribution": "TM_Dlshan_and_Kumar_Sangakkara.jpg: paddynapper derivative work: \u2248 Chamal talk \u00a4 (via Wikimedia Commons)",
     "imageLicence": "CC BY-SA 2.0",
     "basePrice": 15000000,
     "basePriceType": "estimated",
@@ -3087,7 +3090,7 @@
     "careerSummary": "Dilscoop pioneer; 2009 T20 World Cup MVP.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1999–2016"
+      "era": "1999\u20132016"
     },
     "t20Stats": {
       "available": true,
@@ -3110,7 +3113,7 @@
     "fullName": "Virender Sehwag",
     "country": "India",
     "isIndian": true,
-    "era": "1999–2015",
+    "era": "1999\u20132015",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Part-time Spin"
@@ -3130,7 +3133,7 @@
     "careerSummary": "Fearless powerplay destroyer across formats.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1999–2015"
+      "era": "1999\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -3180,7 +3183,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 93,
     "bowlingRating": 14,
@@ -3199,7 +3202,7 @@
     "fullName": "Yuzvendra Chahal",
     "country": "India",
     "isIndian": true,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner"
@@ -3219,7 +3222,7 @@
     "careerSummary": "All-time leading wicket-taker in IPL history.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3250,9 +3253,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/finn-allen.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -3269,7 +3272,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 85,
     "bowlingRating": 0,
@@ -3279,8 +3282,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-varun-chakaravarthy",
@@ -3296,9 +3300,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/varun-chakaravarthy.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -3315,7 +3319,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 93,
@@ -3325,8 +3329,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-aiden-markram",
@@ -3361,7 +3366,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 86,
     "bowlingRating": 52,
@@ -3380,7 +3385,7 @@
     "fullName": "Andrew Symonds",
     "country": "Australia",
     "isIndian": false,
-    "era": "1998–2011",
+    "era": "1998\u20132011",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Off-Spinner",
@@ -3401,7 +3406,7 @@
     "careerSummary": "Fearsome power-hitter & arguably cricket's best fielder.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1998–2011"
+      "era": "1998\u20132011"
     },
     "t20Stats": {
       "available": true,
@@ -3442,17 +3447,17 @@
     "currentFranchise": "MI",
     "acquisitionStatus": "Traded",
     "statsType": "estimated_rating",
-    "careerSummary": "Blockbuster trade from PBKS to MI (₹18 Cr).",
+    "careerSummary": "Blockbuster trade from PBKS to MI (\u20b918 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Traded",
       "currentFranchise": "MI",
-      "officialAuctionPriceLabel": "₹18 Cr",
+      "officialAuctionPriceLabel": "\u20b918 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 91,
@@ -3471,7 +3476,7 @@
     "fullName": "Bhuvneshwar Kumar",
     "country": "India",
     "isIndian": true,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Medium-Fast",
@@ -3492,7 +3497,7 @@
     "careerSummary": "Two-time IPL Purple Cap winner; lethal swing & yorkers.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3515,7 +3520,7 @@
     "fullName": "Chaminda Vaas",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "1994–2009",
+    "era": "1994\u20132009",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Medium-Fast"
@@ -3535,7 +3540,7 @@
     "careerSummary": "400 ODI wickets; relentless left-arm swing.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1994–2009"
+      "era": "1994\u20132009"
     },
     "t20Stats": {
       "available": true,
@@ -3558,7 +3563,7 @@
     "fullName": "Faf du Plessis",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2011–Present",
+    "era": "2011\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -3578,7 +3583,7 @@
     "careerSummary": "Reliable IPL opener & sensational boundary catcher.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2011–Present"
+      "era": "2011\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3601,7 +3606,7 @@
     "fullName": "Glenn Maxwell",
     "country": "Australia",
     "isIndian": false,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Off-Spinner",
@@ -3622,7 +3627,7 @@
     "careerSummary": "Switch-hit magician & explosive T20 finisher.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3645,7 +3650,7 @@
     "fullName": "Harbhajan Singh",
     "country": "India",
     "isIndian": true,
-    "era": "1998–2021",
+    "era": "1998\u20132021",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Off-Spinner"
@@ -3665,7 +3670,7 @@
     "careerSummary": "Powerplay off-spin specialist with multiple IPL titles.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1998–2021"
+      "era": "1998\u20132021"
     },
     "t20Stats": {
       "available": true,
@@ -3688,7 +3693,7 @@
     "fullName": "Josh Hazlewood",
     "country": "Australia",
     "isIndian": false,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Powerplay Bowler"
@@ -3708,7 +3713,7 @@
     "careerSummary": "Precision T20 pacer with exceptional economy.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3731,7 +3736,7 @@
     "fullName": "Kuldeep Yadav",
     "country": "India",
     "isIndian": true,
-    "era": "2014–Present",
+    "era": "2014\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Left-arm Wrist Spinner"
@@ -3751,7 +3756,7 @@
     "careerSummary": "Rare chinaman wicket-taker in middle overs.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2014–Present"
+      "era": "2014\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3774,7 +3779,7 @@
     "fullName": "Michael Hussey",
     "country": "Australia",
     "isIndian": false,
-    "era": "1994–2016",
+    "era": "1994\u20132016",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Finisher"
@@ -3794,7 +3799,7 @@
     "careerSummary": "Mr. Cricket; 2013 IPL Orange Cap winner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1994–2016"
+      "era": "1994\u20132016"
     },
     "t20Stats": {
       "available": true,
@@ -3817,7 +3822,7 @@
     "fullName": "Shaun Pollock",
     "country": "South Africa",
     "isIndian": false,
-    "era": "1995–2008",
+    "era": "1995\u20132008",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Medium-Fast",
@@ -3838,7 +3843,7 @@
     "careerSummary": "Supreme accuracy, swing & handy lower-order hitting.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1995–2008"
+      "era": "1995\u20132008"
     },
     "t20Stats": {
       "available": true,
@@ -3861,7 +3866,7 @@
     "fullName": "Stuart Broad",
     "country": "England",
     "isIndian": false,
-    "era": "2006–2023",
+    "era": "2006\u20132023",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [],
     "battingStyle": "Left-hand bat",
@@ -3879,7 +3884,7 @@
     "careerSummary": "604 Test wickets; 2010 T20 World Cup winner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–2023"
+      "era": "2006\u20132023"
     },
     "t20Stats": {
       "available": true,
@@ -3929,7 +3934,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 90,
     "bowlingRating": 28,
@@ -3948,7 +3953,7 @@
     "fullName": "Tim Southee",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2007–2024",
+    "era": "2007\u20132024",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Medium-Fast"
@@ -3968,7 +3973,7 @@
     "careerSummary": "All-time leading T20I wicket-taker during career.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2007–2024"
+      "era": "2007\u20132024"
     },
     "t20Stats": {
       "available": true,
@@ -3991,7 +3996,7 @@
     "fullName": "Zaheer Khan",
     "country": "India",
     "isIndian": true,
-    "era": "2000–2017",
+    "era": "2000\u20132017",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Medium-Fast"
@@ -4011,7 +4016,7 @@
     "careerSummary": "Master of swing & knuckleballs; 2011 World Cup joint-top wicket-taker.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2000–2017"
+      "era": "2000\u20132017"
     },
     "t20Stats": {
       "available": true,
@@ -4034,7 +4039,7 @@
     "fullName": "Matheesha Pathirana",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "2022–Present",
+    "era": "2022\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Death Bowler"
@@ -4042,9 +4047,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/matheesha-pathirana.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 17500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4054,7 +4059,7 @@
     "careerSummary": "Baby Malinga; slinging 150 kmph death-over weapon.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2022–Present"
+      "era": "2022\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -4068,15 +4073,16 @@
     "marquee": false,
     "dataSource": "https://www.espncricinfo.com/cricketers",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-imran-tahir",
     "fullName": "Imran Tahir",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2000–Present",
+    "era": "2000\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner"
@@ -4096,7 +4102,7 @@
     "careerSummary": "IPL Purple Cap winner (2019); iconic celebrations.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2000–Present"
+      "era": "2000\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -4119,7 +4125,7 @@
     "fullName": "Joe Root",
     "country": "England",
     "isIndian": false,
-    "era": "2012–Present",
+    "era": "2012\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Off-Spinner"
@@ -4139,7 +4145,7 @@
     "careerSummary": "Modern batting technician; shrewd anchor.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2012–Present"
+      "era": "2012\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -4162,7 +4168,7 @@
     "fullName": "Mahela Jayawardene",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "1997–2015",
+    "era": "1997\u20132015",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -4182,7 +4188,7 @@
     "careerSummary": "Silky stylist & tactically brilliant captain.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1997–2015"
+      "era": "1997\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -4205,7 +4211,7 @@
     "fullName": "Rangana Herath",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "1999–2018",
+    "era": "1999\u20132018",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Left-arm Orthodox"
@@ -4225,7 +4231,7 @@
     "careerSummary": "433 Test wickets; deadly T20 accuracy.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1999–2018"
+      "era": "1999\u20132018"
     },
     "t20Stats": {
       "available": true,
@@ -4276,7 +4282,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 91,
     "bowlingRating": 10,
@@ -4295,7 +4301,7 @@
     "fullName": "Saeed Ajmal",
     "country": "Pakistan",
     "isIndian": false,
-    "era": "2008–2015",
+    "era": "2008\u20132015",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Off-Spinner"
@@ -4315,7 +4321,7 @@
     "careerSummary": "Wily mystery off-spinner at T20 peak.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2008–2015"
+      "era": "2008\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -4365,7 +4371,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 91,
     "bowlingRating": 14,
@@ -4384,7 +4390,7 @@
     "fullName": "Sikandar Raza",
     "country": "Zimbabwe",
     "isIndian": false,
-    "era": "2013–Present",
+    "era": "2013\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Off-Spinner",
@@ -4405,7 +4411,7 @@
     "careerSummary": "Dynamic T20 all-rounder & Zimbabwe talisman.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2013–Present"
+      "era": "2013\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -4428,7 +4434,7 @@
     "fullName": "Umar Gul",
     "country": "Pakistan",
     "isIndian": false,
-    "era": "2003–2016",
+    "era": "2003\u20132016",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Death Bowler"
@@ -4448,7 +4454,7 @@
     "careerSummary": "Early T20I reverse-swing death-overs legend.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2003–2016"
+      "era": "2003\u20132016"
     },
     "t20Stats": {
       "available": true,
@@ -4479,9 +4485,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/harshal-patel.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4498,7 +4504,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 44,
     "bowlingRating": 86,
@@ -4508,8 +4514,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-ravi-bishnoi",
@@ -4524,9 +4531,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/ravi-bishnoi.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4543,7 +4550,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 87,
@@ -4553,8 +4560,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-sai-sudharsan",
@@ -4569,9 +4577,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/sai-sudharsan.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4588,7 +4596,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 92,
     "bowlingRating": 10,
@@ -4598,8 +4606,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-tristan-stubbs",
@@ -4615,9 +4624,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/tristan-stubbs.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4634,7 +4643,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 87,
     "bowlingRating": 34,
@@ -4644,15 +4653,16 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-adam-zampa",
     "fullName": "Adam Zampa",
     "country": "Australia",
     "isIndian": false,
-    "era": "2012–Present",
+    "era": "2012\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner"
@@ -4672,7 +4682,7 @@
     "careerSummary": "T20 World Cup champion wrist-spinner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2012–Present"
+      "era": "2012\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -4695,7 +4705,7 @@
     "fullName": "Brad Hogg",
     "country": "Australia",
     "isIndian": false,
-    "era": "1996–2016",
+    "era": "1996\u20132016",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Left-arm Wrist Spinner"
@@ -4715,7 +4725,7 @@
     "careerSummary": "Energetic chinaman bowler & late-career T20 star.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1996–2016"
+      "era": "1996\u20132016"
     },
     "t20Stats": {
       "available": true,
@@ -4738,7 +4748,7 @@
     "fullName": "David Miller",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Finisher"
@@ -4758,7 +4768,7 @@
     "careerSummary": "Killer Miller; elite ice-cold IPL finisher.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -4781,7 +4791,7 @@
     "fullName": "Kieron Pollard",
     "country": "West Indies",
     "isIndian": false,
-    "era": "2006–2022",
+    "era": "2006\u20132022",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Finisher",
@@ -4802,7 +4812,7 @@
     "careerSummary": "5-time IPL champion & iconic death-overs finisher.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–2022"
+      "era": "2006\u20132022"
     },
     "t20Stats": {
       "available": true,
@@ -4825,7 +4835,7 @@
     "fullName": "Matthew Hayden",
     "country": "Australia",
     "isIndian": false,
-    "era": "1993–2010",
+    "era": "1993\u20132010",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Opener"
@@ -4845,7 +4855,7 @@
     "careerSummary": "Imposing power hitter; 2009 IPL Orange Cap winner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1993–2010"
+      "era": "1993\u20132010"
     },
     "t20Stats": {
       "available": true,
@@ -4895,7 +4905,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 88,
     "bowlingRating": 70,
@@ -4941,7 +4951,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 20,
     "bowlingRating": 88,
@@ -4960,7 +4970,7 @@
     "fullName": "Morne Morkel",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2006–2018",
+    "era": "2006\u20132018",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [],
     "battingStyle": "Left-hand bat",
@@ -4978,7 +4988,7 @@
     "careerSummary": "Steep bounce; 2012 IPL Purple Cap winner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–2018"
+      "era": "2006\u20132018"
     },
     "t20Stats": {
       "available": true,
@@ -5001,7 +5011,7 @@
     "fullName": "Mustafizur Rahman",
     "country": "Bangladesh",
     "isIndian": false,
-    "era": "2015–Present",
+    "era": "2015\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Death Bowler"
@@ -5021,7 +5031,7 @@
     "careerSummary": "The Fizz; deceptive off-cutter specialist.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2015–Present"
+      "era": "2015\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -5071,7 +5081,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 89,
     "bowlingRating": 14,
@@ -5090,7 +5100,7 @@
     "fullName": "Yuvraj Singh",
     "country": "India",
     "isIndian": true,
-    "era": "2000–2019",
+    "era": "2000\u20132019",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Finisher",
@@ -5111,7 +5121,7 @@
     "careerSummary": "Six sixes in an over; 2011 World Cup Player of the Tournament.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2000–2019"
+      "era": "2000\u20132019"
     },
     "t20Stats": {
       "available": true,
@@ -5143,9 +5153,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/akeal-hosein.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5162,7 +5172,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 46,
     "bowlingRating": 84,
@@ -5172,8 +5182,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-harshit-rana",
@@ -5188,9 +5199,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/harshit-rana.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5207,7 +5218,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 38,
     "bowlingRating": 86,
@@ -5217,8 +5228,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-nathan-ellis",
@@ -5233,9 +5245,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/nathan-ellis.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 12500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5252,7 +5264,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 28,
     "bowlingRating": 86,
@@ -5262,8 +5274,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-noor-ahmad",
@@ -5278,9 +5291,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Left-arm wrist-spin",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/noor-ahmad.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5297,7 +5310,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 88,
@@ -5307,8 +5320,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-rajat-patidar",
@@ -5323,9 +5337,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/rajat-patidar.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5342,7 +5356,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 89,
     "bowlingRating": 10,
@@ -5352,8 +5366,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-tim-david",
@@ -5368,9 +5383,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/tim-david.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5387,7 +5402,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 87,
     "bowlingRating": 26,
@@ -5397,8 +5412,8 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "imageSource": "https://en.wikipedia.org/wiki/David_Warner_(cricketer)",
+    "imageStatus": "generated_avatar",
+    "imageSource": "Auction Arena Stylized Jersey Portrait",
     "lastVerified": "2026-12-28"
   },
   {
@@ -5424,17 +5439,17 @@
     "currentFranchise": "LSG",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Powerplay swing specialist (LSG ₹4 Cr).",
+    "careerSummary": "Powerplay swing specialist (LSG \u20b94 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "LSG",
-      "officialAuctionPriceLabel": "₹4 Cr",
+      "officialAuctionPriceLabel": "\u20b94 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 42,
     "bowlingRating": 84,
@@ -5478,7 +5493,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 38,
     "bowlingRating": 84,
@@ -5497,7 +5512,7 @@
     "fullName": "Hashim Amla",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2004–2019",
+    "era": "2004\u20132019",
     "primaryRole": "Batter",
     "secondaryRoles": [],
     "battingStyle": "Right-hand bat",
@@ -5515,7 +5530,7 @@
     "careerSummary": "Two IPL centuries; classical timing machine.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2004–2019"
+      "era": "2004\u20132019"
     },
     "t20Stats": {
       "available": true,
@@ -5565,7 +5580,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 54,
     "bowlingRating": 82,
@@ -5609,7 +5624,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 24,
     "bowlingRating": 86,
@@ -5656,7 +5671,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 85,
     "bowlingRating": 72,
@@ -5675,7 +5690,7 @@
     "fullName": "Michael Clarke",
     "country": "Australia",
     "isIndian": false,
-    "era": "2003–2015",
+    "era": "2003\u20132015",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain",
@@ -5696,7 +5711,7 @@
     "careerSummary": "2015 World Cup-winning captain; sublime vs spin.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2003–2015"
+      "era": "2003\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -5746,7 +5761,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 83,
     "bowlingRating": 72,
@@ -5765,7 +5780,7 @@
     "fullName": "Nuwan Kulasekara",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "2003–2017",
+    "era": "2003\u20132017",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Medium-Fast"
@@ -5785,7 +5800,7 @@
     "careerSummary": "2014 T20 WC final death bowler.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2003–2017"
+      "era": "2003\u20132017"
     },
     "t20Stats": {
       "available": true,
@@ -5808,7 +5823,7 @@
     "fullName": "Rahul Dravid",
     "country": "India",
     "isIndian": true,
-    "era": "1996–2013",
+    "era": "1996\u20132013",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Wicketkeeper",
@@ -5829,7 +5844,7 @@
     "careerSummary": "Dependable anchor; captained RR in IPL.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1996–2013"
+      "era": "1996\u20132013"
     },
     "t20Stats": {
       "available": true,
@@ -5852,7 +5867,7 @@
     "fullName": "Sam Curran",
     "country": "England",
     "isIndian": false,
-    "era": "2015–Present",
+    "era": "2015\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Death Bowler",
@@ -5873,7 +5888,7 @@
     "careerSummary": "2022 T20 World Cup Player of the Tournament.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2015–Present"
+      "era": "2015\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -5896,7 +5911,7 @@
     "fullName": "Shikhar Dhawan",
     "country": "India",
     "isIndian": true,
-    "era": "2004–2024",
+    "era": "2004\u20132024",
     "primaryRole": "Batter",
     "secondaryRoles": [],
     "battingStyle": "Left-hand bat",
@@ -5914,7 +5929,7 @@
     "careerSummary": "Second-highest run-scorer in IPL history.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2004–2024"
+      "era": "2004\u20132024"
     },
     "t20Stats": {
       "available": true,
@@ -5954,17 +5969,17 @@
     "currentFranchise": "DC",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Second-highest buy of IPL 2027 auction (DC ₹24 Cr).",
+    "careerSummary": "Second-highest buy of IPL 2027 auction (DC \u20b924 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "DC",
-      "officialAuctionPriceLabel": "₹24 Cr",
+      "officialAuctionPriceLabel": "\u20b924 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 24,
     "bowlingRating": 86,
@@ -5983,7 +5998,7 @@
     "fullName": "Sourav Ganguly",
     "country": "India",
     "isIndian": true,
-    "era": "1992–2012",
+    "era": "1992\u20132012",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain",
@@ -6004,7 +6019,7 @@
     "careerSummary": "Aggressive opener & influential Indian captain.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1992–2012"
+      "era": "1992\u20132012"
     },
     "t20Stats": {
       "available": true,
@@ -6054,7 +6069,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 82,
@@ -6073,7 +6088,7 @@
     "fullName": "Abdul Razzaq",
     "country": "Pakistan",
     "isIndian": false,
-    "era": "1996–2013",
+    "era": "1996\u20132013",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Medium-Fast",
@@ -6094,7 +6109,7 @@
     "careerSummary": "Big-hitting white-ball seam all-rounder.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1996–2013"
+      "era": "1996\u20132013"
     },
     "t20Stats": {
       "available": true,
@@ -6132,17 +6147,17 @@
     "currentFranchise": "PBKS",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Indian Test & T20 pacer (PBKS ₹3.20 Cr).",
+    "careerSummary": "Indian Test & T20 pacer (PBKS \u20b93.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "PBKS",
-      "officialAuctionPriceLabel": "₹3.2 Cr",
+      "officialAuctionPriceLabel": "\u20b93.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 32,
     "bowlingRating": 84,
@@ -6161,7 +6176,7 @@
     "fullName": "Fazalhaq Farooqi",
     "country": "Afghanistan",
     "isIndian": false,
-    "era": "2021–Present",
+    "era": "2021\u2013Present",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [
       "Powerplay Bowler"
@@ -6181,7 +6196,7 @@
     "careerSummary": "2024 T20 World Cup joint-highest wicket-taker.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2021–Present"
+      "era": "2021\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -6204,7 +6219,7 @@
     "fullName": "Gautam Gambhir",
     "country": "India",
     "isIndian": true,
-    "era": "2003–2018",
+    "era": "2003\u20132018",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -6224,7 +6239,7 @@
     "careerSummary": "Two-time IPL-winning captain & clutch final performer.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2003–2018"
+      "era": "2003\u20132018"
     },
     "t20Stats": {
       "available": true,
@@ -6274,7 +6289,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 82,
@@ -6293,7 +6308,7 @@
     "fullName": "Makhaya Ntini",
     "country": "South Africa",
     "isIndian": false,
-    "era": "1998–2011",
+    "era": "1998\u20132011",
     "primaryRole": "Fast Bowler",
     "secondaryRoles": [],
     "battingStyle": "Right-hand bat",
@@ -6311,7 +6326,7 @@
     "careerSummary": "Wide-of-the-crease angle & tireless pace.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "1998–2011"
+      "era": "1998\u20132011"
     },
     "t20Stats": {
       "available": true,
@@ -6334,7 +6349,7 @@
     "fullName": "Martin Guptill",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2006–Present",
+    "era": "2006\u2013Present",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Opener"
@@ -6354,7 +6369,7 @@
     "careerSummary": "World Cup 237* & blistering T20I six-hitter.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–Present"
+      "era": "2006\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -6402,7 +6417,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 87,
@@ -6421,7 +6436,7 @@
     "fullName": "Moeen Ali",
     "country": "England",
     "isIndian": false,
-    "era": "2006–Present",
+    "era": "2006\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Off-Spinner"
@@ -6441,7 +6456,7 @@
     "careerSummary": "2-time IPL winner; stylish six-hitter vs spin.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–Present"
+      "era": "2006\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -6464,7 +6479,7 @@
     "fullName": "Mohammad Nabi",
     "country": "Afghanistan",
     "isIndian": false,
-    "era": "2009–Present",
+    "era": "2009\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Off-Spinner"
@@ -6484,7 +6499,7 @@
     "careerSummary": "The President; globe-trotting T20 veteran.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2009–Present"
+      "era": "2009\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -6507,7 +6522,7 @@
     "fullName": "Mujeeb Ur Rahman",
     "country": "Afghanistan",
     "isIndian": false,
-    "era": "2017–Present",
+    "era": "2017\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Off-Spinner",
@@ -6528,7 +6543,7 @@
     "careerSummary": "Powerplay mystery spinner across T20 leagues.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2017–Present"
+      "era": "2017\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -6578,7 +6593,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 34,
     "bowlingRating": 84,
@@ -6597,7 +6612,7 @@
     "fullName": "Ross Taylor",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2006–2022",
+    "era": "2006\u20132022",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Finisher"
@@ -6617,7 +6632,7 @@
     "careerSummary": "Powerful slog-sweep & NZ's ODI run record holder.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–2022"
+      "era": "2006\u20132022"
     },
     "t20Stats": {
       "available": true,
@@ -6640,7 +6655,7 @@
     "fullName": "Wanindu Hasaranga",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "2017–Present",
+    "era": "2017\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Spinner",
@@ -6661,7 +6676,7 @@
     "careerSummary": "26 wickets in IPL 2022; sharp googly specialist.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2017–Present"
+      "era": "2017\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -6693,9 +6708,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/ayush-badoni.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6712,7 +6727,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 42,
@@ -6722,8 +6737,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-harpreet-brar",
@@ -6738,9 +6754,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/harpreet-brar.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6757,7 +6773,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 54,
     "bowlingRating": 81,
@@ -6767,15 +6783,16 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-mitchell-santner",
     "fullName": "Mitchell Santner",
     "country": "New Zealand",
     "isIndian": false,
-    "era": "2014–Present",
+    "era": "2014\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Spinner",
@@ -6784,9 +6801,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/mitchell-santner.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6796,7 +6813,7 @@
     "careerSummary": "Economical white-ball spinner & gun fielder.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2014–Present"
+      "era": "2014\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -6810,15 +6827,16 @@
     "marquee": false,
     "dataSource": "https://www.espncricinfo.com/cricketers",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-ajantha-mendis",
     "fullName": "Ajantha Mendis",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "2008–2015",
+    "era": "2008\u20132015",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Off-Spinner"
@@ -6838,7 +6856,7 @@
     "careerSummary": "Carrom-ball mystery spinner; 6/8 in T20Is.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2008–2015"
+      "era": "2008\u20132015"
     },
     "t20Stats": {
       "available": true,
@@ -6861,7 +6879,7 @@
     "fullName": "Angelo Mathews",
     "country": "Sri Lanka",
     "isIndian": false,
-    "era": "2008–Present",
+    "era": "2008\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Medium-Fast",
@@ -6882,7 +6900,7 @@
     "careerSummary": "Calm finisher & 2014 T20 World Cup winner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2008–Present"
+      "era": "2008\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -6905,7 +6923,7 @@
     "fullName": "Eoin Morgan",
     "country": "England",
     "isIndian": false,
-    "era": "2006–2022",
+    "era": "2006\u20132022",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain",
@@ -6926,7 +6944,7 @@
     "careerSummary": "2019 World Cup-winning captain; white-ball revolutionary.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2006–2022"
+      "era": "2006\u20132022"
     },
     "t20Stats": {
       "available": true,
@@ -6976,7 +6994,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 66,
     "bowlingRating": 86,
@@ -7004,9 +7022,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break / leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/liam-livingstone.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7023,7 +7041,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 68,
@@ -7033,8 +7051,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-romario-shepherd",
@@ -7050,9 +7069,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/romario-shepherd.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7069,7 +7088,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 76,
@@ -7079,15 +7098,16 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-samuel-badree",
     "fullName": "Samuel Badree",
     "country": "West Indies",
     "isIndian": false,
-    "era": "2002–2018",
+    "era": "2002\u20132018",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner",
@@ -7096,9 +7116,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/samuel-badree.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 12500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7108,7 +7128,7 @@
     "careerSummary": "Two-time T20 World Cup winner; powerplay leg-spin.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2002–2018"
+      "era": "2002\u20132018"
     },
     "t20Stats": {
       "available": true,
@@ -7122,15 +7142,16 @@
     "marquee": false,
     "dataSource": "https://www.espncricinfo.com/cricketers",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "leg-graeme-smith",
     "fullName": "Graeme Smith",
     "country": "South Africa",
     "isIndian": false,
-    "era": "2002–2014",
+    "era": "2002\u20132014",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -7150,7 +7171,7 @@
     "careerSummary": "Longest-serving Test captain; rugged opener.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2002–2014"
+      "era": "2002\u20132014"
     },
     "t20Stats": {
       "available": true,
@@ -7173,7 +7194,7 @@
     "fullName": "Irfan Pathan",
     "country": "India",
     "isIndian": true,
-    "era": "2003–2020",
+    "era": "2003\u20132020",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Medium-Fast"
@@ -7193,7 +7214,7 @@
     "careerSummary": "2007 T20 World Cup final Player of the Match.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2003–2020"
+      "era": "2003\u20132020"
     },
     "t20Stats": {
       "available": true,
@@ -7233,17 +7254,17 @@
     "currentFranchise": "RR",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Young English all-rounder (RR ₹7.20 Cr).",
+    "careerSummary": "Young English all-rounder (RR \u20b97.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "RR",
-      "officialAuctionPriceLabel": "₹7.2 Cr",
+      "officialAuctionPriceLabel": "\u20b97.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 74,
@@ -7289,7 +7310,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 70,
     "bowlingRating": 82,
@@ -7308,7 +7329,7 @@
     "fullName": "Sandeep Lamichhane",
     "country": "Nepal",
     "isIndian": false,
-    "era": "2016–Present",
+    "era": "2016\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner"
@@ -7328,7 +7349,7 @@
     "careerSummary": "Nepal's trailblazing T20 wrist-spinner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2016–Present"
+      "era": "2016\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -7351,7 +7372,7 @@
     "fullName": "Younis Khan",
     "country": "Pakistan",
     "isIndian": false,
-    "era": "2000–2017",
+    "era": "2000\u20132017",
     "primaryRole": "Batter",
     "secondaryRoles": [
       "Captain"
@@ -7371,7 +7392,7 @@
     "careerSummary": "2009 T20 World Cup-winning captain.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2000–2017"
+      "era": "2000\u20132017"
     },
     "t20Stats": {
       "available": true,
@@ -7402,9 +7423,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/dewald-brevis.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7421,7 +7442,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 24,
@@ -7431,8 +7452,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-shashank-singh",
@@ -7447,9 +7469,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/shashank-singh.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7466,7 +7488,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 24,
@@ -7476,7 +7498,8 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   }
 ]

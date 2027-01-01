@@ -32,7 +32,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 89,
     "bowlingRating": 0,
@@ -79,7 +79,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 91,
     "bowlingRating": 10,
@@ -107,9 +107,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/akeal-hosein.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -126,7 +126,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 46,
     "bowlingRating": 84,
@@ -136,8 +136,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-noor-ahmad",
@@ -152,9 +153,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Left-arm wrist-spin",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/noor-ahmad.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -171,7 +172,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 88,
@@ -181,8 +182,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-kartik-sharma",
@@ -197,9 +199,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/kartik-sharma.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -216,7 +218,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 0,
@@ -226,8 +228,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-liam-livingstone",
@@ -243,9 +246,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break / leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/liam-livingstone.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -262,7 +265,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 68,
@@ -272,8 +275,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-avesh-khan",
@@ -288,26 +292,26 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/avesh-khan.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "official",
     "officialAuctionPrice": 32000000,
     "currentFranchise": "CSK",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Indian pacer signed by CSK (₹3.20 Cr).",
+    "careerSummary": "Indian pacer signed by CSK (\u20b93.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "CSK",
-      "officialAuctionPriceLabel": "₹3.2 Cr",
+      "officialAuctionPriceLabel": "\u20b93.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 83,
@@ -317,8 +321,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-dewald-brevis",
@@ -333,9 +338,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/dewald-brevis.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -352,7 +357,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 24,
@@ -362,8 +367,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-tushar-deshpande",
@@ -387,17 +393,17 @@
     "currentFranchise": "CSK",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Returned to CSK (₹3.20 Cr).",
+    "careerSummary": "Returned to CSK (\u20b93.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "CSK",
-      "officialAuctionPriceLabel": "₹3.2 Cr",
+      "officialAuctionPriceLabel": "\u20b93.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 24,
     "bowlingRating": 82,
@@ -424,26 +430,26 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/nitish-rana.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 5000000,
     "basePriceType": "official",
     "officialAuctionPrice": 5000000,
     "currentFranchise": "CSK",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Experienced middle-order left-hander (CSK ₹50 L).",
+    "careerSummary": "Experienced middle-order left-hander (CSK \u20b950 L).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "CSK",
-      "officialAuctionPriceLabel": "₹0.5 Cr",
+      "officialAuctionPriceLabel": "\u20b90.5 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 80,
     "bowlingRating": 38,
@@ -453,8 +459,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-jack-edwards",
@@ -488,7 +495,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 74,
     "bowlingRating": 72,
@@ -534,7 +541,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 68,
     "bowlingRating": 79,
@@ -570,17 +577,17 @@
     "currentFranchise": "CSK",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "New Zealand seam all-rounder (CSK ₹2 Cr).",
+    "careerSummary": "New Zealand seam all-rounder (CSK \u20b92 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "CSK",
-      "officialAuctionPriceLabel": "₹2 Cr",
+      "officialAuctionPriceLabel": "\u20b92 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 64,
     "bowlingRating": 78,
@@ -607,9 +614,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Left-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/mukesh-choudhary.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 5000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -626,7 +633,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 20,
     "bowlingRating": 77,
@@ -636,8 +643,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-sarfaraz-khan",
@@ -650,9 +658,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/sarfaraz-khan.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 5000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -669,7 +677,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 80,
     "bowlingRating": 12,
@@ -679,9 +687,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "imageSource": "https://en.wikipedia.org/wiki/Imran_Khan",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "imageSource": "Auction Arena Stylized Jersey Portrait",
+    "lastVerified": "2027-01-01"
   },
   {
     "id": "ipl27-gurjapneet-singh",
@@ -694,9 +702,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Left-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/gurjapneet-singh.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -713,7 +721,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 75,
@@ -723,8 +731,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-ayush-mhatre",
@@ -739,9 +748,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/ayush-mhatre.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -758,7 +767,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 74,
     "bowlingRating": 14,
@@ -768,8 +777,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-jasprit-bumrah",
@@ -804,7 +814,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 99,
@@ -850,7 +860,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 88,
     "bowlingRating": 0,
@@ -896,7 +906,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 95,
     "bowlingRating": 16,
@@ -923,26 +933,26 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/matheesha-pathirana.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "official",
     "officialAuctionPrice": 280000000,
     "currentFranchise": "MI",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "IPL 2027 auction record buy (MI ₹28 Cr; ₹18 Cr overseas payout cap rule applies).",
+    "careerSummary": "IPL 2027 auction record buy (MI \u20b928 Cr; \u20b918 Cr overseas payout cap rule applies).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "MI",
-      "officialAuctionPriceLabel": "₹28 Cr",
+      "officialAuctionPriceLabel": "\u20b928 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 18,
     "bowlingRating": 94,
@@ -952,8 +962,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-ryan-rickelton",
@@ -987,7 +998,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 0,
@@ -1024,17 +1035,17 @@
     "currentFranchise": "MI",
     "acquisitionStatus": "Traded",
     "statsType": "estimated_rating",
-    "careerSummary": "Blockbuster trade from PBKS to MI (₹18 Cr).",
+    "careerSummary": "Blockbuster trade from PBKS to MI (\u20b918 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Traded",
       "currentFranchise": "MI",
-      "officialAuctionPriceLabel": "₹18 Cr",
+      "officialAuctionPriceLabel": "\u20b918 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 91,
@@ -1080,7 +1091,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 90,
     "bowlingRating": 28,
@@ -1126,7 +1137,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 91,
     "bowlingRating": 20,
@@ -1154,9 +1165,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/mitchell-santner.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1173,7 +1184,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 64,
     "bowlingRating": 87,
@@ -1183,8 +1194,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-sherfane-rutherford",
@@ -1199,9 +1211,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/sherfane-rutherford.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1218,7 +1230,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 30,
@@ -1228,8 +1240,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-will-jacks",
@@ -1264,7 +1277,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 86,
     "bowlingRating": 62,
@@ -1291,9 +1304,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/corbin-bosch.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1310,7 +1323,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 62,
     "bowlingRating": 78,
@@ -1320,8 +1333,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-shardul-thakur",
@@ -1336,9 +1350,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/shardul-thakur.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1355,7 +1369,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 60,
     "bowlingRating": 81,
@@ -1365,8 +1379,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-ashwani-kumar",
@@ -1379,9 +1394,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Left-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/ashwani-kumar.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1398,7 +1413,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 76,
@@ -1408,8 +1423,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-jhathavedh-subramanyan",
@@ -1424,26 +1440,26 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/jhathavedh-subramanyan.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 3000000,
     "currentFranchise": "MI",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Leg-spinner signed by MI (₹30 L).",
+    "careerSummary": "Leg-spinner signed by MI (\u20b930 L).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "MI",
-      "officialAuctionPriceLabel": "₹0.3 Cr",
+      "officialAuctionPriceLabel": "\u20b90.3 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 24,
     "bowlingRating": 72,
@@ -1453,8 +1469,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-robin-minz",
@@ -1469,9 +1486,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/robin-minz.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1488,7 +1505,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 0,
@@ -1498,8 +1515,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-naman-dhir",
@@ -1515,9 +1533,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/naman-dhir.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1534,7 +1552,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 54,
@@ -1544,8 +1562,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-phil-salt",
@@ -1579,7 +1598,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 90,
     "bowlingRating": 0,
@@ -1625,7 +1644,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 97,
     "bowlingRating": 16,
@@ -1671,7 +1690,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 18,
     "bowlingRating": 93,
@@ -1698,9 +1717,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/jitesh-sharma.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1717,7 +1736,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 0,
@@ -1727,8 +1746,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-bhuvneshwar-kumar",
@@ -1763,7 +1783,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 34,
     "bowlingRating": 86,
@@ -1790,9 +1810,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/rajat-patidar.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1809,7 +1829,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 89,
     "bowlingRating": 10,
@@ -1819,8 +1839,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-tim-david",
@@ -1835,9 +1856,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/tim-david.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1854,7 +1875,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 87,
     "bowlingRating": 26,
@@ -1864,8 +1885,8 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "imageSource": "https://en.wikipedia.org/wiki/David_Warner_(cricketer)",
+    "imageStatus": "generated_avatar",
+    "imageSource": "Auction Arena Stylized Jersey Portrait",
     "lastVerified": "2026-12-28"
   },
   {
@@ -1900,7 +1921,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 82,
@@ -1928,9 +1949,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/romario-shepherd.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1947,7 +1968,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 76,
@@ -1957,8 +1978,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-yash-dayal",
@@ -1973,9 +1995,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Left-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/yash-dayal.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -1992,7 +2014,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 83,
@@ -2002,8 +2024,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-suyash-sharma",
@@ -2037,7 +2060,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 14,
     "bowlingRating": 83,
@@ -2083,7 +2106,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 83,
     "bowlingRating": 10,
@@ -2110,9 +2133,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/nuwan-thushara.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2129,7 +2152,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 14,
     "bowlingRating": 82,
@@ -2139,8 +2162,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-shahrukh-khan",
@@ -2164,17 +2188,17 @@
     "currentFranchise": "RCB",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Power finisher (RCB ₹1.60 Cr).",
+    "careerSummary": "Power finisher (RCB \u20b91.60 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "RCB",
-      "officialAuctionPriceLabel": "₹1.6 Cr",
+      "officialAuctionPriceLabel": "\u20b91.6 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 78,
     "bowlingRating": 28,
@@ -2210,17 +2234,17 @@
     "currentFranchise": "RCB",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Slower-ball specialist (RCB ₹2 Cr).",
+    "careerSummary": "Slower-ball specialist (RCB \u20b92 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "RCB",
-      "officialAuctionPriceLabel": "₹2 Cr",
+      "officialAuctionPriceLabel": "\u20b92 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 60,
     "bowlingRating": 78,
@@ -2266,7 +2290,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 85,
     "bowlingRating": 50,
@@ -2293,9 +2317,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/pools/rasikh-dar.jpg",
+    "imageAttribution": "Wikipedia (Rasikh Salam)",
+    "imageLicence": "CC BY-SA (Wikimedia Commons)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2312,7 +2336,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 20,
     "bowlingRating": 80,
@@ -2322,8 +2346,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "verified",
+    "lastVerified": "2027-01-01",
+    "imageSource": "https://en.wikipedia.org/wiki/Rasikh%20Salam"
   },
   {
     "id": "ipl27-cameron-green",
@@ -2347,17 +2372,17 @@
     "currentFranchise": "KKR",
     "acquisitionStatus": "Retained",
     "statsType": "estimated_rating",
-    "careerSummary": "Previously signed by KKR for ₹25.20 Cr (IPL 2026 auction).",
+    "careerSummary": "Previously signed by KKR for \u20b925.20 Cr (IPL 2026 auction).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Retained",
       "currentFranchise": "KKR",
-      "officialAuctionPriceLabel": "₹25.2 Cr",
+      "officialAuctionPriceLabel": "\u20b925.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 88,
     "bowlingRating": 82,
@@ -2404,7 +2429,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 80,
     "bowlingRating": 94,
@@ -2441,17 +2466,17 @@
     "currentFranchise": "KKR",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "England all-rounder signed by KKR (₹14 Cr).",
+    "careerSummary": "England all-rounder signed by KKR (\u20b914 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "KKR",
-      "officialAuctionPriceLabel": "₹14 Cr",
+      "officialAuctionPriceLabel": "\u20b914 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 86,
     "bowlingRating": 82,
@@ -2478,9 +2503,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/finn-allen.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2497,7 +2522,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 85,
     "bowlingRating": 0,
@@ -2507,8 +2532,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-varun-chakaravarthy",
@@ -2524,9 +2550,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/varun-chakaravarthy.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2543,7 +2569,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 93,
@@ -2553,8 +2579,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-rinku-singh",
@@ -2588,7 +2615,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 89,
     "bowlingRating": 14,
@@ -2615,9 +2642,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/harshit-rana.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2634,7 +2661,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 38,
     "bowlingRating": 86,
@@ -2644,8 +2671,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-angkrish-raghuvanshi",
@@ -2658,9 +2686,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/angkrish-raghuvanshi.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2677,7 +2705,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 16,
@@ -2687,8 +2715,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-vaibhav-arora",
@@ -2703,9 +2732,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/vaibhav-arora.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2722,7 +2751,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 81,
@@ -2732,8 +2761,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-dan-lawrence",
@@ -2757,17 +2787,17 @@
     "currentFranchise": "KKR",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Versatile middle-order batter & off-spinner (KKR ₹9 Cr).",
+    "careerSummary": "Versatile middle-order batter & off-spinner (KKR \u20b99 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "KKR",
-      "officialAuctionPriceLabel": "₹9 Cr",
+      "officialAuctionPriceLabel": "\u20b99 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 78,
     "bowlingRating": 66,
@@ -2811,7 +2841,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 80,
     "bowlingRating": 8,
@@ -2838,26 +2868,26 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/nehal-wadhera.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 60000000,
     "currentFranchise": "KKR",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Dynamic left-handed finisher (KKR ₹6 Cr).",
+    "careerSummary": "Dynamic left-handed finisher (KKR \u20b96 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "KKR",
-      "officialAuctionPriceLabel": "₹6 Cr",
+      "officialAuctionPriceLabel": "\u20b96 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 80,
     "bowlingRating": 18,
@@ -2867,8 +2897,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-ramandeep-singh",
@@ -2884,9 +2915,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/ramandeep-singh.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2903,7 +2934,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 79,
     "bowlingRating": 60,
@@ -2913,8 +2944,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-anukul-roy",
@@ -2929,9 +2961,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/anukul-roy.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 5000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -2948,7 +2980,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 56,
     "bowlingRating": 76,
@@ -2958,8 +2990,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "hist-2025-ajinkya-rahane",
@@ -2972,10 +3005,10 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
-    "imageStatus": "missing",
+    "playerImage": "/player-images/pools/ajinkya-rahane.jpg",
+    "imageAttribution": "Wikipedia (Ajinkya Rahane)",
+    "imageLicence": "CC BY-SA (Wikimedia Commons)",
+    "imageStatus": "verified",
     "basePrice": 15000000,
     "basePriceType": "official",
     "officialAuctionPrice": 15000000,
@@ -2997,14 +3030,16 @@
     "overallRating": 75,
     "marquee": false,
     "dataSource": "https://en.wikipedia.org/wiki/List_of_2025_Indian_Premier_League_personnel_changes",
-    "lastUpdated": "2027-01-01"
+    "lastUpdated": "2027-01-01",
+    "imageSource": "https://en.wikipedia.org/wiki/Ajinkya_Rahane",
+    "lastVerified": "2027-01-01"
   },
   {
     "id": "curr-kkr-andre-russell",
     "fullName": "Andre Russell",
     "country": "West Indies",
     "isIndian": false,
-    "era": "2010–Present",
+    "era": "2010\u2013Present",
     "primaryRole": "All-Rounder",
     "secondaryRoles": [
       "Finisher",
@@ -3025,7 +3060,7 @@
     "careerSummary": "2-time IPL MVP; unmatched T20 strike rate & power.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2010–Present"
+      "era": "2010\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3054,26 +3089,26 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/anrich-nortje.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "official",
     "officialAuctionPrice": 32000000,
     "currentFranchise": "KKR",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "150 kmph South African speedster (GT ₹3.20 Cr).",
+    "careerSummary": "150 kmph South African speedster (GT \u20b93.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "GT",
-      "officialAuctionPriceLabel": "₹3.2 Cr",
+      "officialAuctionPriceLabel": "\u20b93.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 18,
     "bowlingRating": 86,
@@ -3083,8 +3118,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-heinrich-klaasen",
@@ -3099,9 +3135,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/heinrich-klaasen.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -3118,7 +3154,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 93,
     "bowlingRating": 0,
@@ -3128,8 +3164,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-pat-cummins",
@@ -3164,7 +3201,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 58,
     "bowlingRating": 92,
@@ -3210,7 +3247,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 88,
     "bowlingRating": 0,
@@ -3237,9 +3274,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/nathan-ellis.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 12500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -3256,7 +3293,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 28,
     "bowlingRating": 86,
@@ -3266,8 +3303,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-nitish-kumar-reddy",
@@ -3301,7 +3339,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 83,
     "bowlingRating": 72,
@@ -3347,7 +3385,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 14,
     "bowlingRating": 87,
@@ -3393,7 +3431,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 84,
@@ -3429,17 +3467,17 @@
     "currentFranchise": "SRH",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Explosive left-handed finisher (SRH ₹2 Cr).",
+    "careerSummary": "Explosive left-handed finisher (SRH \u20b92 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "SRH",
-      "officialAuctionPriceLabel": "₹2 Cr",
+      "officialAuctionPriceLabel": "\u20b92 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 83,
     "bowlingRating": 0,
@@ -3467,9 +3505,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/abhishek-sharma.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -3486,7 +3524,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 91,
     "bowlingRating": 56,
@@ -3496,8 +3534,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-bailapudi-yeswanth",
@@ -3512,26 +3551,26 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/bailapudi-yeswanth.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 152500000,
     "currentFranchise": "SRH",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Breakout uncapped leg-spinner signed by SRH (₹15.25 Cr).",
+    "careerSummary": "Breakout uncapped leg-spinner signed by SRH (\u20b915.25 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "SRH",
-      "officialAuctionPriceLabel": "₹15.25 Cr",
+      "officialAuctionPriceLabel": "\u20b915.25 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 24,
     "bowlingRating": 82,
@@ -3541,8 +3580,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-brydon-carse",
@@ -3576,7 +3616,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 64,
     "bowlingRating": 81,
@@ -3603,9 +3643,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/aniket-verma.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 5000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -3622,7 +3662,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 18,
@@ -3632,8 +3672,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-harsh-dubey",
@@ -3648,9 +3689,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/harsh-dubey.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -3667,7 +3708,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 56,
     "bowlingRating": 76,
@@ -3677,8 +3718,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-shai-hope",
@@ -3702,17 +3744,17 @@
     "currentFranchise": "SRH",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Composed West Indies keeper-batter (SRH ₹3.80 Cr).",
+    "careerSummary": "Composed West Indies keeper-batter (SRH \u20b93.80 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "SRH",
-      "officialAuctionPriceLabel": "₹3.8 Cr",
+      "officialAuctionPriceLabel": "\u20b93.8 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 0,
@@ -3737,9 +3779,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/eshan-malinga.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -3756,7 +3798,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 14,
     "bowlingRating": 80,
@@ -3766,8 +3808,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "hist-2025-abhinav-manohar",
@@ -3780,10 +3823,10 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
-    "imageStatus": "missing",
+    "playerImage": "/player-images/avatars/abhinav-manohar.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
+    "imageStatus": "generated_avatar",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 32000000,
@@ -3805,14 +3848,15 @@
     "overallRating": 71,
     "marquee": false,
     "dataSource": "https://en.wikipedia.org/wiki/List_of_2025_Indian_Premier_League_personnel_changes",
-    "lastUpdated": "2027-01-01"
+    "lastUpdated": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "curr-srh-adam-zampa",
     "fullName": "Adam Zampa",
     "country": "Australia",
     "isIndian": false,
-    "era": "2012–Present",
+    "era": "2012\u2013Present",
     "primaryRole": "Spinner",
     "secondaryRoles": [
       "Leg-Spinner"
@@ -3832,7 +3876,7 @@
     "careerSummary": "T20 World Cup champion wrist-spinner.",
     "careerStats": {
       "note": "Game ratings incorporate international & T20 career impact.",
-      "era": "2012–Present"
+      "era": "2012\u2013Present"
     },
     "t20Stats": {
       "available": true,
@@ -3883,7 +3927,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 91,
     "bowlingRating": 0,
@@ -3930,7 +3974,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 91,
     "bowlingRating": 0,
@@ -3977,7 +4021,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 81,
     "bowlingRating": 89,
@@ -4005,9 +4049,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/tristan-stubbs.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4024,7 +4068,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 87,
     "bowlingRating": 34,
@@ -4034,8 +4078,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-david-miller",
@@ -4069,7 +4114,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 87,
     "bowlingRating": 8,
@@ -4115,7 +4160,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 54,
     "bowlingRating": 82,
@@ -4151,17 +4196,17 @@
     "currentFranchise": "DC",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Second-highest buy of IPL 2027 auction (DC ₹24 Cr).",
+    "careerSummary": "Second-highest buy of IPL 2027 auction (DC \u20b924 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "DC",
-      "officialAuctionPriceLabel": "₹24 Cr",
+      "officialAuctionPriceLabel": "\u20b924 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 24,
     "bowlingRating": 86,
@@ -4186,9 +4231,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/pools/auqib-dar.jpg",
+    "imageAttribution": "Wikipedia (Auqib Nabi)",
+    "imageLicence": "CC BY-SA (Wikimedia Commons)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4205,7 +4250,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 34,
     "bowlingRating": 80,
@@ -4215,8 +4260,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "verified",
+    "lastVerified": "2027-01-01",
+    "imageSource": "https://en.wikipedia.org/wiki/Auqib%20Nabi"
   },
   {
     "id": "ipl27-mukesh-kumar",
@@ -4231,9 +4277,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/mukesh-kumar.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4250,7 +4296,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 83,
@@ -4260,8 +4306,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-ashutosh-sharma",
@@ -4295,7 +4342,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 16,
@@ -4322,26 +4369,26 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Left-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/paul-walter.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": 52000000,
     "currentFranchise": "DC",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Tall left-arm pace all-rounder (DC ₹5.20 Cr).",
+    "careerSummary": "Tall left-arm pace all-rounder (DC \u20b95.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "DC",
-      "officialAuctionPriceLabel": "₹5.2 Cr",
+      "officialAuctionPriceLabel": "\u20b95.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 74,
@@ -4351,8 +4398,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-prithvi-shaw",
@@ -4386,7 +4434,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 80,
     "bowlingRating": 8,
@@ -4413,9 +4461,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/vipraj-nigam.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 5000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4432,7 +4480,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 64,
     "bowlingRating": 78,
@@ -4442,8 +4490,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-zeeshan-ansari",
@@ -4458,9 +4507,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/zeeshan-ansari.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4477,7 +4526,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 20,
     "bowlingRating": 77,
@@ -4487,8 +4536,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-sameer-rizvi",
@@ -4522,7 +4572,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 75,
     "bowlingRating": 22,
@@ -4566,7 +4616,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 82,
@@ -4602,17 +4652,17 @@
     "currentFranchise": "DC",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Experienced left-arm cutter bowler (DC ₹1 Cr).",
+    "careerSummary": "Experienced left-arm cutter bowler (DC \u20b91 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "DC",
-      "officialAuctionPriceLabel": "₹1 Cr",
+      "officialAuctionPriceLabel": "\u20b91 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 26,
     "bowlingRating": 78,
@@ -4640,7 +4690,7 @@
     "bowlingStyle": "Right-arm fast",
     "age": null,
     "playerImage": "/player-images/current-ipl/ipl27-jofra-archer.jpg",
-    "imageAttribution": "BBC News اردو (via Wikimedia Commons)",
+    "imageAttribution": "BBC News \u0627\u0631\u062f\u0648 (via Wikimedia Commons)",
     "imageLicence": "CC BY 3.0",
     "basePrice": 20000000,
     "basePriceType": "estimated",
@@ -4658,7 +4708,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 36,
     "bowlingRating": 91,
@@ -4705,7 +4755,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 80,
     "bowlingRating": 86,
@@ -4751,7 +4801,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 83,
     "bowlingRating": 0,
@@ -4797,7 +4847,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 93,
     "bowlingRating": 14,
@@ -4843,7 +4893,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 26,
     "bowlingRating": 89,
@@ -4870,9 +4920,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/ravi-bishnoi.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4889,7 +4939,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 87,
@@ -4899,8 +4949,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-donovan-ferreira",
@@ -4915,9 +4966,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/donovan-ferreira.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -4934,7 +4985,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 79,
     "bowlingRating": 44,
@@ -4944,8 +4995,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-nahid-rana",
@@ -4967,17 +5019,17 @@
     "currentFranchise": "RR",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Express Bangladesh pacer signed by RR (₹15 Cr).",
+    "careerSummary": "Express Bangladesh pacer signed by RR (\u20b915 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "RR",
-      "officialAuctionPriceLabel": "₹15 Cr",
+      "officialAuctionPriceLabel": "\u20b915 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 18,
     "bowlingRating": 86,
@@ -5005,9 +5057,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/sandeep-sharma.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5024,7 +5076,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 84,
@@ -5034,8 +5086,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-james-coles",
@@ -5059,17 +5112,17 @@
     "currentFranchise": "RR",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Young English all-rounder (RR ₹7.20 Cr).",
+    "careerSummary": "Young English all-rounder (RR \u20b97.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "RR",
-      "officialAuctionPriceLabel": "₹7.2 Cr",
+      "officialAuctionPriceLabel": "\u20b97.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 74,
@@ -5115,7 +5168,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 16,
@@ -5142,9 +5195,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/riyan-parag.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5161,7 +5214,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 86,
     "bowlingRating": 54,
@@ -5171,8 +5224,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-dasun-shanaka",
@@ -5187,9 +5241,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/dasun-shanaka.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5206,7 +5260,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 62,
@@ -5216,8 +5270,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-m-siddharth",
@@ -5232,9 +5287,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/m-siddharth.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5251,7 +5306,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 18,
     "bowlingRating": 76,
@@ -5261,8 +5316,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-shubham-dubey",
@@ -5277,9 +5333,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/shubham-dubey.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5296,7 +5352,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 12,
@@ -5306,8 +5362,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-vikalp-tiwary",
@@ -5320,26 +5377,26 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/vikalp-tiwary.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 26000000,
     "currentFranchise": "RR",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Domestic batter signed by RR (₹2.60 Cr).",
+    "careerSummary": "Domestic batter signed by RR (\u20b92.60 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "RR",
-      "officialAuctionPriceLabel": "₹2.6 Cr",
+      "officialAuctionPriceLabel": "\u20b92.6 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 0,
@@ -5349,8 +5406,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-nandre-burger",
@@ -5363,9 +5421,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Left-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/nandre-burger.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5382,7 +5440,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 18,
     "bowlingRating": 83,
@@ -5392,8 +5450,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-hardik-pandya",
@@ -5419,17 +5478,17 @@
     "currentFranchise": "PBKS",
     "acquisitionStatus": "Traded",
     "statsType": "estimated_rating",
-    "careerSummary": "Blockbuster trade from MI to PBKS (₹18 Cr).",
+    "careerSummary": "Blockbuster trade from MI to PBKS (\u20b918 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Traded",
       "currentFranchise": "PBKS",
-      "officialAuctionPriceLabel": "₹18 Cr",
+      "officialAuctionPriceLabel": "\u20b918 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 88,
     "bowlingRating": 82,
@@ -5465,17 +5524,17 @@
     "currentFranchise": "PBKS",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Premier left-arm swing bowler (PBKS ₹5.20 Cr).",
+    "careerSummary": "Premier left-arm swing bowler (PBKS \u20b95.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "PBKS",
-      "officialAuctionPriceLabel": "₹5.2 Cr",
+      "officialAuctionPriceLabel": "\u20b95.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 22,
     "bowlingRating": 92,
@@ -5521,7 +5580,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 0,
@@ -5567,7 +5626,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 91,
     "bowlingRating": 14,
@@ -5613,7 +5672,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 91,
@@ -5660,7 +5719,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 85,
     "bowlingRating": 72,
@@ -5694,17 +5753,17 @@
     "currentFranchise": "PBKS",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Indian Test & T20 pacer (PBKS ₹3.20 Cr).",
+    "careerSummary": "Indian Test & T20 pacer (PBKS \u20b93.20 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "PBKS",
-      "officialAuctionPriceLabel": "₹3.2 Cr",
+      "officialAuctionPriceLabel": "\u20b93.2 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 32,
     "bowlingRating": 84,
@@ -5731,9 +5790,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/harpreet-brar.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5750,7 +5809,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 54,
     "bowlingRating": 81,
@@ -5760,8 +5819,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-ben-dwarshuis",
@@ -5795,7 +5855,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 54,
     "bowlingRating": 79,
@@ -5841,7 +5901,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 66,
     "bowlingRating": 86,
@@ -5868,9 +5928,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/xavier-bartlett.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5887,7 +5947,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 38,
     "bowlingRating": 82,
@@ -5897,8 +5957,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-azmatullah-omarzai",
@@ -5913,9 +5974,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/azmatullah-omarzai.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5932,7 +5993,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 79,
@@ -5942,8 +6003,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-shashank-singh",
@@ -5958,9 +6020,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/shashank-singh.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -5977,7 +6039,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 24,
@@ -5987,8 +6049,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-priyansh-arya",
@@ -6003,9 +6066,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/priyansh-arya.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6022,7 +6085,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 83,
     "bowlingRating": 12,
@@ -6032,8 +6095,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-cooper-connolly",
@@ -6067,7 +6131,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 74,
     "bowlingRating": 70,
@@ -6101,17 +6165,17 @@
     "currentFranchise": "PBKS",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Experienced T20 pacer (PBKS ₹1.50 Cr).",
+    "careerSummary": "Experienced T20 pacer (PBKS \u20b91.50 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "PBKS",
-      "officialAuctionPriceLabel": "₹1.5 Cr",
+      "officialAuctionPriceLabel": "\u20b91.5 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 20,
     "bowlingRating": 78,
@@ -6138,9 +6202,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/yash-thakur.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 5000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6157,7 +6221,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 78,
@@ -6167,8 +6231,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-rashid-khan",
@@ -6203,7 +6268,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 64,
     "bowlingRating": 96,
@@ -6249,7 +6314,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 93,
     "bowlingRating": 0,
@@ -6295,7 +6360,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 28,
     "bowlingRating": 91,
@@ -6342,7 +6407,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 93,
     "bowlingRating": 10,
@@ -6369,9 +6434,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/harshal-patel.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 15000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6388,7 +6453,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 44,
     "bowlingRating": 86,
@@ -6398,8 +6463,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-sai-sudharsan",
@@ -6414,9 +6480,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/sai-sudharsan.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6433,7 +6499,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 92,
     "bowlingRating": 10,
@@ -6443,8 +6509,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-mohammed-siraj",
@@ -6478,7 +6545,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 20,
     "bowlingRating": 88,
@@ -6524,7 +6591,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 76,
     "bowlingRating": 82,
@@ -6570,7 +6637,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 34,
     "bowlingRating": 84,
@@ -6616,7 +6683,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 70,
     "bowlingRating": 82,
@@ -6663,7 +6730,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 84,
     "bowlingRating": 58,
@@ -6688,9 +6755,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/anuj-rawat.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6707,7 +6774,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 0,
@@ -6717,8 +6784,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-shahbaz-ahmed",
@@ -6733,9 +6801,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Slow left-arm orthodox",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/shahbaz-ahmed.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 7500000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6752,7 +6820,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 68,
     "bowlingRating": 76,
@@ -6762,8 +6830,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-yash-rathod",
@@ -6776,26 +6845,26 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/yash-rathod.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 3000000,
     "currentFranchise": "GT",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Vidarbha left-handed batter (GT ₹30 L).",
+    "careerSummary": "Vidarbha left-handed batter (GT \u20b930 L).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "GT",
-      "officialAuctionPriceLabel": "₹0.3 Cr",
+      "officialAuctionPriceLabel": "\u20b90.3 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 0,
@@ -6805,8 +6874,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-kumar-kushagra",
@@ -6819,9 +6889,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/kumar-kushagra.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6838,7 +6908,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 0,
@@ -6848,8 +6918,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-rahul-tewatia",
@@ -6865,9 +6936,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/rahul-tewatia.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6884,7 +6955,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 54,
@@ -6894,8 +6965,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "hist-2025-arshad-khan",
@@ -6908,10 +6980,10 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
-    "imageStatus": "missing",
+    "playerImage": "/player-images/avatars/arshad-khan.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
+    "imageStatus": "generated_avatar",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 13000000,
@@ -6933,7 +7005,9 @@
     "overallRating": 71,
     "marquee": false,
     "dataSource": "https://en.wikipedia.org/wiki/List_of_2025_Indian_Premier_League_personnel_changes",
-    "lastUpdated": "2027-01-01"
+    "lastUpdated": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait",
+    "lastVerified": "2027-01-01"
   },
   {
     "id": "ipl27-nicholas-pooran",
@@ -6948,9 +7022,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/nicholas-pooran.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -6967,7 +7041,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 92,
     "bowlingRating": 0,
@@ -6977,8 +7051,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-josh-inglis",
@@ -7012,7 +7087,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 85,
     "bowlingRating": 0,
@@ -7058,7 +7133,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 24,
     "bowlingRating": 92,
@@ -7105,7 +7180,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 86,
     "bowlingRating": 52,
@@ -7151,7 +7226,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 88,
     "bowlingRating": 70,
@@ -7188,17 +7263,17 @@
     "currentFranchise": "LSG",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Powerplay swing specialist (LSG ₹4 Cr).",
+    "careerSummary": "Powerplay swing specialist (LSG \u20b94 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "LSG",
-      "officialAuctionPriceLabel": "₹4 Cr",
+      "officialAuctionPriceLabel": "\u20b94 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 42,
     "bowlingRating": 84,
@@ -7245,7 +7320,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 74,
     "bowlingRating": 83,
@@ -7289,7 +7364,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 16,
     "bowlingRating": 87,
@@ -7317,9 +7392,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/ayush-badoni.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7336,7 +7411,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 82,
     "bowlingRating": 42,
@@ -7346,8 +7421,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-mohsin-khan",
@@ -7362,9 +7438,9 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Left-arm fast-medium",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/mohsin-khan.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 10000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7381,7 +7457,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 18,
     "bowlingRating": 84,
@@ -7391,9 +7467,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "imageSource": "https://en.wikipedia.org/wiki/Imran_Khan",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "imageSource": "Auction Arena Stylized Jersey Portrait",
+    "lastVerified": "2027-01-01"
   },
   {
     "id": "ipl27-spencer-johnson",
@@ -7406,26 +7482,26 @@
     "battingStyle": "Left-hand bat",
     "bowlingStyle": "Left-arm fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/spencer-johnson.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 20000000,
     "basePriceType": "official",
     "officialAuctionPrice": 20000000,
     "currentFranchise": "LSG",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "Express left-arm quick (LSG ₹2 Cr).",
+    "careerSummary": "Express left-arm quick (LSG \u20b92 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "LSG",
-      "officialAuctionPriceLabel": "₹2 Cr",
+      "officialAuctionPriceLabel": "\u20b92 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 18,
     "bowlingRating": 83,
@@ -7435,8 +7511,9 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-digvesh-rathi",
@@ -7451,9 +7528,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm leg-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/digvesh-rathi.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 5000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7470,7 +7547,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 20,
     "bowlingRating": 81,
@@ -7480,8 +7557,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-abdul-samad",
@@ -7515,7 +7593,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 78,
     "bowlingRating": 22,
@@ -7542,26 +7620,26 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm off-break",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/uday-saharan.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 64000000,
     "currentFranchise": "LSG",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "India U-19 captain signed by LSG (₹6.40 Cr).",
+    "careerSummary": "India U-19 captain signed by LSG (\u20b96.40 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "LSG",
-      "officialAuctionPriceLabel": "₹6.4 Cr",
+      "officialAuctionPriceLabel": "\u20b96.4 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 78,
     "bowlingRating": 22,
@@ -7571,8 +7649,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-arshin-kulkarni",
@@ -7587,9 +7666,9 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "Right-arm medium-fast",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/arshin-kulkarni.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 4000000,
     "basePriceType": "estimated",
     "officialAuctionPrice": null,
@@ -7606,7 +7685,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 72,
     "bowlingRating": 66,
@@ -7616,8 +7695,9 @@
     "marquee": false,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2026-12-28",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   },
   {
     "id": "ipl27-arjun-tendulkar",
@@ -7651,7 +7731,7 @@
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 46,
     "bowlingRating": 70,
@@ -7679,26 +7759,26 @@
     "battingStyle": "Right-hand bat",
     "bowlingStyle": "None",
     "age": null,
-    "playerImage": null,
-    "imageAttribution": "Stylized original silhouette avatar (Auction Arena)",
-    "imageLicence": "Original / Royalty-Free",
+    "playerImage": "/player-images/avatars/siddharth-joon.svg",
+    "imageAttribution": "Auction Arena Original Artwork",
+    "imageLicence": "Original SVG (Auction Arena)",
     "basePrice": 3000000,
     "basePriceType": "official",
     "officialAuctionPrice": 197500000,
     "currentFranchise": "LSG",
     "acquisitionStatus": "Auction Sold",
     "statsType": "estimated_rating",
-    "careerSummary": "All-time record uncapped Indian IPL auction buy (LSG ₹19.75 Cr).",
+    "careerSummary": "All-time record uncapped Indian IPL auction buy (LSG \u20b919.75 Cr).",
     "careerStats": {
       "season": "IPL 2027",
       "acquisitionStatus": "Auction Sold",
       "currentFranchise": "LSG",
-      "officialAuctionPriceLabel": "₹19.75 Cr",
+      "officialAuctionPriceLabel": "\u20b919.75 Cr",
       "note": "Game ratings are clearly labelled analytical estimates derived from current T20 form and role value."
     },
     "t20Stats": {
       "available": true,
-      "note": "IPL 2027 pool entry — fantasy ratings are estimated game values, not raw official career averages."
+      "note": "IPL 2027 pool entry \u2014 fantasy ratings are estimated game values, not raw official career averages."
     },
     "battingRating": 80,
     "bowlingRating": 0,
@@ -7708,7 +7788,8 @@
     "marquee": true,
     "dataSource": "https://www.iplt20.com/auction/2027",
     "lastUpdated": "2026-12-28",
-    "imageStatus": "missing",
-    "lastVerified": "2026-12-28"
+    "imageStatus": "generated_avatar",
+    "lastVerified": "2027-01-01",
+    "imageSource": "Auction Arena Stylized Jersey Portrait"
   }
 ]
