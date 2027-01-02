@@ -49,36 +49,42 @@ const SECTIONS: Array<{ key: SectionKey; label: string; icon: React.ElementType 
 const THREE_POOLS: Array<{
   mode: GameMode;
   title: string;
+  eraLabel: string;
   countLabel: string;
   description: string;
 }> = [
   {
     mode: "legends",
     title: "Legends",
+    eraLabel: "2008–Now",
     countLabel: "170 players",
     description: "170 greatest IPL players since 2008 — balanced batters, keepers, all-rounders, pacers & spinners.",
   },
   {
     mode: "current",
     title: "Current",
+    eraLabel: "10 × 17",
     countLabel: "170 players",
     description: "17 players from every current IPL franchise (10 × 17 = 170), balanced across all roles.",
   },
   {
     mode: "normal",
     title: "Normal",
+    eraLabel: "2016–Now",
     countLabel: "170 players",
     description: "170 balanced IPL players from 2016 till now — ideal for classic modern-era drafts.",
   },
   {
     mode: "era-2019",
     title: "2019+",
+    eraLabel: "2019–Now",
     countLabel: "170 players",
     description: "170 best balanced IPL players from 2019 forward — includes ABD, Gayle, Raina, Malinga & modern stars.",
   },
   {
     mode: "era-2022",
     title: "2022+",
+    eraLabel: "2022–Now",
     countLabel: "170 players",
     description: "170 best balanced IPL players from 2022 forward — strictly active modern IPL squads.",
   },
@@ -284,7 +290,7 @@ export default function ConfigurePage() {
               Configure Your Auction
             </h1>
             <p className="text-sm text-slate-400 mt-1">
-              Pick one of the three balanced 170-player pools, assign teams, and tune purse, squad size, and bidding timer.
+              Assign teams, pick one of the five balanced 170-player pools, and tune purse, squad size, and bidding timer.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -306,51 +312,6 @@ export default function ConfigurePage() {
             />
           </div>
         </div>
-
-        {/* 3 Player Pools Selector (no presets / no historical archive) */}
-        <section className="rounded-2xl bg-[#101827] border border-white/10 p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#C6F432]">
-              Select Player Pool (170 Balanced Players Each)
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {THREE_POOLS.map((pool) => {
-              const active = rules.mode === pool.mode;
-              return (
-                <button
-                  key={pool.mode}
-                  type="button"
-                  onClick={() =>
-                    setRules((r) => ({
-                      ...r,
-                      mode: pool.mode,
-                      overseasLimitEnabled: false,
-                      excludedPlayerIds: [],
-                    }))
-                  }
-                  className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#C6F432]/12 border-[#C6F432] shadow-[0_0_20px_rgba(198,244,50,0.14)]"
-                      : "bg-[#080C17] border-white/10 hover:border-white/25"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-black text-base text-white">{pool.title}</span>
-                    <span
-                      className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
-                        active ? "bg-[#C6F432] text-[#080C17]" : "bg-white/10 text-slate-300"
-                      }`}
-                    >
-                      {pool.countLabel}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{pool.description}</p>
-                </button>
-              );
-            })}
-          </div>
-        </section>
 
         {/* Main 2-column Config Layout */}
         <div className="grid lg:grid-cols-12 gap-6 items-start">
@@ -760,31 +721,84 @@ export default function ConfigurePage() {
 
               {section === "players" && (
                 <div className="space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-lg font-bold text-white">Player Pool Selection</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {THREE_POOLS.map((pool) => (
-                        <button
-                          key={pool.mode}
-                          type="button"
-                          onClick={() =>
-                            setRules((r) => ({
-                              ...r,
-                              mode: pool.mode,
-                              overseasLimitEnabled: false,
-                              excludedPlayerIds: [],
-                            }))
-                          }
-                          className={`rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer ${
-                            rules.mode === pool.mode
-                              ? "bg-[#C6F432] text-[#080C17] border-[#C6F432]"
-                              : "bg-[#080C17] border-white/15 text-slate-300"
-                          }`}
-                        >
-                          {pool.title} (170)
-                        </button>
-                      ))}
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-lg font-bold text-white">Player Pool Selection</h3>
+                        <p className="text-xs text-slate-400 mt-0.5">
+                          Choose one of five balanced 170-player pools for this auction.
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-[#C6F432]/15 border border-[#C6F432]/40 px-3 py-1 text-[11px] font-bold text-[#C6F432] tabular-nums">
+                        {activePool.length} active players
+                      </span>
                     </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                      {THREE_POOLS.map((pool) => {
+                        const active = rules.mode === pool.mode;
+                        return (
+                          <button
+                            key={pool.mode}
+                            type="button"
+                            onClick={() =>
+                              setRules((r) => ({
+                                ...r,
+                                mode: pool.mode,
+                                overseasLimitEnabled: false,
+                                excludedPlayerIds: [],
+                              }))
+                            }
+                            className={`rounded-2xl border p-3.5 text-left transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
+                              active
+                                ? "bg-[#C6F432]/12 border-[#C6F432] shadow-[0_0_20px_rgba(198,244,50,0.16)]"
+                                : "bg-[#080C17] border-white/10 hover:border-white/25 hover:bg-white/[0.03]"
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-1.5">
+                              <span className="font-black text-base text-white leading-tight">
+                                {pool.title}
+                              </span>
+                              <span
+                                className={`text-[10px] font-black px-1.5 py-0.5 rounded-full tabular-nums shrink-0 ${
+                                  active
+                                    ? "bg-[#C6F432] text-[#080C17]"
+                                    : "bg-white/10 text-slate-300"
+                                }`}
+                              >
+                                170
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between gap-1">
+                              <span
+                                className={`text-[11px] font-semibold ${
+                                  active ? "text-[#C6F432]" : "text-slate-400"
+                                }`}
+                              >
+                                {pool.eraLabel}
+                              </span>
+                              {active && (
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#C6F432] shrink-0" />
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {(() => {
+                      const activePoolMeta = THREE_POOLS.find((p) => p.mode === rules.mode) || THREE_POOLS[0];
+                      return (
+                        <div className="rounded-xl bg-[#080C17]/80 border border-white/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="font-bold text-[#C6F432] shrink-0">
+                              {activePoolMeta.title}:
+                            </span>
+                            <span className="text-slate-300">{activePoolMeta.description}</span>
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   {/* Add Custom Player */}
@@ -1000,9 +1014,9 @@ export default function ConfigurePage() {
                         }
                         className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white"
                       >
-                        <option value="marquee_first">Marquee Players First, then by Role</option>
+                        <option value="random">Truly Random (Mixed Roles)</option>
+                        <option value="marquee_first">Marquee Players First (Mixed Roles)</option>
                         <option value="grouped_by_role">Grouped by Player Role (Shuffled)</option>
-                        <option value="random">Fully Random Order</option>
                       </select>
                     </label>
                     <label className="space-y-1.5">

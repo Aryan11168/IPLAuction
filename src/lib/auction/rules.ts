@@ -155,7 +155,7 @@ export function createBaseRules(mode: GameMode = "legends"): AuctionRules {
     unsoldRoundEnabled: true,
     acceleratedRoundEnabled: true,
 
-    presentationOrder: "marquee_first",
+    presentationOrder: "random",
     soundEnabled: true,
     crowdAmbienceEnabled: true,
     voiceEnabled: true,
@@ -720,6 +720,52 @@ export function shuffleWithSeed<T>(items: T[]): T[] {
   return arr;
 }
 
+function balancedRandomShuffle(players: Player[]): Player[] {
+  const buckets = new Map<PlayerRole, Player[]>();
+  for (const p of shuffleWithSeed(players)) {
+    const list = buckets.get(p.primaryRole) || [];
+    list.push(p);
+    buckets.set(p.primaryRole, list);
+  }
+
+  const result: Player[] = [];
+  let prev1: PlayerRole | null = null;
+  let prev2: PlayerRole | null = null;
+
+  while (result.length < players.length) {
+    const availableRoles = Array.from(buckets.entries()).filter(([, list]) => list.length > 0);
+    if (availableRoles.length === 0) break;
+
+    // Prefer roles not seen in the last 2 picks, then not equal to the previous pick
+    let candidates = availableRoles.filter(([role]) => role !== prev1 && role !== prev2);
+    if (candidates.length === 0) {
+      candidates = availableRoles.filter(([role]) => role !== prev1);
+    }
+    if (candidates.length === 0) {
+      candidates = availableRoles;
+    }
+
+    // Weighted random pick by remaining count so rare roles stay spread across the full auction
+    const totalWeight = candidates.reduce((sum, [, list]) => sum + list.length, 0);
+    let r = Math.random() * totalWeight;
+    let chosenEntry = candidates[candidates.length - 1];
+    for (const entry of candidates) {
+      r -= entry[1].length;
+      if (r <= 0) {
+        chosenEntry = entry;
+        break;
+      }
+    }
+
+    const picked = chosenEntry[1].pop()!;
+    result.push(picked);
+    prev2 = prev1;
+    prev1 = picked.primaryRole;
+  }
+
+  return result;
+}
+
 export function buildAuctionQueue(
   players: Player[],
   order: PresentationOrder
@@ -733,7 +779,7 @@ export function buildAuctionQueue(
   ];
 
   if (order === "random") {
-    return shuffleWithSeed(players).map((p) => p.id);
+    return balancedRandomShuffle(players).map((p) => p.id);
   }
 
   if (order === "grouped_by_role") {
@@ -745,15 +791,11 @@ export function buildAuctionQueue(
     return result;
   }
 
-  // marquee_first
-  const marquees = shuffleWithSeed(
+  // marquee_first: marquees mixed first, then rest mixed cleanly across roles (no role blocks)
+  const marquees = balancedRandomShuffle(
     players.filter((p) => p.marquee || p.overallRating >= 91)
   );
   const marqueeIds = new Set(marquees.map((p) => p.id));
-  const rest = players.filter((p) => !marqueeIds.has(p.id));
-  const result = marquees.map((p) => p.id);
-  for (const role of roleOrder) {
-    result.push(...shuffleWithSeed(rest.filter((p) => p.primaryRole === role)).map((p) => p.id));
-  }
-  return result;
+  const rest = balancedRandomShuffle(players.filter((p) => !marqueeIds.has(p.id)));
+  return [...marquees, ...rest].map((p) => p.id);
 }

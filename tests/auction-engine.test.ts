@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { CRORE, LAKH, formatINR } from "@/lib/format";
 import {
   BUILTIN_PRESETS,
+  buildAuctionQueue,
   canTeamBidOnPlayer,
   createBaseRules,
   getAvailableIncrementSteps,
@@ -467,6 +468,24 @@ describe("13-Point Overhaul: 3×170 Pools, 30s Opening Ceremony, Restart Lot & C
     expect(names2022.has("Lasith Malinga")).toBe(false);
     expect(names2022.has("Suresh Raina")).toBe(false);
     expect(names2022.has("Shane Watson")).toBe(false);
+  });
+
+  it("defaults to truly random mixed-role queue order without long same-role clusters", () => {
+    expect(createBaseRules("current").presentationOrder).toBe("random");
+    const byId = new Map(CURRENT_170_PLAYERS.map((p) => [p.id, p]));
+    const q1 = buildAuctionQueue(CURRENT_170_PLAYERS, "random");
+    const q2 = buildAuctionQueue(CURRENT_170_PLAYERS, "random");
+    expect(q1).toHaveLength(170);
+    expect(new Set(q1).size).toBe(170);
+    expect(q1).not.toEqual(q2);
+
+    // First 140 lots should never have 3 identical roles in a row
+    for (let i = 2; i < 140; i++) {
+      const r0 = byId.get(q1[i - 2])!.primaryRole;
+      const r1 = byId.get(q1[i - 1])!.primaryRole;
+      const r2 = byId.get(q1[i])!.primaryRole;
+      expect(r0 === r1 && r1 === r2).toBe(false);
+    }
   });
 
   it("launches 30s Opening Ceremony, supports skip_intro, restart_lot, and deleteRoom", async () => {
